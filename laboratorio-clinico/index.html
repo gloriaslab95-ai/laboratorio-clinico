@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Laboratorio Clínico | Estudios y Análisis Médicos</title>
+  <meta name="description" content="Consulta estudios clínicos, paquetes de análisis médicos y solicita información de forma rápida y confiable." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./assets/css/styles.css" />
+</head>
+<body>
+  <!-- Encabezado y navegación -->
+  <header class="site-header" id="top">
+    <div class="container header-inner">
+      <a href="#top" class="brand" aria-label="Inicio del laboratorio">
+        <img id="brand-logo" src="" alt="" class="brand-logo hidden" />
+        <span id="brand-mark" class="brand-mark" aria-hidden="true">+</span>
+        <span id="brand-name" class="brand-name">Laboratorio Clínico</span>
+      </a>
+
+      <nav class="main-nav" aria-label="Navegación principal">
+        <a href="#estudios">Estudios</a>
+        <a href="#paquetes">Paquetes</a>
+        <a href="#nosotros">Nosotros</a>
+        <a href="#ubicacion">Ubicación</a>
+      </nav>
+
+      <div class="header-actions">
+        <button type="button" id="open-cart-btn" class="cart-btn" aria-label="Abrir carrito de solicitudes">
+          <span class="cart-icon" aria-hidden="true">🛒</span>
+          <span class="cart-label">Solicitud</span>
+          <span id="cart-count" class="cart-badge">0</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Barra de búsqueda rápida -->
+    <div class="search-bar-wrap">
+      <div class="container search-bar-inner">
+        <label for="search-input" class="sr-only">Buscar estudio clínico</label>
+        <input
+          type="search"
+          id="search-input"
+          class="search-input"
+          placeholder="Buscar estudio (ej. Biometría hemática, Glucosa, Perfil lipídico)..."
+          autocomplete="off"
+        />
+        <button type="button" id="clear-search-btn" class="btn btn-ghost hidden" aria-label="Limpiar búsqueda">
+          Limpiar
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Banner principal -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-content">
+          <span class="hero-tag">Atención clínica y resultados confiables</span>
+          <h1 id="hero-title">Análisis clínicos precisos y confiables</h1>
+          <p id="hero-subtitle" class="hero-subtitle">
+            Resultados oportunos con tecnología de vanguardia y atención cálida para tu salud.
+          </p>
+          <div class="hero-actions">
+            <a href="#estudios" class="btn btn-primary">Explorar estudios</a>
+            <a href="#paquetes" class="btn btn-secondary">Ver paquetes</a>
+          </div>
+        </div>
+        <div class="hero-media">
+          <img id="hero-image" src="" alt="Laboratorio clínico" class="hero-img hidden" />
+          <div id="hero-placeholder" class="hero-placeholder">
+            <div class="placeholder-badge">Diagnóstico y Prevención</div>
+            <p>Consulta precios, indicaciones de preparación y arma tu lista de estudios en segundos.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Categorías -->
+    <section class="section" id="categorias">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2>Categorías de estudios</h2>
+            <p class="section-desc">Filtra por especialidad clínica para encontrar el análisis que necesitas.</p>
+          </div>
+        </div>
+        <div id="categories-list" class="category-pills" role="tablist" aria-label="Categorías de estudios">
+          <button type="button" class="category-pill active" data-category="all">Todos</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Estudios destacados -->
+    <section class="section section-alt" id="destacados">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2>Estudios clínicos destacados</h2>
+            <p class="section-desc">Análisis frecuentes y perfiles recomendados.</p>
+          </div>
+        </div>
+        <div id="featured-grid" class="cards-grid">
+          <p class="state-msg">Cargando estudios destacados...</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Catálogo general con filtros y ordenamiento -->
+    <section class="section" id="estudios">
+      <div class="container">
+        <div class="section-head catalog-head">
+          <div>
+            <h2>Catálogo de estudios clínicos</h2>
+            <p id="catalog-count" class="section-desc">Cargando catálogo...</p>
+          </div>
+          <div class="catalog-controls">
+            <label for="sort-select" class="sr-only">Ordenar estudios</label>
+            <select id="sort-select" class="select-control">
+              <option value="name-asc">Ordenar: Nombre (A–Z)</option>
+              <option value="name-desc">Ordenar: Nombre (Z–A)</option>
+              <option value="price-asc">Precio: Menor a mayor</option>
+              <option value="price-desc">Precio: Mayor a menor</option>
+            </select>
+          </div>
+        </div>
+
+        <div id="status-banner" class="alert hidden" role="status"></div>
+
+        <div id="products-grid" class="cards-grid">
+          <p class="state-msg">Cargando estudios clínicos...</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Paquetes y promociones -->
+    <section class="section section-alt" id="paquetes">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2>Paquetes y promociones</h2>
+            <p class="section-desc">Conjuntos de estudios con precio especial para chequeos preventivos.</p>
+          </div>
+        </div>
+        <div id="packages-grid" class="cards-grid">
+          <p class="state-msg">Cargando paquetes disponibles...</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Sobre el laboratorio y ventajas -->
+    <section class="section" id="nosotros">
+      <div class="container about-layout">
+        <div class="about-card">
+          <h2 id="about-title">Sobre Nosotros</h2>
+          <p id="about-text">
+            Somos un laboratorio de análisis clínicos comprometido con la exactitud diagnóstica, calidad y trato humano.
+          </p>
+        </div>
+
+        <div class="benefits-grid">
+          <article class="benefit-item">
+            <h3>Confiabilidad analítica</h3>
+            <p>Procesos estandarizados y control de calidad en cada muestra.</p>
+          </article>
+          <article class="benefit-item">
+            <h3>Indicaciones claras</h3>
+            <p>Consulta requisitos de ayuno o preparación antes de acudir.</p>
+          </article>
+          <article class="benefit-item">
+            <h3>Solicitud ágil</h3>
+            <p>Arma tu lista de estudios y envía tu consulta por WhatsApp en un paso.</p>
+          </article>
+          <article class="benefit-item">
+            <h3>Atención cercana</h3>
+            <p>Orientación directa sobre horarios, disponibilidad y entrega de resultados.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Ubicación y horarios -->
+    <section class="section section-alt" id="ubicacion">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2>Ubicación y horarios</h2>
+            <p class="section-desc">Visítanos o contáctanos para resolver tus dudas.</p>
+          </div>
+        </div>
+
+        <div class="location-grid">
+          <div class="info-panel">
+            <div class="info-row">
+              <strong>Dirección</strong>
+              <p id="lab-address">Por configurar desde el panel administrativo.</p>
+            </div>
+            <div class="info-row">
+              <strong>Horarios de atención</strong>
+              <p id="lab-schedule">Lunes a Sábado: 7:00 AM - 7:00 PM</p>
+            </div>
+            <div class="info-row">
+              <strong>Teléfono y correo</strong>
+              <p id="lab-contact-info">Información disponible en el panel administrativo.</p>
+            </div>
+            <div class="info-actions">
+              <a id="direct-whatsapp-btn" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-whatsapp hidden">
+                Consultar por WhatsApp
+              </a>
+            </div>
+          </div>
+
+          <div class="map-panel" id="map-container">
+            <p class="state-msg">Ubicación en mapa disponible próximamente.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Pie de página -->
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <h3 id="footer-lab-name">Laboratorio Clínico</h3>
+        <p id="footer-privacy" class="footer-privacy">
+          Aviso de Privacidad: Los datos recopilados se utilizan exclusivamente para gestionar su solicitud de estudios clínicos y agendar su atención.
+        </p>
+      </div>
+      <div class="footer-meta">
+        <p id="footer-contact"></p>
+        <div id="footer-social" class="social-links"></div>
+        <a href="./admin.html" class="admin-link">Panel administrativo</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Botón flotante de WhatsApp -->
+  <a id="floating-whatsapp-btn" href="#" target="_blank" rel="noopener noreferrer" class="fab-whatsapp hidden" aria-label="Contactar por WhatsApp">
+    WhatsApp
+  </a>
+
+  <!-- Modal / Cajón del Carrito (se completará en Bloque 3) -->
+  <aside id="cart-drawer" class="cart-drawer hidden" aria-label="Carrito de estudios" aria-modal="true" role="dialog">
+    <div class="cart-backdrop" id="cart-backdrop"></div>
+    <div class="cart-panel">
+      <div class="cart-header">
+        <h2>Tu solicitud de estudios</h2>
+        <button type="button" id="close-cart-btn" class="icon-btn" aria-label="Cerrar carrito">✕</button>
+      </div>
+      <div id="cart-items-container" class="cart-body">
+        <p class="state-msg">El carrito se habilitará en el Bloque 3.</p>
+      </div>
+      <div class="cart-footer">
+        <div class="cart-total-row">
+          <span>Total aproximado (MXN):</span>
+          <strong id="cart-total">$0.00 MXN</strong>
+        </div>
+        <p class="cart-note">Los precios finales y disponibilidad se confirman al enviar tu solicitud.</p>
+      </div>
+    </div>
+  </aside>
+
+  <script type="module" src="./assets/js/app.js"></script>
+</body>
+</html>
