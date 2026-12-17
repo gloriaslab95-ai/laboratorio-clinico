@@ -1,5 +1,69 @@
 import { supabase } from './supabase-client.js';
 
+// Perfiles clínicos editoriales (carrusel curado para que la página luzca siempre completa y profesional)
+const EDITORIAL_PROFILES = [
+  {
+    id: 'editorial-biometria',
+    name: 'Biometría Hemática Completa',
+    category_label: 'Hematología',
+    description: 'Evaluación integral de serie roja, serie blanca y plaquetas para detectar anemia, infecciones o alteraciones hematológicas.',
+    preparation_instructions: 'Ayuno sugerido de 4 a 8 horas (se permite agua simple).',
+    delivery_time: 'Mismo día',
+    price: 220,
+    is_featured: true
+  },
+  {
+    id: 'editorial-quimica-6',
+    name: 'Química Sanguínea de 6 Elementos',
+    category_label: 'Bioquímica Clínica',
+    description: 'Determinación de glucosa, urea, creatinina, ácido úrico, colesterol total y triglicéridos para control metabólico.',
+    preparation_instructions: 'Ayuno estricto de 8 a 12 horas antes de la toma.',
+    delivery_time: 'Mismo día',
+    price: 390,
+    is_featured: true
+  },
+  {
+    id: 'editorial-tiroideo',
+    name: 'Perfil Tiroideo Completo',
+    category_label: 'Endocrinología',
+    description: 'Cuantificación hormonal de TSH, T3 libre, T3 total, T4 libre y T4 total para valoración funcional de la glándula tiroides.',
+    preparation_instructions: 'Ayuno de 8 horas. Si toma levotiroxina, consultar con su médico antes de ingerirla.',
+    delivery_time: '24 horas hábiles',
+    price: 680,
+    is_featured: true
+  },
+  {
+    id: 'editorial-prenatal',
+    name: 'Perfil Prenatal Básico',
+    category_label: 'Control Prenatal',
+    description: 'Incluye biometría hemática, grupo sanguíneo y factor Rh, glucosa, examen general de orina y VDRL.',
+    preparation_instructions: 'Ayuno de 8 horas y primera muestra de orina de la mañana en frasco estéril.',
+    delivery_time: 'Mismo día',
+    price: 590,
+    is_featured: false
+  },
+  {
+    id: 'editorial-lipidos',
+    name: 'Perfil de Lípidos Completo',
+    category_label: 'Riesgo Cardiovascular',
+    description: 'Medición detallada de colesterol total, HDL, LDL, VLDL y triglicéridos para prevención cardiovascular.',
+    preparation_instructions: 'Ayuno estricto de 12 horas. Evitar alcohol 48 horas previas.',
+    delivery_time: 'Mismo día',
+    price: 360,
+    is_featured: false
+  },
+  {
+    id: 'editorial-ego',
+    name: 'Examen General de Orina (EGO)',
+    category_label: 'Uroanálisis',
+    description: 'Análisis físico, químico y microscópico del sedimento urinario para evaluación renal y vías urinarias.',
+    preparation_instructions: 'Recolectar chorro medio de la primera orina de la mañana en recipiente estéril.',
+    delivery_time: 'Mismo día',
+    price: 150,
+    is_featured: false
+  }
+];
+
 const state = {
   settings: null,
   categories: [],
@@ -7,51 +71,51 @@ const state = {
   packages: [],
   selectedCategory: 'all',
   searchQuery: '',
-  sortBy: 'name-asc'
+  sortBy: 'name-asc',
+  activeModalItem: null
 };
 
 const els = {
-  brandLogo: document.getElementById('brand-logo'),
-  brandMark: document.getElementById('brand-mark'),
-  brandName: document.getElementById('brand-name'),
-  heroTitle: document.getElementById('hero-title'),
-  heroSubtitle: document.getElementById('hero-subtitle'),
-  heroImage: document.getElementById('hero-image'),
-  heroPlaceholder: document.getElementById('hero-placeholder'),
+  themeToggleBtn: document.getElementById('theme-toggle-btn'),
   categoriesList: document.getElementById('categories-list'),
-  featuredGrid: document.getElementById('featured-grid'),
+  featuredCarousel: document.getElementById('featured-carousel'),
+  editorialCarousel: document.getElementById('editorial-carousel'),
+  packagesCarousel: document.getElementById('packages-carousel'),
   productsGrid: document.getElementById('products-grid'),
-  packagesGrid: document.getElementById('packages-grid'),
   catalogCount: document.getElementById('catalog-count'),
   searchInput: document.getElementById('search-input'),
   clearSearchBtn: document.getElementById('clear-search-btn'),
   sortSelect: document.getElementById('sort-select'),
   statusBanner: document.getElementById('status-banner'),
-  aboutTitle: document.getElementById('about-title'),
-  aboutText: document.getElementById('about-text'),
-  labAddress: document.getElementById('lab-address'),
-  labSchedule: document.getElementById('lab-schedule'),
-  labContactInfo: document.getElementById('lab-contact-info'),
-  mapContainer: document.getElementById('map-container'),
   directWhatsappBtn: document.getElementById('direct-whatsapp-btn'),
   floatingWhatsappBtn: document.getElementById('floating-whatsapp-btn'),
-  footerLabName: document.getElementById('footer-lab-name'),
-  footerPrivacy: document.getElementById('footer-privacy'),
-  footerContact: document.getElementById('footer-contact'),
-  footerSocial: document.getElementById('footer-social'),
   cartDrawer: document.getElementById('cart-drawer'),
   openCartBtn: document.getElementById('open-cart-btn'),
   closeCartBtn: document.getElementById('close-cart-btn'),
-  cartBackdrop: document.getElementById('cart-backdrop')
+  cartBackdrop: document.getElementById('cart-backdrop'),
+  // Modal
+  studyModal: document.getElementById('study-modal'),
+  modalBackdrop: document.getElementById('modal-backdrop'),
+  closeModalBtn: document.getElementById('close-modal-btn'),
+  modalStudyCat: document.getElementById('modal-study-cat'),
+  modalStudyFeatured: document.getElementById('modal-study-featured'),
+  modalStudyTitle: document.getElementById('modal-study-title'),
+  modalStudyDesc: document.getElementById('modal-study-desc'),
+  modalStudyPrep: document.getElementById('modal-study-prep'),
+  modalStudyDelivery: document.getElementById('modal-study-delivery'),
+  modalIncludedBox: document.getElementById('modal-included-box'),
+  modalStudyIncluded: document.getElementById('modal-study-included'),
+  modalStudyRegular: document.getElementById('modal-study-regular'),
+  modalStudyPrice: document.getElementById('modal-study-price'),
+  modalAddBtn: document.getElementById('modal-add-btn')
 };
 
 function formatMXN(amount) {
-  const num = Number(amount || 0);
   return (
     new Intl.NumberFormat('es-MX', {
       style: 'currency',
       currency: 'MXN'
-    }).format(num) + ' MXN'
+    }).format(Number(amount || 0)) + ' MXN'
   );
 }
 
@@ -64,182 +128,145 @@ function escapeHTML(str = '') {
     .replaceAll("'", '&#39;');
 }
 
-function showError(msg) {
-  els.statusBanner.textContent = msg;
-  els.statusBanner.classList.remove('hidden');
+/* =========================================================
+   MODO CLARO / OSCURO ANIMADO
+   ========================================================= */
+function initTheme() {
+  const saved = localStorage.getItem('gloriaslab_theme') || 'light';
+  document.documentElement.setAttribute('data-theme', saved);
+
+  els.themeToggleBtn.addEventListener('click', () => {
+    const current = document.documentElement.getAttribute('data-theme');
+    const next = current === 'dark' ? 'light' : 'dark';
+    document.documentElement.setAttribute('data-theme', next);
+    localStorage.setItem('gloriaslab_theme', next);
+  });
 }
 
-function hideError() {
-  els.statusBanner.classList.add('hidden');
+/* =========================================================
+   SCROLL REVEAL ANIMATION
+   ========================================================= */
+function initScrollReveal() {
+  const sections = document.querySelectorAll('.reveal-section');
+  const observer = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('is-visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    },
+    { threshold: 0.12 }
+  );
+
+  sections.forEach((sec) => observer.observe(sec));
 }
 
-function syncSeoMetadata(s, labName) {
-  const pageTitle = `${labName} | Estudios y Análisis Médicos`;
-  document.title = pageTitle;
+/* =========================================================
+   PARTÍCULA VOLADORA AL CARRITO
+   ========================================================= */
+function animateFlyToCart(sourceBtn) {
+  if (!sourceBtn || !els.openCartBtn) return;
+  const start = sourceBtn.getBoundingClientRect();
+  const end = els.openCartBtn.getBoundingClientRect();
 
-  const descText = (s.about_text || 'Laboratorio de análisis clínicos y estudios médicos.').slice(0, 160);
-  const metaDesc = document.querySelector('meta[name="description"]');
-  if (metaDesc) {
-    metaDesc.setAttribute('content', descText);
-  }
+  const particle = document.createElement('div');
+  particle.className = 'fly-particle';
+  particle.style.left = `${start.left + start.width / 2}px`;
+  particle.style.top = `${start.top + start.height / 2}px`;
+  document.body.appendChild(particle);
 
-  const ogTitle = document.querySelector('meta[property="og:title"]');
-  if (ogTitle) {
-    ogTitle.setAttribute('content', pageTitle);
-  }
-
-  const ogDesc = document.querySelector('meta[property="og:description"]');
-  if (ogDesc) {
-    ogDesc.setAttribute('content', descText);
-  }
-
-  const schemaEl = document.getElementById('lab-schema-jsonld');
-  if (schemaEl) {
-    const schemaData = {
-      '@context': 'https://schema.org',
-      '@type': 'DiagnosticLab',
-      name: labName,
-      description: s.about_text || 'Laboratorio de análisis clínicos.',
-      telephone: s.phone || undefined,
-      email: s.email || undefined,
-      address: s.address || undefined,
-      image: s.logo_url || s.hero_image_url || undefined,
-      url: window.location.origin
-    };
-    schemaEl.textContent = JSON.stringify(schemaData);
-  }
-}
-
-function renderSettings() {
-  const s = state.settings;
-  if (!s) return;
-
-  const labName = s.lab_name || 'Laboratorio Clínico';
-  syncSeoMetadata(s, labName);
-
-  els.brandName.textContent = labName;
-  els.footerLabName.textContent = labName;
-
-  if (s.logo_url) {
-    els.brandLogo.src = s.logo_url;
-    els.brandLogo.alt = labName;
-    els.brandLogo.classList.remove('hidden');
-    els.brandMark.classList.add('hidden');
-  }
-
-  els.heroTitle.textContent = s.hero_title || 'Análisis clínicos precisos y confiables';
-  els.heroSubtitle.textContent = s.hero_subtitle || '';
-
-  if (s.hero_image_url) {
-    els.heroImage.src = s.hero_image_url;
-    els.heroImage.alt = labName;
-    els.heroImage.classList.remove('hidden');
-    els.heroPlaceholder.classList.add('hidden');
-  }
-
-  els.aboutTitle.textContent = s.about_title || 'Sobre Nosotros';
-  els.aboutText.textContent = s.about_text || '';
-  els.labAddress.textContent = s.address || 'Por configurar desde el panel administrativo.';
-  els.labSchedule.textContent = s.schedule || 'Lunes a Sábado: 7:00 AM - 7:00 PM';
-
-  const contactParts = [];
-  if (s.phone) contactParts.push(`Tel: ${s.phone}`);
-  if (s.email) contactParts.push(`Correo: ${s.email}`);
-  els.labContactInfo.textContent = contactParts.join(' · ') || 'Consulta nuestros canales de atención.';
-  els.footerContact.textContent = contactParts.join(' · ');
-
-  if (s.privacy_notice) {
-    els.footerPrivacy.textContent = s.privacy_notice;
-  }
-
-  els.footerSocial.innerHTML = '';
-  [
-    { label: 'Facebook', url: s.facebook_url },
-    { label: 'Instagram', url: s.instagram_url }
-  ].forEach((net) => {
-    if (net.url && /^https?:\/\//i.test(net.url)) {
-      const a = document.createElement('a');
-      a.href = net.url;
-      a.target = '_blank';
-      a.rel = 'noopener noreferrer';
-      a.textContent = net.label;
-      els.footerSocial.appendChild(a);
-    }
+  requestAnimationFrame(() => {
+    const dx = end.left + end.width / 2 - (start.left + start.width / 2);
+    const dy = end.top + end.height / 2 - (start.top + start.height / 2);
+    particle.style.transform = `translate(${dx}px, ${dy}px) scale(0.35)`;
+    particle.style.opacity = '0.2';
   });
 
-  if (s.google_maps_embed) {
-    if (s.google_maps_embed.includes('<iframe') && s.google_maps_embed.includes('google.com/maps')) {
-      els.mapContainer.innerHTML = s.google_maps_embed;
-    } else if (/^https:\/\/(www\.)?google\.[a-z.]+\/maps/i.test(s.google_maps_embed)) {
-      const link = document.createElement('a');
-      link.href = s.google_maps_embed;
-      link.target = '_blank';
-      link.rel = 'noopener noreferrer';
-      link.className = 'btn btn-primary';
-      link.textContent = 'Ver ubicación en Google Maps';
-      els.mapContainer.innerHTML = '';
-      els.mapContainer.appendChild(link);
-    }
-  }
+  els.openCartBtn.classList.remove('bump');
+  void els.openCartBtn.offsetWidth;
+  els.openCartBtn.classList.add('bump');
 
-  const digits = (s.whatsapp_number || '').replace(/\D/g, '');
-  if (s.whatsapp_enabled && digits.length >= 10) {
-    const text = encodeURIComponent(
-      s.whatsapp_intro_message || 'Hola, deseo solicitar información sobre estudios clínicos.'
-    );
-    const waUrl = `https://wa.me/${digits}?text=${text}`;
-    els.directWhatsappBtn.href = waUrl;
-    els.directWhatsappBtn.classList.remove('hidden');
-    els.floatingWhatsappBtn.href = waUrl;
-    els.floatingWhatsappBtn.classList.remove('hidden');
+  setTimeout(() => particle.remove(), 700);
+}
+
+/* =========================================================
+   MODAL ANIMADO DE DETALLE DE ESTUDIO
+   ========================================================= */
+function openStudyModal(item, isPackage = false) {
+  state.activeModalItem = { item, isPackage };
+
+  const catName =
+    item.category_label ||
+    (isPackage
+      ? 'Paquete Preventivo'
+      : state.categories.find((c) => c.id === item.category_id)?.name || 'Análisis Clínico');
+
+  els.modalStudyCat.textContent = catName;
+  els.modalStudyFeatured.classList.toggle('hidden', !item.is_featured);
+  els.modalStudyTitle.textContent = item.name;
+  els.modalStudyDesc.textContent =
+    item.description || 'Estudio clínico procesado bajo estrictos estándares de calidad analítica en GloriasLab.';
+  els.modalStudyPrep.textContent =
+    item.preparation_instructions || 'Consultar indicaciones de ayuno al confirmar su cita.';
+  els.modalStudyDelivery.textContent = item.delivery_time || 'Entrega oportuna (consultar en recepción).';
+
+  if (isPackage && Array.isArray(item.included_names) && item.included_names.length > 0) {
+    els.modalIncludedBox.classList.remove('hidden');
+    els.modalStudyIncluded.textContent = item.included_names.join(' · ');
   } else {
-    els.directWhatsappBtn.classList.add('hidden');
-    els.floatingWhatsappBtn.classList.add('hidden');
+    els.modalIncludedBox.classList.add('hidden');
   }
+
+  if (isPackage && Number(item.regular_price) > Number(item.price)) {
+    els.modalStudyRegular.textContent = formatMXN(item.regular_price);
+    els.modalStudyRegular.classList.remove('hidden');
+  } else {
+    els.modalStudyRegular.classList.add('hidden');
+  }
+
+  els.modalStudyPrice.textContent = formatMXN(item.price);
+  els.studyModal.classList.remove('hidden');
 }
 
-function renderCategories() {
-  const buttons = [
-    `<button type="button" class="category-pill ${state.selectedCategory === 'all' ? 'active' : ''}" data-category="all">Todos</button>`
-  ];
-
-  state.categories.forEach((cat) => {
-    const activeClass = state.selectedCategory === cat.id ? 'active' : '';
-    buttons.push(
-      `<button type="button" class="category-pill ${activeClass}" data-category="${escapeHTML(cat.id)}">${escapeHTML(cat.name)}</button>`
-    );
-  });
-
-  els.categoriesList.innerHTML = buttons.join('');
+function closeStudyModal() {
+  els.studyModal.classList.add('hidden');
+  state.activeModalItem = null;
 }
 
-function buildProductCard(item, isPackage = false) {
-  const categoryName = isPackage
-    ? 'Paquete promocional'
-    : state.categories.find((c) => c.id === item.category_id)?.name || 'Estudio clínico';
+/* =========================================================
+   CONSTRUCCIÓN DE TARJETAS
+   ========================================================= */
+function buildCard(item, options = {}) {
+  const { isPackage = false, isEditorial = false } = options;
+
+  const categoryName =
+    item.category_label ||
+    (isPackage
+      ? 'Paquete'
+      : state.categories.find((c) => c.id === item.category_id)?.name || 'Análisis Clínico');
+
+  const initials = item.name
+    .split(' ')
+    .slice(0, 2)
+    .map((w) => w[0])
+    .join('')
+    .toUpperCase();
 
   const mediaHtml = item.image_url
     ? `<img src="${escapeHTML(item.image_url)}" alt="${escapeHTML(item.name)}" loading="lazy" />`
-    : `<span class="card-icon-fallback">${isPackage ? '★' : '+'}</span>`;
-
-  const detailsLines = [];
-  if (item.preparation_instructions) {
-    detailsLines.push(`<p><strong>Preparación:</strong> ${escapeHTML(item.preparation_instructions)}</p>`);
-  }
-  if (item.delivery_time) {
-    detailsLines.push(`<p><strong>Entrega estimada:</strong> ${escapeHTML(item.delivery_time)}</p>`);
-  }
-  if (isPackage && Array.isArray(item.included_names) && item.included_names.length > 0) {
-    detailsLines.push(`<p><strong>Incluye:</strong> ${escapeHTML(item.included_names.join(', '))}</p>`);
-  }
+    : `<span class="card-monogram-art">${escapeHTML(initials || 'GL')}</span>`;
 
   const regularPriceHtml =
     isPackage && Number(item.regular_price) > Number(item.price)
       ? `<span class="price-regular">${formatMXN(item.regular_price)}</span>`
       : '';
 
+  const itemType = isPackage ? 'package' : isEditorial ? 'editorial' : 'product';
+
   return `
-    <article class="card">
+    <article class="card card-clickable" data-open-modal="true" data-type="${itemType}" data-id="${escapeHTML(item.id)}">
       <div class="card-media">${mediaHtml}</div>
       <div class="card-body">
         <div class="card-meta">
@@ -248,43 +275,70 @@ function buildProductCard(item, isPackage = false) {
         </div>
         <h3 class="card-title">${escapeHTML(item.name)}</h3>
         ${item.description ? `<p class="card-desc">${escapeHTML(item.description)}</p>` : ''}
-        ${detailsLines.length > 0 ? `<div class="card-details">${detailsLines.join('')}</div>` : ''}
+        <div class="card-details">
+          <p><strong>Preparación:</strong> ${escapeHTML(item.preparation_instructions || 'Consultar indicaciones')}</p>
+          <p><strong>Entrega:</strong> ${escapeHTML(item.delivery_time || 'Mismo día / 24 hrs')}</p>
+        </div>
       </div>
       <div class="card-footer">
         <div class="price-box">
           ${regularPriceHtml}
           <span class="price-current">${formatMXN(item.price)}</span>
         </div>
-        <button
-          type="button"
-          class="btn btn-primary add-to-cart-btn"
-          data-type="${isPackage ? 'package' : 'product'}"
-          data-id="${escapeHTML(item.id)}"
-        >
-          Agregar al carrito
-        </button>
+        <div class="card-actions-group">
+          <button
+            type="button"
+            class="btn-detail"
+            data-open-modal="true"
+            data-type="${itemType}"
+            data-id="${escapeHTML(item.id)}"
+          >
+            Detalle
+          </button>
+          <button
+            type="button"
+            class="btn-add-sm add-to-cart-btn"
+            data-type="${itemType}"
+            data-id="${escapeHTML(item.id)}"
+          >
+            + Solicitar
+          </button>
+        </div>
       </div>
     </article>
   `;
 }
 
-function getFilteredAndSortedProducts() {
-  const q = state.searchQuery.trim().toLowerCase();
+function renderCategories() {
+  const buttons = [
+    `<button type="button" class="category-pill ${state.selectedCategory === 'all' ? 'active' : ''}" data-category="all">Todos</button>`
+  ];
 
-  const list = state.products.filter((p) => {
-    const matchesCategory = state.selectedCategory === 'all' || p.category_id === state.selectedCategory;
-    if (!matchesCategory) return false;
-    if (!q) return true;
-
-    const catName = state.categories.find((c) => c.id === p.category_id)?.name || '';
-    return (
-      p.name.toLowerCase().includes(q) ||
-      (p.description || '').toLowerCase().includes(q) ||
-      catName.toLowerCase().includes(q)
+  state.categories.forEach((cat) => {
+    const active = state.selectedCategory === cat.id ? 'active' : '';
+    buttons.push(
+      `<button type="button" class="category-pill ${active}" data-category="${escapeHTML(cat.id)}">${escapeHTML(cat.name)}</button>`
     );
   });
 
-  list.sort((a, b) => {
+  els.categoriesList.innerHTML = buttons.join('');
+}
+
+function getFilteredProducts() {
+  const q = state.searchQuery.trim().toLowerCase();
+  const baseList = state.products.length > 0 ? state.products : EDITORIAL_PROFILES;
+
+  const filtered = baseList.filter((p) => {
+    const matchesCat = state.selectedCategory === 'all' || p.category_id === state.selectedCategory;
+    if (!matchesCat) return false;
+    if (!q) return true;
+    return (
+      p.name.toLowerCase().includes(q) ||
+      (p.description || '').toLowerCase().includes(q)
+    );
+  });
+
+  filtered.sort((a, b) => {
     if (state.sortBy === 'name-asc') return a.name.localeCompare(b.name, 'es');
     if (state.sortBy === 'name-desc') return b.name.localeCompare(a.name, 'es');
     if (state.sortBy === 'price-asc') return Number(a.price) - Number(b.price);
@@ -292,55 +346,94 @@ function getFilteredAndSortedProducts() {
     return 0;
   });
 
-  return list;
+  return filtered;
 }
 
-function renderCatalog() {
-  const featured = state.products.filter((p) => p.is_featured);
-  els.featuredGrid.innerHTML =
-    featured.length > 0
-      ? featured.map((p) => buildProductCard(p, false)).join('')
-      : '<p class="state-msg">No hay estudios destacados por el momento.</p>';
+function renderAllViews() {
+  // 1. Carrusel Destacados (de BD o respaldo editorial)
+  const dbFeatured = state.products.filter((p) => p.is_featured);
+  if (dbFeatured.length > 0) {
+    els.featuredCarousel.innerHTML = dbFeatured.map((p) => buildCard(p)).join('');
+  } else {
+    els.featuredCarousel.innerHTML = EDITORIAL_PROFILES.slice(0, 4)
+      .map((p) => buildCard(p, { isEditorial: true }))
+      .join('');
+  }
 
-  const filtered = getFilteredAndSortedProducts();
-  els.catalogCount.textContent = `${filtered.length} ${filtered.length === 1 ? 'estudio disponible' : 'estudios disponibles'}`;
+  // 2. Carrusel Perfiles Recomendados (Curaduría)
+  els.editorialCarousel.innerHTML = EDITORIAL_PROFILES.map((p) =>
+    buildCard(p, { isEditorial: true })
+  ).join('');
 
+  // 3. Catálogo general
+  const catalogList = getFilteredProducts();
+  const isFallback = state.products.length === 0;
+  els.catalogCount.textContent = `${catalogList.length} ${catalogList.length === 1 ? 'estudio disponible' : 'estudios disponibles'}`;
   els.productsGrid.innerHTML =
-    filtered.length > 0
-      ? filtered.map((p) => buildProductCard(p, false)).join('')
-      : '<p class="state-msg">No se encontraron estudios con los criterios seleccionados.</p>';
+    catalogList.length > 0
+      ? catalogList.map((p) => buildCard(p, { isEditorial: isFallback })).join('')
+      : '<p class="state-msg">No se encontraron estudios con ese criterio de búsqueda.</p>';
 
-  els.packagesGrid.innerHTML =
-    state.packages.length > 0
-      ? state.packages.map((pkg) => buildProductCard(pkg, true)).join('')
-      : '<p class="state-msg">Aún no hay paquetes activos.</p>';
+  // 4. Carrusel Paquetes
+  if (state.packages.length > 0) {
+    els.packagesCarousel.innerHTML = state.packages
+      .map((pkg) => buildCard(pkg, { isPackage: true }))
+      .join('');
+  } else {
+    els.packagesCarousel.innerHTML = EDITORIAL_PROFILES.slice(2, 6)
+      .map((p) => buildCard(p, { isEditorial: true }))
+      .join('');
+  }
+}
+
+function renderWhatsAppButtons() {
+  const s = state.settings;
+  const rawNumber = s?.whatsapp_number || '522949427536';
+  const digits = rawNumber.replace(/\D/g, '');
+  const enabled = s ? s.whatsapp_enabled !== false : true;
+
+  if (enabled && digits.length >= 10) {
+    const text = encodeURIComponent(
+      s?.whatsapp_intro_message || 'Hola GloriasLab, deseo solicitar información sobre estudios clínicos.'
+    );
+    const waUrl = `https://wa.me/${digits}?text=${text}`;
+    els.directWhatsappBtn.href = waUrl;
+    els.directWhatsappBtn.classList.remove('hidden');
+    els.floatingWhatsappBtn.href = waUrl;
+    els.floatingWhatsappBtn.classList.remove('hidden');
+  }
+}
+
+function findItemByTypeAndId(type, id) {
+  if (type === 'package') {
+    return { item: state.packages.find((x) => x.id === id), isPackage: true };
+  }
+  if (type === 'editorial') {
+    return { item: EDITORIAL_PROFILES.find((x) => x.id === id), isPackage: false };
+  }
+  return {
+    item: state.products.find((x) => x.id === id) || EDITORIAL_PROFILES.find((x) => x.id === id),
+    isPackage: false
+  };
 }
 
 async function loadData() {
-  hideError();
-
   try {
     const [settingsRes, categoriesRes, productsRes, packagesRes, pkgItemsRes] = await Promise.all([
-      supabase.from('settings').select('*').eq('id', 1).single(),
+      supabase.from('settings').select('whatsapp_number, whatsapp_enabled, whatsapp_intro_message').eq('id', 1).maybeSingle(),
       supabase.from('categories').select('*').eq('is_active', true).order('sort_order', { ascending: true }),
       supabase.from('products').select('*').eq('is_active', true).order('name', { ascending: true }),
       supabase.from('packages').select('*').eq('is_active', true).order('name', { ascending: true }),
       supabase.from('package_items').select('package_id, product_id')
     ]);
 
-    if (settingsRes.error) throw settingsRes.error;
-    if (categoriesRes.error) throw categoriesRes.error;
-    if (productsRes.error) throw productsRes.error;
-    if (packagesRes.error) throw packagesRes.error;
-
-    state.settings = settingsRes.data;
+    state.settings = settingsRes.data || null;
     state.categories = categoriesRes.data || [];
     state.products = productsRes.data || [];
 
     const productMap = new Map(state.products.map((p) => [p.id, p.name]));
     const itemsByPkg = new Map();
-
-    if (!pkgItemsRes.error && Array.isArray(pkgItemsRes.data)) {
+    if (Array.isArray(pkgItemsRes.data)) {
       pkgItemsRes.data.forEach((row) => {
         const name = productMap.get(row.product_id);
         if (name) {
@@ -356,61 +449,118 @@ async function loadData() {
       included_names: itemsByPkg.get(pkg.id) || []
     }));
 
-    renderSettings();
+    // Exponer catálogo combinado globalmente para el carrito
+    window.__GLORIASLAB_CATALOG__ = {
+      products: [...state.products, ...EDITORIAL_PROFILES],
+      packages: state.packages,
+      settings: state.settings
+    };
+
+    renderWhatsAppButtons();
     renderCategories();
-    renderCatalog();
+    renderAllViews();
   } catch (err) {
-    console.error('Error al cargar datos de Supabase:', err);
-    showError('No fue posible cargar la información del laboratorio. Verifica la conexión y configuración de Supabase.');
-    els.productsGrid.innerHTML = '<p class="state-msg">Error al cargar el catálogo.</p>';
-    els.packagesGrid.innerHTML = '<p class="state-msg">Error al cargar paquetes.</p>';
+    console.error('Cargando modo respaldo:', err);
+    window.__GLORIASLAB_CATALOG__ = {
+      products: EDITORIAL_PROFILES,
+      packages: [],
+      settings: null
+    };
+    renderWhatsAppButtons();
+    renderAllViews();
   }
 }
 
 function bindEvents() {
-  els.categoriesList.addEventListener('click', (e) => {
-    const btn = e.target.closest('.category-pill');
-    if (!btn) return;
-    state.selectedCategory = btn.dataset.category;
-    renderCategories();
-    renderCatalog();
+  // Flechas de carruseles
+  document.querySelectorAll('.carousel-arrow').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const track = document.getElementById(btn.dataset.carousel);
+      if (!track) return;
+      const dir = Number(btn.dataset.dir || 1);
+      track.scrollBy({ left: dir * 340, behavior: 'smooth' });
+    });
   });
 
+  // Categorías
+  els.categoriesList.addEventListener('click', (e) => {
+    const pill = e.target.closest('.category-pill');
+    if (!pill) return;
+    state.selectedCategory = pill.dataset.category;
+    renderCategories();
+    renderAllViews();
+  });
+
+  // Buscador
   els.searchInput.addEventListener('input', (e) => {
     state.searchQuery = e.target.value;
     els.clearSearchBtn.classList.toggle('hidden', !state.searchQuery.trim());
-    renderCatalog();
+    renderAllViews();
   });
 
   els.clearSearchBtn.addEventListener('click', () => {
     state.searchQuery = '';
     els.searchInput.value = '';
     els.clearSearchBtn.classList.add('hidden');
-    renderCatalog();
+    renderAllViews();
   });
 
   els.sortSelect.addEventListener('change', (e) => {
     state.sortBy = e.target.value;
-    renderCatalog();
+    renderAllViews();
   });
 
+  // Delegación: Agregar al carrito vs Abrir Modal
   document.addEventListener('click', (e) => {
     const addBtn = e.target.closest('.add-to-cart-btn');
-    if (!addBtn) return;
+    if (addBtn) {
+      e.stopPropagation();
+      animateFlyToCart(addBtn);
+      document.dispatchEvent(
+        new CustomEvent('lab:add-to-cart', {
+          detail: {
+            type: addBtn.dataset.type,
+            id: addBtn.dataset.id
+          }
+        })
+      );
+      return;
+    }
+
+    const modalTrigger = e.target.closest('[data-open-modal="true"]');
+    if (modalTrigger) {
+      const found = findItemByTypeAndId(modalTrigger.dataset.type, modalTrigger.dataset.id);
+      if (found?.item) {
+        openStudyModal(found.item, found.isPackage);
+      }
+    }
+  });
+
+  // Modal controls
+  els.closeModalBtn.addEventListener('click', closeStudyModal);
+  els.modalBackdrop.addEventListener('click', closeStudyModal);
+  els.modalAddBtn.addEventListener('click', () => {
+    if (!state.activeModalItem) return;
+    const { item, isPackage } = state.activeModalItem;
+    animateFlyToCart(els.modalAddBtn);
     document.dispatchEvent(
       new CustomEvent('lab:add-to-cart', {
         detail: {
-          type: addBtn.dataset.type,
-          id: addBtn.dataset.id
+          type: isPackage ? 'package' : 'product',
+          id: item.id
         }
       })
     );
+    closeStudyModal();
   });
 
+  // Carrito Drawer
   els.openCartBtn.addEventListener('click', () => els.cartDrawer.classList.remove('hidden'));
   els.closeCartBtn.addEventListener('click', () => els.cartDrawer.classList.add('hidden'));
   els.cartBackdrop.addEventListener('click', () => els.cartDrawer.classList.add('hidden'));
 }
 
+initTheme();
+initScrollReveal();
 bindEvents();
 loadData();
