@@ -47,10 +47,12 @@ const els = {
 
 function formatMXN(amount) {
   const num = Number(amount || 0);
-  return new Intl.NumberFormat('es-MX', {
-    style: 'currency',
-    currency: 'MXN'
-  }).format(num) + ' MXN';
+  return (
+    new Intl.NumberFormat('es-MX', {
+      style: 'currency',
+      currency: 'MXN'
+    }).format(num) + ' MXN'
+  );
 }
 
 function escapeHTML(str = '') {
@@ -71,12 +73,50 @@ function hideError() {
   els.statusBanner.classList.add('hidden');
 }
 
+function syncSeoMetadata(s, labName) {
+  const pageTitle = `${labName} | Estudios y Análisis Médicos`;
+  document.title = pageTitle;
+
+  const descText = (s.about_text || 'Laboratorio de análisis clínicos y estudios médicos.').slice(0, 160);
+  const metaDesc = document.querySelector('meta[name="description"]');
+  if (metaDesc) {
+    metaDesc.setAttribute('content', descText);
+  }
+
+  const ogTitle = document.querySelector('meta[property="og:title"]');
+  if (ogTitle) {
+    ogTitle.setAttribute('content', pageTitle);
+  }
+
+  const ogDesc = document.querySelector('meta[property="og:description"]');
+  if (ogDesc) {
+    ogDesc.setAttribute('content', descText);
+  }
+
+  const schemaEl = document.getElementById('lab-schema-jsonld');
+  if (schemaEl) {
+    const schemaData = {
+      '@context': 'https://schema.org',
+      '@type': 'DiagnosticLab',
+      name: labName,
+      description: s.about_text || 'Laboratorio de análisis clínicos.',
+      telephone: s.phone || undefined,
+      email: s.email || undefined,
+      address: s.address || undefined,
+      image: s.logo_url || s.hero_image_url || undefined,
+      url: window.location.origin
+    };
+    schemaEl.textContent = JSON.stringify(schemaData);
+  }
+}
+
 function renderSettings() {
   const s = state.settings;
   if (!s) return;
 
   const labName = s.lab_name || 'Laboratorio Clínico';
-  document.title = `${labName} | Estudios y Análisis Médicos`;
+  syncSeoMetadata(s, labName);
+
   els.brandName.textContent = labName;
   els.footerLabName.textContent = labName;
 
@@ -112,7 +152,6 @@ function renderSettings() {
     els.footerPrivacy.textContent = s.privacy_notice;
   }
 
-  // Enlaces sociales seguros
   els.footerSocial.innerHTML = '';
   [
     { label: 'Facebook', url: s.facebook_url },
@@ -128,9 +167,7 @@ function renderSettings() {
     }
   });
 
-  // Mapa incrustado validando que sea iframe o URL de Google Maps
   if (s.google_maps_embed) {
-    const cleanPhone = (s.whatsapp_number || '').replace(/\D/g, '');
     if (s.google_maps_embed.includes('<iframe') && s.google_maps_embed.includes('google.com/maps')) {
       els.mapContainer.innerHTML = s.google_maps_embed;
     } else if (/^https:\/\/(www\.)?google\.[a-z.]+\/maps/i.test(s.google_maps_embed)) {
@@ -143,13 +180,13 @@ function renderSettings() {
       els.mapContainer.innerHTML = '';
       els.mapContainer.appendChild(link);
     }
-    void cleanPhone;
   }
 
-  // Botones de contacto directo por WhatsApp si está habilitado y tiene número
   const digits = (s.whatsapp_number || '').replace(/\D/g, '');
   if (s.whatsapp_enabled && digits.length >= 10) {
-    const text = encodeURIComponent(s.whatsapp_intro_message || 'Hola, deseo solicitar información sobre estudios clínicos.');
+    const text = encodeURIComponent(
+      s.whatsapp_intro_message || 'Hola, deseo solicitar información sobre estudios clínicos.'
+    );
     const waUrl = `https://wa.me/${digits}?text=${text}`;
     els.directWhatsappBtn.href = waUrl;
     els.directWhatsappBtn.classList.remove('hidden');
@@ -179,7 +216,7 @@ function renderCategories() {
 function buildProductCard(item, isPackage = false) {
   const categoryName = isPackage
     ? 'Paquete promocional'
-    : (state.categories.find((c) => c.id === item.category_id)?.name || 'Estudio clínico');
+    : state.categories.find((c) => c.id === item.category_id)?.name || 'Estudio clínico';
 
   const mediaHtml = item.image_url
     ? `<img src="${escapeHTML(item.image_url)}" alt="${escapeHTML(item.name)}" loading="lazy" />`
@@ -234,7 +271,7 @@ function buildProductCard(item, isPackage = false) {
 function getFilteredAndSortedProducts() {
   const q = state.searchQuery.trim().toLowerCase();
 
-  let list = state.products.filter((p) => {
+  const list = state.products.filter((p) => {
     const matchesCategory = state.selectedCategory === 'all' || p.category_id === state.selectedCategory;
     if (!matchesCategory) return false;
     if (!q) return true;
@@ -357,7 +394,6 @@ function bindEvents() {
     renderCatalog();
   });
 
-  // Delegación para botones de agregar al carrito (se conectará en Bloque 3)
   document.addEventListener('click', (e) => {
     const addBtn = e.target.closest('.add-to-cart-btn');
     if (!addBtn) return;
@@ -371,7 +407,6 @@ function bindEvents() {
     );
   });
 
-  // Abrir/cerrar drawer del carrito
   els.openCartBtn.addEventListener('click', () => els.cartDrawer.classList.remove('hidden'));
   els.closeCartBtn.addEventListener('click', () => els.cartDrawer.classList.add('hidden'));
   els.cartBackdrop.addEventListener('click', () => els.cartDrawer.classList.add('hidden'));
