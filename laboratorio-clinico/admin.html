@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Panel Administrativo | Laboratorio Clínico</title>
+  <title>GloriasLab | Panel Administrativo</title>
   <meta name="robots" content="noindex, nofollow" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -11,219 +11,281 @@
   <link rel="stylesheet" href="./assets/css/admin.css" />
 </head>
 <body>
-  <!-- Vista de Inicio de Sesión -->
-  <section id="login-view" class="login-wrap">
+  <!-- Pantalla de inicio de sesión -->
+  <section id="login-view" class="login-screen">
     <div class="login-card">
       <div class="login-brand">
-        <span class="brand-mark">+</span>
+        <span class="brand-mark">GL</span>
         <div>
-          <h1>Administración</h1>
+          <h1>GloriasLab Admin</h1>
           <p>Acceso exclusivo para personal autorizado</p>
         </div>
       </div>
 
-      <div id="login-alert" class="alert alert-error hidden" role="alert"></div>
+      <div id="login-error" class="alert alert-error hidden" role="alert"></div>
 
       <form id="login-form" class="form-stack">
-        <label class="field">
-          <span>Correo electrónico</span>
-          <input type="email" id="login-email" required autocomplete="username" placeholder="admin@laboratorio.com" />
-        </label>
-        <label class="field">
-          <span>Contraseña</span>
-          <input type="password" id="login-password" required autocomplete="current-password" placeholder="••••••••" />
-        </label>
-        <button type="submit" id="login-submit-btn" class="btn btn-primary btn-full">Iniciar sesión</button>
+        <div class="form-group">
+          <label for="login-email">Correo electrónico</label>
+          <input type="email" id="login-email" required autocomplete="email" />
+        </div>
+        <div class="form-group">
+          <label for="login-password">Contraseña</label>
+          <input type="password" id="login-password" required autocomplete="current-password" />
+        </div>
+        <button type="submit" id="login-submit-btn" class="btn btn-primary btn-block">
+          Iniciar sesión
+        </button>
       </form>
 
       <div class="login-footer">
-        <a href="./index.html">← Volver a la tienda pública</a>
+        <a href="./index.html">← Volver al sitio público de GloriasLab</a>
       </div>
     </div>
   </section>
 
-  <!-- Vista Principal del Dashboard -->
+  <!-- Panel Administrativo Principal -->
   <div id="dashboard-view" class="admin-layout hidden">
     <aside class="sidebar">
       <div class="sidebar-header">
-        <span class="brand-mark">+</span>
+        <span class="brand-mark">GL</span>
         <div>
-          <strong id="sidebar-lab-name">Laboratorio</strong>
-          <small id="sidebar-user-role">Administrador</small>
+          <strong>GloriasLab</strong>
+          <small id="current-user-role">Administrador</small>
         </div>
       </div>
 
-      <nav class="sidebar-nav" aria-label="Módulos administrativos">
-        <button type="button" class="nav-item active" data-tab="inicio">A. Inicio</button>
-        <button type="button" class="nav-item" data-tab="estudios">B. Estudios</button>
-        <button type="button" class="nav-item" data-tab="categorias">C. Categorías</button>
-        <button type="button" class="nav-item" data-tab="paquetes">D. Paquetes</button>
-        <button type="button" class="nav-item" data-tab="pedidos">E. Pedidos</button>
-        <button type="button" class="nav-item" data-tab="whatsapp">F. WhatsApp</button>
-        <button type="button" class="nav-item" data-tab="laboratorio">G. Laboratorio</button>
-        <button type="button" class="nav-item" data-tab="contenido">H. Diseño y contenido</button>
-        <button type="button" class="nav-item" data-tab="usuarios">I. Usuarios</button>
+      <nav class="sidebar-nav" aria-label="Módulos del panel">
+        <button type="button" class="nav-item active" data-section="sec-overview">A. Inicio</button>
+        <button type="button" class="nav-item" data-section="sec-products">B. Estudios</button>
+        <button type="button" class="nav-item" data-section="sec-packages">C. Paquetes</button>
+        <button type="button" class="nav-item" data-section="sec-categories">D. Categorías</button>
+        <button type="button" class="nav-item" data-section="sec-orders">E. Pedidos</button>
+        <button type="button" class="nav-item" data-section="sec-whatsapp">F. WhatsApp</button>
+        <button type="button" class="nav-item superadmin-only hidden" data-section="sec-users">G. Usuarios</button>
       </nav>
 
       <div class="sidebar-footer">
-        <a href="./index.html" target="_blank" rel="noopener noreferrer" class="btn btn-ghost btn-full">Ver tienda pública</a>
-        <button type="button" id="logout-btn" class="btn btn-danger btn-full">Cerrar sesión</button>
+        <a href="./index.html" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm btn-block">
+          Ver sitio público
+        </a>
+        <button type="button" id="logout-btn" class="btn btn-danger btn-sm btn-block">
+          Cerrar sesión
+        </button>
       </div>
     </aside>
 
     <main class="admin-main">
       <header class="topbar">
         <h2 id="topbar-title">Resumen General</h2>
-        <span id="topbar-user-email" class="user-badge"></span>
+        <span id="current-user-email" class="user-pill"></span>
       </header>
 
-      <div id="admin-toast" class="alert hidden" role="status"></div>
+      <div id="toast-banner" class="toast hidden" role="status"></div>
 
-      <!-- MÓDULO A: INICIO -->
-      <section id="tab-inicio" class="tab-panel">
-        <div class="stats-grid">
-          <article class="stat-card">
-            <span>Total de solicitudes</span>
-            <strong id="stat-total-orders">0</strong>
+      <!-- A. Resumen general -->
+      <section id="sec-overview" class="module-section">
+        <div class="kpi-grid">
+          <article class="kpi-card">
+            <span class="kpi-label">Estudios activos</span>
+            <strong id="kpi-products" class="kpi-value">0</strong>
           </article>
-          <article class="stat-card">
-            <span>Pendientes</span>
-            <strong id="stat-pending-orders">0</strong>
+          <article class="kpi-card">
+            <span class="kpi-label">Paquetes activos</span>
+            <strong id="kpi-packages" class="kpi-value">0</strong>
           </article>
-          <article class="stat-card">
-            <span>Confirmadas / Atendidas</span>
-            <strong id="stat-confirmed-orders">0</strong>
+          <article class="kpi-card">
+            <span class="kpi-label">Categorías</span>
+            <strong id="kpi-categories" class="kpi-value">0</strong>
           </article>
-          <article class="stat-card">
-            <span>Estudios activos</span>
-            <strong id="stat-active-products">0</strong>
+          <article class="kpi-card">
+            <span class="kpi-label">Pedidos registrados</span>
+            <strong id="kpi-orders" class="kpi-value">0</strong>
           </article>
         </div>
 
-        <div class="dashboard-cols">
-          <div class="panel-card">
-            <h3>Estudios más solicitados</h3>
-            <div id="top-studies-list" class="simple-list">
-              <p class="muted">Sin datos registrados aún.</p>
-            </div>
-          </div>
-          <div class="panel-card">
-            <h3>Solicitudes recientes</h3>
-            <div id="recent-orders-list" class="simple-list">
-              <p class="muted">Sin solicitudes recientes.</p>
-            </div>
+        <div class="panel-card">
+          <h3>Últimas solicitudes recibidas</h3>
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Folio</th>
+                  <th>Cliente</th>
+                  <th>Total</th>
+                  <th>Estado</th>
+                  <th>Fecha</th>
+                </tr>
+              </thead>
+              <tbody id="recent-orders-tbody">
+                <tr><td colspan="5">Cargando...</td></tr>
+              </tbody>
+            </table>
           </div>
         </div>
       </section>
 
-      <!-- MÓDULO B: GESTIÓN DE ESTUDIOS -->
-      <section id="tab-estudios" class="tab-panel hidden">
+      <!-- B. Gestión de Estudios -->
+      <section id="sec-products" class="module-section hidden">
         <div class="panel-card">
-          <h3 id="product-form-title">Nuevo estudio clínico</h3>
+          <h3 id="product-form-title">Nuevo Estudio Clínico</h3>
           <form id="product-form" class="form-grid">
             <input type="hidden" id="prod-id" />
-            <label class="field">
-              <span>Nombre del estudio *</span>
-              <input type="text" id="prod-name" required placeholder="Ej. Biometría hemática completa" />
-            </label>
-            <label class="field">
-              <span>Categoría *</span>
-              <select id="prod-category" required></select>
-            </label>
-            <label class="field">
-              <span>Precio (MXN) *</span>
-              <input type="number" id="prod-price" step="0.01" min="0" required placeholder="250.00" />
-            </label>
-            <label class="field">
-              <span>Tiempo estimado de entrega</span>
-              <input type="text" id="prod-delivery" placeholder="Ej. Mismo día por la tarde" />
-            </label>
-            <label class="field full-span">
-              <span>Descripción</span>
-              <textarea id="prod-desc" rows="2" placeholder="Descripción breve del estudio clínico..."></textarea>
-            </label>
-            <label class="field full-span">
-              <span>Indicaciones de preparación</span>
-              <textarea id="prod-prep" rows="2" placeholder="Ej. Ayuno de 8 a 12 horas."></textarea>
-            </label>
-            <label class="field">
-              <span>Subir fotografía (opcional)</span>
-              <input type="file" id="prod-image-file" accept="image/*" />
-            </label>
-            <label class="field">
-              <span>URL de imagen actual</span>
-              <input type="url" id="prod-image-url" placeholder="https://..." />
-            </label>
-            <div class="checks-row full-span">
-              <label class="check-label">
-                <input type="checkbox" id="prod-featured" />
-                <span>Mostrar en Estudios Destacados</span>
-              </label>
-              <label class="check-label">
-                <input type="checkbox" id="prod-active" checked />
-                <span>Estudio activo (visible en tienda)</span>
-              </label>
+            <div class="form-group">
+              <label for="prod-name">Nombre del estudio *</label>
+              <input type="text" id="prod-name" required />
             </div>
-            <div class="form-actions full-span">
-              <button type="submit" class="btn btn-primary" id="save-product-btn">Guardar estudio</button>
-              <button type="button" class="btn btn-ghost" id="reset-product-btn">Limpiar formulario</button>
+            <div class="form-group">
+              <label for="prod-category">Categoría</label>
+              <select id="prod-category">
+                <option value="">Sin categoría</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="prod-price">Precio (MXN) *</label>
+              <input type="number" id="prod-price" step="0.01" min="0" required />
+            </div>
+            <div class="form-group">
+              <label for="prod-delivery">Tiempo de entrega estimado</label>
+              <input type="text" id="prod-delivery" placeholder="Ej. Mismo día / 24 horas" />
+            </div>
+            <div class="form-group full-col">
+              <label for="prod-desc">Descripción</label>
+              <textarea id="prod-desc" rows="2"></textarea>
+            </div>
+            <div class="form-group full-col">
+              <label for="prod-prep">Indicaciones / preparación</label>
+              <textarea id="prod-prep" rows="2" placeholder="Ej. Ayuno de 8 a 12 horas"></textarea>
+            </div>
+            <div class="form-group">
+              <label for="prod-image-file">Subir imagen (opcional)</label>
+              <input type="file" id="prod-image-file" accept="image/jpeg,image/png,image/webp" />
+            </div>
+            <div class="form-group">
+              <label for="prod-image-url">O URL de imagen</label>
+              <input type="url" id="prod-image-url" placeholder="https://..." />
+            </div>
+            <div class="form-group checkbox-row">
+              <label><input type="checkbox" id="prod-featured" /> Estudio destacado</label>
+              <label><input type="checkbox" id="prod-active" checked /> Visible en catálogo</label>
+            </div>
+            <div class="form-actions full-col">
+              <button type="submit" class="btn btn-primary">Guardar estudio</button>
+              <button type="button" id="prod-cancel-btn" class="btn btn-secondary hidden">Cancelar edición</button>
             </div>
           </form>
         </div>
 
         <div class="panel-card">
-          <div class="panel-head-inline">
-            <h3>Catálogo registrado</h3>
-            <input type="search" id="admin-prod-search" class="input-sm" placeholder="Filtrar estudios..." />
+          <div class="panel-head-row">
+            <h3>Estudios registrados</h3>
+            <input type="search" id="admin-prod-search" class="input-sm" placeholder="Filtrar por nombre..." />
           </div>
           <div class="table-wrap">
             <table class="data-table">
               <thead>
                 <tr>
-                  <th>Estudio</th>
+                  <th>Nombre</th>
                   <th>Categoría</th>
                   <th>Precio</th>
                   <th>Estado</th>
                   <th>Acciones</th>
                 </tr>
               </thead>
-              <tbody id="admin-products-tbody"></tbody>
+              <tbody id="products-tbody"></tbody>
             </table>
           </div>
         </div>
       </section>
 
-      <!-- MÓDULO C: CATEGORÍAS -->
-      <section id="tab-categorias" class="tab-panel hidden">
+      <!-- C. Paquetes y promociones -->
+      <section id="sec-packages" class="module-section hidden">
         <div class="panel-card">
-          <h3 id="cat-form-title">Nueva categoría</h3>
+          <h3 id="package-form-title">Nuevo Paquete Promocional</h3>
+          <form id="package-form" class="form-grid">
+            <input type="hidden" id="pkg-id" />
+            <div class="form-group">
+              <label for="pkg-name">Nombre del paquete *</label>
+              <input type="text" id="pkg-name" required />
+            </div>
+            <div class="form-group">
+              <label for="pkg-price">Precio promocional (MXN) *</label>
+              <input type="number" id="pkg-price" step="0.01" min="0" required />
+            </div>
+            <div class="form-group">
+              <label for="pkg-regular-price">Precio regular (opcional)</label>
+              <input type="number" id="pkg-regular-price" step="0.01" min="0" />
+            </div>
+            <div class="form-group">
+              <label for="pkg-delivery">Tiempo de entrega</label>
+              <input type="text" id="pkg-delivery" placeholder="Ej. 24 horas" />
+            </div>
+            <div class="form-group full-col">
+              <label for="pkg-desc">Descripción</label>
+              <textarea id="pkg-desc" rows="2"></textarea>
+            </div>
+            <div class="form-group full-col">
+              <label for="pkg-prep">Indicaciones de preparación</label>
+              <textarea id="pkg-prep" rows="2"></textarea>
+            </div>
+            <div class="form-group full-col">
+              <label>Estudios incluidos en este paquete</label>
+              <div id="pkg-products-checklist" class="checklist-box"></div>
+            </div>
+            <div class="form-group checkbox-row">
+              <label><input type="checkbox" id="pkg-featured" /> Paquete destacado</label>
+              <label><input type="checkbox" id="pkg-active" checked /> Paquete activo</label>
+            </div>
+            <div class="form-actions full-col">
+              <button type="submit" class="btn btn-primary">Guardar paquete</button>
+              <button type="button" id="pkg-cancel-btn" class="btn btn-secondary hidden">Cancelar edición</button>
+            </div>
+          </form>
+        </div>
+
+        <div class="panel-card">
+          <h3>Paquetes configurados</h3>
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Paquete</th>
+                  <th>Precio promo</th>
+                  <th>Estudios</th>
+                  <th>Estado</th>
+                  <th>Acciones</th>
+                </tr>
+              </thead>
+              <tbody id="packages-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- D. Categorías -->
+      <section id="sec-categories" class="module-section hidden">
+        <div class="panel-card">
+          <h3 id="category-form-title">Nueva Categoría</h3>
           <form id="category-form" class="form-grid">
             <input type="hidden" id="cat-id" />
-            <label class="field">
-              <span>Nombre de categoría *</span>
-              <input type="text" id="cat-name" required placeholder="Ej. Hematología" />
-            </label>
-            <label class="field">
-              <span>Orden de aparición</span>
-              <input type="number" id="cat-order" value="0" />
-            </label>
-            <label class="field">
-              <span>Subir imagen (opcional)</span>
-              <input type="file" id="cat-image-file" accept="image/*" />
-            </label>
-            <label class="field">
-              <span>URL de imagen</span>
-              <input type="url" id="cat-image-url" placeholder="https://..." />
-            </label>
-            <div class="checks-row full-span">
-              <label class="check-label">
-                <input type="checkbox" id="cat-active" checked />
-                <span>Categoría activa</span>
-              </label>
+            <div class="form-group">
+              <label for="cat-name">Nombre *</label>
+              <input type="text" id="cat-name" required />
             </div>
-            <div class="form-actions full-span">
+            <div class="form-group">
+              <label for="cat-order">Orden de visualización</label>
+              <input type="number" id="cat-order" value="0" />
+            </div>
+            <div class="form-group full-col">
+              <label for="cat-desc">Descripción</label>
+              <input type="text" id="cat-desc" />
+            </div>
+            <div class="form-group checkbox-row">
+              <label><input type="checkbox" id="cat-active" checked /> Categoría activa</label>
+            </div>
+            <div class="form-actions full-col">
               <button type="submit" class="btn btn-primary">Guardar categoría</button>
-              <button type="button" class="btn btn-ghost" id="reset-cat-btn">Cancelar edición</button>
+              <button type="button" id="cat-cancel-btn" class="btn btn-secondary hidden">Cancelar</button>
             </div>
           </form>
         </div>
@@ -240,100 +302,24 @@
                   <th>Acciones</th>
                 </tr>
               </thead>
-              <tbody id="admin-categories-tbody"></tbody>
+              <tbody id="categories-tbody"></tbody>
             </table>
           </div>
         </div>
       </section>
 
-      <!-- MÓDULO D: PAQUETES Y PROMOCIONES -->
-      <section id="tab-paquetes" class="tab-panel hidden">
+      <!-- E. Pedidos -->
+      <section id="sec-orders" class="module-section hidden">
         <div class="panel-card">
-          <h3 id="pkg-form-title">Nuevo paquete promocional</h3>
-          <form id="package-form" class="form-grid">
-            <input type="hidden" id="pkg-id" />
-            <label class="field">
-              <span>Nombre del paquete *</span>
-              <input type="text" id="pkg-name" required placeholder="Ej. Check-up Básico Integral" />
-            </label>
-            <label class="field">
-              <span>Precio promocional (MXN) *</span>
-              <input type="number" id="pkg-price" step="0.01" min="0" required placeholder="690.00" />
-            </label>
-            <label class="field">
-              <span>Precio regular tachado (opcional)</span>
-              <input type="number" id="pkg-regular-price" step="0.01" min="0" placeholder="850.00" />
-            </label>
-            <label class="field">
-              <span>Tiempo estimado de entrega</span>
-              <input type="text" id="pkg-delivery" placeholder="Ej. 24 horas" />
-            </label>
-            <label class="field full-span">
-              <span>Descripción del paquete</span>
-              <textarea id="pkg-desc" rows="2"></textarea>
-            </label>
-            <label class="field full-span">
-              <span>Indicaciones de preparación</span>
-              <textarea id="pkg-prep" rows="2"></textarea>
-            </label>
-            <label class="field">
-              <span>Imagen promocional (opcional)</span>
-              <input type="file" id="pkg-image-file" accept="image/*" />
-            </label>
-            <label class="field">
-              <span>URL de imagen</span>
-              <input type="url" id="pkg-image-url" placeholder="https://..." />
-            </label>
-
-            <div class="field full-span">
-              <span>Estudios incluidos en este paquete:</span>
-              <div id="pkg-products-checklist" class="checklist-box"></div>
-            </div>
-
-            <div class="checks-row full-span">
-              <label class="check-label">
-                <input type="checkbox" id="pkg-active" checked />
-                <span>Paquete activo</span>
-              </label>
-            </div>
-            <div class="form-actions full-span">
-              <button type="submit" class="btn btn-primary">Guardar paquete</button>
-              <button type="button" class="btn btn-ghost" id="reset-pkg-btn">Limpiar formulario</button>
-            </div>
-          </form>
-        </div>
-
-        <div class="panel-card">
-          <h3>Paquetes registrados</h3>
-          <div class="table-wrap">
-            <table class="data-table">
-              <thead>
-                <tr>
-                  <th>Paquete</th>
-                  <th>Precio</th>
-                  <th>Incluye</th>
-                  <th>Estado</th>
-                  <th>Acciones</th>
-                </tr>
-              </thead>
-              <tbody id="admin-packages-tbody"></tbody>
-            </table>
-          </div>
-        </div>
-      </section>
-
-      <!-- MÓDULO E: PEDIDOS -->
-      <section id="tab-pedidos" class="tab-panel hidden">
-        <div class="panel-card">
-          <div class="panel-head-inline">
-            <h3>Solicitudes de pacientes</h3>
+          <div class="panel-head-row">
+            <h3>Solicitudes y Pedidos</h3>
             <select id="orders-status-filter" class="input-sm">
               <option value="all">Todos los estados</option>
-              <option value="Pendiente">Pendiente</option>
-              <option value="Contactado">Contactado</option>
-              <option value="Confirmado">Confirmado</option>
-              <option value="Atendido">Atendido</option>
-              <option value="Cancelado">Cancelado</option>
+              <option value="pendiente">Pendiente</option>
+              <option value="contactado">Contactado</option>
+              <option value="confirmado">Confirmado</option>
+              <option value="completado">Completado</option>
+              <option value="cancelado">Cancelado</option>
             </select>
           </div>
           <div class="table-wrap">
@@ -341,163 +327,75 @@
               <thead>
                 <tr>
                   <th>Folio</th>
-                  <th>Fecha y hora</th>
-                  <th>Estudios solicitados</th>
+                  <th>Cliente</th>
+                  <th>Teléfono</th>
                   <th>Total</th>
                   <th>Estado</th>
+                  <th>Detalle</th>
                 </tr>
               </thead>
-              <tbody id="admin-orders-tbody"></tbody>
+              <tbody id="orders-tbody"></tbody>
             </table>
           </div>
         </div>
+
+        <div id="order-detail-card" class="panel-card hidden">
+          <div class="panel-head-row">
+            <h3 id="order-detail-title">Detalle del pedido</h3>
+            <button type="button" id="close-order-detail" class="btn btn-secondary btn-sm">Cerrar</button>
+          </div>
+          <div id="order-detail-body"></div>
+        </div>
       </section>
 
-      <!-- MÓDULO F: CONFIGURACIÓN WHATSAPP -->
-      <section id="tab-whatsapp" class="tab-panel hidden">
+      <!-- F. Configuración de WhatsApp -->
+      <section id="sec-whatsapp" class="module-section hidden">
         <div class="panel-card">
-          <h3>Configuración de recepción por WhatsApp</h3>
-          <form id="whatsapp-form" class="form-stack">
-            <label class="field">
-              <span>Número receptor de WhatsApp (con código de país, sin + ni espacios) *</span>
-              <input type="text" id="set-wa-number" placeholder="Ej. 5212941234567" required />
-            </label>
-            <label class="field">
-              <span>Mensaje inicial predeterminado</span>
-              <textarea id="set-wa-intro" rows="3"></textarea>
-            </label>
-            <label class="check-label">
-              <input type="checkbox" id="set-wa-enabled" />
-              <span>Activar botón y envío de solicitudes por WhatsApp</span>
-            </label>
-            <div>
+          <h3>Configuración de WhatsApp Receptor</h3>
+          <form id="whatsapp-form" class="form-grid">
+            <div class="form-group">
+              <label for="wa-number">Número receptor (código de país + 10 dígitos) *</label>
+              <input type="text" id="wa-number" placeholder="Ej. 522949427536" required />
+            </div>
+            <div class="form-group checkbox-row">
+              <label><input type="checkbox" id="wa-enabled" checked /> Activar botón y envío por WhatsApp</label>
+            </div>
+            <div class="form-group full-col">
+              <label for="wa-intro">Mensaje inicial de consulta directa</label>
+              <textarea id="wa-intro" rows="2"></textarea>
+            </div>
+            <div class="form-actions full-col">
               <button type="submit" class="btn btn-primary">Guardar configuración de WhatsApp</button>
             </div>
           </form>
         </div>
       </section>
 
-      <!-- MÓDULO G: INFORMACIÓN DEL LABORATORIO -->
-      <section id="tab-laboratorio" class="tab-panel hidden">
+      <!-- G. Usuarios administradores (solo superadmin) -->
+      <section id="sec-users" class="module-section hidden">
         <div class="panel-card">
-          <h3>Datos comerciales y ubicación</h3>
-          <form id="lab-info-form" class="form-grid">
-            <label class="field">
-              <span>Nombre comercial *</span>
-              <input type="text" id="set-lab-name" required />
-            </label>
-            <label class="field">
-              <span>Teléfono de contacto</span>
-              <input type="text" id="set-phone" />
-            </label>
-            <label class="field">
-              <span>Correo electrónico</span>
-              <input type="email" id="set-email" />
-            </label>
-            <label class="field">
-              <span>Horarios de atención</span>
-              <input type="text" id="set-schedule" />
-            </label>
-            <label class="field full-span">
-              <span>Dirección completa</span>
-              <input type="text" id="set-address" />
-            </label>
-            <label class="field">
-              <span>Subir logotipo (opcional)</span>
-              <input type="file" id="set-logo-file" accept="image/*" />
-            </label>
-            <label class="field">
-              <span>URL del logotipo</span>
-              <input type="url" id="set-logo-url" />
-            </label>
-            <label class="field">
-              <span>Facebook URL</span>
-              <input type="url" id="set-fb" placeholder="https://facebook.com/..." />
-            </label>
-            <label class="field">
-              <span>Instagram URL</span>
-              <input type="url" id="set-ig" placeholder="https://instagram.com/..." />
-            </label>
-            <label class="field full-span">
-              <span>Google Maps (enlace o código &lt;iframe&gt; de inserción)</span>
-              <textarea id="set-maps" rows="3"></textarea>
-            </label>
-            <div class="form-actions full-span">
-              <button type="submit" class="btn btn-primary">Guardar datos del laboratorio</button>
-            </div>
-          </form>
-        </div>
-      </section>
-
-      <!-- MÓDULO H: DISEÑO Y CONTENIDO -->
-      <section id="tab-contenido" class="tab-panel hidden">
-        <div class="panel-card">
-          <h3>Banner principal y textos institucionales</h3>
-          <form id="content-form" class="form-grid">
-            <label class="field full-span">
-              <span>Título del banner principal</span>
-              <input type="text" id="set-hero-title" />
-            </label>
-            <label class="field full-span">
-              <span>Subtítulo del banner</span>
-              <textarea id="set-hero-subtitle" rows="2"></textarea>
-            </label>
-            <label class="field">
-              <span>Subir imagen principal (Hero)</span>
-              <input type="file" id="set-hero-file" accept="image/*" />
-            </label>
-            <label class="field">
-              <span>URL de imagen principal</span>
-              <input type="url" id="set-hero-url" />
-            </label>
-            <label class="field full-span">
-              <span>Título sección "Nosotros"</span>
-              <input type="text" id="set-about-title" />
-            </label>
-            <label class="field full-span">
-              <span>Texto descriptivo del laboratorio</span>
-              <textarea id="set-about-text" rows="3"></textarea>
-            </label>
-            <label class="field full-span">
-              <span>Aviso de privacidad (pie de página)</span>
-              <textarea id="set-privacy" rows="3"></textarea>
-            </label>
-            <div class="form-actions full-span">
-              <button type="submit" class="btn btn-primary">Guardar contenido</button>
-            </div>
-          </form>
-        </div>
-      </section>
-
-      <!-- MÓDULO I: USUARIOS Y PERMISOS -->
-      <section id="tab-usuarios" class="tab-panel hidden">
-        <div class="panel-card">
-          <h3>Autorizar nuevo administrador</h3>
-          <p class="muted" style="margin-bottom:1rem;">
-            Primero crea el usuario en <strong>Supabase → Authentication → Users</strong> y pega aquí su UID para darle acceso al panel.
-          </p>
+          <h3>Alta de Usuario Administrador</h3>
           <form id="admin-user-form" class="form-grid">
-            <label class="field">
-              <span>UID de Supabase Auth *</span>
-              <input type="text" id="usr-uid" required placeholder="xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx" />
-            </label>
-            <label class="field">
-              <span>Nombre completo *</span>
-              <input type="text" id="usr-name" required />
-            </label>
-            <label class="field">
-              <span>Correo electrónico *</span>
-              <input type="email" id="usr-email" required />
-            </label>
-            <label class="field">
-              <span>Rol *</span>
-              <select id="usr-role">
-                <option value="editor">Editor (catálogo y pedidos)</option>
-                <option value="operador">Operador (pedidos)</option>
-                <option value="superadmin">Superadmin (control total)</option>
+            <div class="form-group">
+              <label for="adm-uid">User UID (de Supabase Auth) *</label>
+              <input type="text" id="adm-uid" required />
+            </div>
+            <div class="form-group">
+              <label for="adm-fullname">Nombre completo *</label>
+              <input type="text" id="adm-fullname" required />
+            </div>
+            <div class="form-group">
+              <label for="adm-email">Correo electrónico *</label>
+              <input type="email" id="adm-email" required />
+            </div>
+            <div class="form-group">
+              <label for="adm-role">Rol</label>
+              <select id="adm-role">
+                <option value="admin">admin</option>
+                <option value="superadmin">superadmin</option>
               </select>
-            </label>
-            <div class="form-actions full-span">
+            </div>
+            <div class="form-actions full-col">
               <button type="submit" class="btn btn-primary">Registrar administrador</button>
             </div>
           </form>
@@ -513,7 +411,7 @@
                   <th>Correo</th>
                   <th>Rol</th>
                   <th>Estado</th>
-                  <th>Acciones</th>
+                  <th>Acción</th>
                 </tr>
               </thead>
               <tbody id="admin-users-tbody"></tbody>
