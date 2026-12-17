@@ -31,11 +31,11 @@ a{text-decoration:none;color:inherit}
 button{font:inherit;cursor:pointer}
 img{display:block;max-width:100%}
 .container{width:min(1160px,92%);margin:auto}
-section{padding:85px 0}
+section{padding:72px 0}
 .eyebrow{font-size:.72rem;font-weight:800;letter-spacing:.15em;text-transform:uppercase;color:var(--blue)}
 h1,h2,h3{font-family:Manrope,sans-serif;line-height:1.15;letter-spacing:-.035em}
-.section-heading{margin-bottom:30px}
-.section-heading h2{font-size:clamp(1.8rem,4vw,2.7rem);margin:9px 0}
+.section-heading{margin-bottom:26px}
+.section-heading h2{font-size:clamp(1.8rem,4vw,2.6rem);margin:9px 0}
 .section-heading p{color:var(--muted);max-width:620px}
 
 /* BARRA SUPERIOR */
@@ -45,14 +45,11 @@ h1,h2,h3{font-family:Manrope,sans-serif;line-height:1.15;letter-spacing:-.035em}
 /* NAVEGACIÓN */
 header{position:sticky;top:0;z-index:100;background:color-mix(in srgb,var(--surface) 88%,transparent);backdrop-filter:blur(18px);border-bottom:1px solid var(--border)}
 .nav{height:78px;display:flex;align-items:center;justify-content:space-between;gap:18px}
-.brand-wrap{display:flex;align-items:center;gap:10px}
-.brand-logo-link{display:inline-flex;align-items:center;justify-content:center;border-radius:10px;transition:.2s}
-.brand-logo-link:hover{transform:scale(1.04)}
-/* Sin fondo blanco para que el logo se integre directo al encabezado */
-.brand-logo-link img{width:55px;height:55px;object-fit:contain;background:transparent}
-.brand-text{display:flex;flex-direction:column}
-.brand-text strong{font:800 1.15rem Manrope}
-.brand-text small{color:var(--muted);font-size:.72rem}
+.brand{display:flex;align-items:center;gap:10px}
+/* Sin fondo blanco para que el logo integre limpio en claro y oscuro */
+.brand img{width:55px;height:55px;object-fit:contain;background:transparent;border-radius:0}
+.brand strong{font:800 1.15rem Manrope}
+.brand small{display:block;color:var(--muted);font-size:.72rem}
 .nav-links{display:flex;gap:25px;font-size:.88rem;font-weight:600;color:var(--muted)}
 .nav-links a:hover{color:var(--blue)}
 .nav-actions{display:flex;gap:9px;align-items:center}
@@ -69,17 +66,17 @@ header{position:sticky;top:0;z-index:100;background:color-mix(in srgb,var(--surf
 .btn-secondary{background:var(--surface);border:1px solid var(--border);color:var(--text)}
 
 /* PORTADA */
-.hero{position:relative;overflow:hidden;padding:75px 0}
+.hero{position:relative;overflow:hidden;padding:70px 0}
 .hero:before{content:"";position:absolute;width:550px;height:550px;right:-150px;top:-180px;border-radius:50%;background:radial-gradient(circle,rgba(65,165,235,.2),transparent 70%);z-index:0}
 .hero-grid{position:relative;display:grid;grid-template-columns:1.05fr .95fr;align-items:center;gap:50px}
-.hero h1{font-size:clamp(2.7rem,5.5vw,5rem);margin:16px 0;letter-spacing:-.065em}
+.hero h1{font-size:clamp(2.5rem,5.2vw,4.6rem);margin:16px 0;letter-spacing:-.06em}
 .hero h1 span{color:var(--blue)}
 .hero-copy{font-size:1.05rem;color:var(--muted);max-width:550px}
 .hero-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:27px}
 .hero-notes{display:flex;gap:18px;flex-wrap:wrap;color:var(--muted);font-size:.8rem;margin-top:25px}
 .hero-notes span:before{content:"✓";color:var(--blue);font-weight:bold;margin-right:7px}
 .hero-visual{position:relative}
-.blank-frame{width:100%;height:400px;border-radius:28px;border:2px dashed var(--border);background:color-mix(in srgb,var(--surface) 75%,var(--soft));display:flex;align-items:center;justify-content:center;text-align:center;padding:24px;color:var(--muted);font-size:.9rem;box-shadow:var(--shadow)}
+.hero-visual>img{width:100%;height:410px;object-fit:cover;border-radius:28px;box-shadow:var(--shadow)}
 .floating-card{position:absolute;bottom:20px;left:-20px;background:var(--surface);padding:16px 20px;border:1px solid var(--border);border-radius:16px;box-shadow:var(--shadow);animation:float 4s ease-in-out infinite}
 .floating-card b{font:800 1.1rem Manrope;display:block}
 .floating-card small{color:var(--muted)}
@@ -94,22 +91,22 @@ header{position:sticky;top:0;z-index:100;background:color-mix(in srgb,var(--surf
 
 /* CARRUSELES */
 .carousel-section{overflow:hidden}
+.soft-section{background:var(--soft)}
 .carousel-head{display:flex;justify-content:space-between;align-items:end;gap:15px;margin-bottom:25px}
 .carousel-controls{display:flex;gap:8px}
 .carousel-controls button{width:42px;height:42px;border:1px solid var(--border);background:var(--surface);color:var(--text);border-radius:50%;font-size:1.2rem;transition:.2s}
 .carousel-controls button:hover{background:var(--blue);color:white}
 .carousel-window{overflow:hidden}
 .track{display:flex;gap:17px;transition:transform .55s cubic-bezier(.2,.8,.2,1)}
-.study-card{flex:0 0 calc((100% - 51px)/4);background:var(--surface);border:1px solid var(--border);border-radius:18px;overflow:hidden;cursor:pointer;transition:.3s;box-shadow:0 7px 25px rgba(13,57,99,.04);display:flex;flex-direction:column}
+.study-card{flex:0 0 calc((100% - 51px)/4);background:var(--surface);border:1px solid var(--border);border-radius:18px;overflow:hidden;cursor:pointer;transition:.3s;box-shadow:0 7px 25px rgba(13,57,99,.04);display:flex;flex-direction:column;justify-content:space-between}
 .study-card:hover{transform:translateY(-7px);box-shadow:var(--shadow);border-color:var(--blue)}
-
-/* Espacio en blanco reservado para imagen cargada desde Admin / BD */
-.study-img-slot{width:100%;height:165px;background:var(--soft);border-bottom:1px dashed var(--border);display:flex;align-items:center;justify-content:center;color:var(--muted);font-size:.76rem;padding:10px;text-align:center;overflow:hidden}
-.study-img-slot img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
-.study-card:hover .study-img-slot img{transform:scale(1.06)}
-
+.media-slot{position:relative;width:100%;height:170px;background:var(--soft);border-bottom:1px solid var(--border);display:grid;place-items:center;overflow:hidden}
+.media-slot img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
+.study-card:hover .media-slot img{transform:scale(1.06)}
+.media-slot img[src=""],.media-slot img:not([src]){display:none}
+.slot-placeholder{font-size:.78rem;color:var(--muted);text-align:center;padding:12px}
 .study-content{padding:17px;flex:1;display:flex;flex-direction:column;justify-content:space-between}
-.tag{display:inline-block;background:var(--soft);color:var(--blue);padding:5px 10px;border-radius:30px;font-size:.68rem;font-weight:800;text-transform:uppercase;align-self:flex-start}
+.tag{display:inline-block;align-self:flex-start;background:var(--soft);color:var(--blue);padding:5px 10px;border-radius:30px;font-size:.68rem;font-weight:800;text-transform:uppercase}
 .study-content h3{font-size:1rem;margin:12px 0 7px}
 .study-content p{font-size:.82rem;color:var(--muted);min-height:48px}
 .study-bottom{display:flex;align-items:center;justify-content:space-between;gap:8px;border-top:1px solid var(--border);padding-top:13px;margin-top:12px}
@@ -117,16 +114,7 @@ header{position:sticky;top:0;z-index:100;background:color-mix(in srgb,var(--surf
 .add-btn{border:0;background:var(--blue2);color:white;border-radius:9px;padding:9px 12px;font-size:.76rem;font-weight:700;transition:.2s}
 .add-btn:hover{transform:scale(1.06);background:var(--blue)}
 
-/* Carrusel visual de análisis clínicos */
-.gallery-slide{flex:0 0 calc((100% - 34px)/3);background:var(--surface);border:1px solid var(--border);border-radius:18px;overflow:hidden;box-shadow:var(--shadow)}
-.gallery-slot{height:210px;background:var(--soft);border-bottom:1px dashed var(--border);display:flex;align-items:center;justify-content:center;color:var(--muted);font-size:.82rem;padding:16px;text-align:center}
-.gallery-slot img{width:100%;height:100%;object-fit:cover}
-.gallery-caption{padding:16px}
-.gallery-caption h3{font-size:1rem;margin-bottom:4px}
-.gallery-caption p{font-size:.82rem;color:var(--muted)}
-
 /* CATEGORÍAS */
-.soft-section{background:var(--soft)}
 .category-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:15px}
 .category{background:var(--surface);padding:23px;border-radius:17px;border:1px solid var(--border);transition:.25s}
 .category:hover{transform:translateY(-5px);border-color:var(--blue)}
@@ -136,7 +124,7 @@ header{position:sticky;top:0;z-index:100;background:color-mix(in srgb,var(--surf
 
 /* NOSOTROS */
 .about-grid{display:grid;grid-template-columns:.9fr 1.1fr;align-items:center;gap:50px}
-.about-blank-box{height:380px;width:100%;border-radius:24px;border:2px dashed var(--border);background:var(--soft);display:flex;align-items:center;justify-content:center;color:var(--muted);font-size:.88rem;padding:24px;text-align:center;box-shadow:var(--shadow)}
+.about-image{height:390px;width:100%;object-fit:cover;border-radius:24px;box-shadow:var(--shadow)}
 .about-copy h2{font-size:clamp(2rem,4vw,3rem);margin:12px 0 18px}
 .about-copy p{color:var(--muted);margin-bottom:12px}
 .features{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:22px}
@@ -165,7 +153,7 @@ footer p,footer a{font-size:.84rem;color:#bfd4e8}
 footer a:hover{color:white}
 .footer-bottom{border-top:1px solid #31506e;margin-top:30px;padding-top:18px;display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap;font-size:.75rem;color:#bfd4e8}
 
-/* CARRITO */
+/* CARRITO Y MODALES */
 .overlay,.modal-overlay{position:fixed;inset:0;background:rgba(0,15,30,.55);z-index:200;opacity:0;visibility:hidden;transition:.3s}
 .overlay.open,.modal-overlay.open{opacity:1;visibility:visible}
 .drawer{position:absolute;right:0;top:0;height:100%;width:min(440px,100%);background:var(--surface);padding:25px;display:flex;flex-direction:column;transform:translateX(100%);transition:.4s}
@@ -185,7 +173,6 @@ footer a:hover{color:white}
 .cart-total small{display:block;color:var(--muted);margin:10px 0 15px;font-size:.76rem}
 .cart-total .btn{width:100%}
 
-/* MODAL */
 .modal-overlay{display:grid;place-items:center;padding:20px}
 .modal-box{width:min(480px,100%);background:var(--surface);border:1px solid var(--border);border-radius:22px;padding:27px;transform:translateY(25px) scale(.96);transition:.3s}
 .modal-overlay.open .modal-box{transform:translateY(0) scale(1)}
@@ -194,7 +181,6 @@ footer a:hover{color:white}
 .modal-box p{color:var(--muted);font-size:.9rem;margin:10px 0}
 .modal-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}
 
-/* ANIMACIONES */
 .reveal{opacity:0;transform:translateY(28px);transition:opacity .7s,transform .7s}
 .reveal.visible{opacity:1;transform:translateY(0)}
 .toast{position:fixed;bottom:25px;left:50%;transform:translate(-50%,20px);background:#092b4d;color:white;padding:13px 20px;border-radius:12px;opacity:0;visibility:hidden;z-index:300;transition:.3s;text-align:center;width:max-content;max-width:90%}
@@ -203,43 +189,36 @@ footer a:hover{color:white}
 .back-top.show{opacity:1;visibility:visible}
 .confetti{position:fixed;top:-15px;width:9px;height:15px;z-index:500;pointer-events:none;animation:fall 3s linear forwards}
 @keyframes fall{to{transform:translate(var(--drift),110vh) rotate(800deg);opacity:0}}
-.mobile-menu{display:none}
 
-/* RESPONSIVE */
 @media(max-width:950px){
  .study-card{flex-basis:calc((100% - 34px)/3)}
- .gallery-slide{flex-basis:calc((100% - 17px)/2)}
  .category-grid{grid-template-columns:repeat(2,1fr)}
  .hero-grid{gap:25px}
 }
 @media(max-width:700px){
- section{padding:62px 0}
+ section{padding:56px 0}
  .nav{height:68px}
  .nav-links{display:none}
  .menu-btn{display:block}
  .theme-label{display:none}
- .hero{padding:50px 0}
+ .hero{padding:45px 0}
  .hero-grid,.about-grid,.contact-grid{grid-template-columns:1fr}
  .hero-visual{min-height:300px}
- .blank-frame{height:300px}
+ .hero-visual>img{height:300px}
  .floating-card{left:8px}
  .trust-grid{grid-template-columns:1fr}
  .trust-item{justify-content:flex-start;text-align:left}
- .study-card,.gallery-slide{flex-basis:85%}
+ .study-card{flex-basis:85%}
  .category-grid{grid-template-columns:1fr 1fr}
- .about-blank-box{height:280px}
+ .about-image{height:300px}
  .footer-grid{grid-template-columns:1fr}
  .carousel-head{align-items:center}
- .section-heading h2{font-size:1.9rem}
+ .section-heading h2{font-size:1.8rem}
 }
 @media(max-width:420px){
  .category-grid,.features{grid-template-columns:1fr}
- .hero h1{font-size:2.6rem}
- .brand-logo-link img{width:45px;height:45px}
-}
-@media(prefers-reduced-motion:reduce){
- *,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}
- .reveal{opacity:1;transform:none}
+ .hero h1{font-size:2.5rem}
+ .brand img{width:45px;height:45px}
 }
 </style>
 </head>
@@ -255,20 +234,15 @@ footer a:hover{color:white}
 
 <header>
  <div class="container nav">
-  <div class="brand-wrap">
-   <a href="admin.html" class="brand-logo-link" title="Ir a GloriasLab Admin" aria-label="Ir a GloriasLab Admin">
-    <img src="gloriaslab-logo.png" alt="Logo GloriasLab">
-   </a>
-   <a href="#inicio" class="brand-text">
-    <strong>GloriasLab</strong>
-    <small>Laboratorio de análisis clínicos</small>
-   </a>
-  </div>
+  <!-- Clic al logo abre el panel admin -->
+  <a href="admin.html" class="brand" title="Ir al panel de administración">
+   <img src="gloriaslab-logo.png" alt="Logo GloriasLab">
+   <div><strong>GloriasLab</strong><small>Laboratorio de análisis clínicos</small></div>
+  </a>
 
   <nav class="nav-links">
    <a href="#estudios">Estudios</a>
    <a href="#galeria-clinica">Galería clínica</a>
-   <a href="#perfiles">Perfiles</a>
    <a href="#nosotros">Nosotros</a>
    <a href="#contacto">Contacto</a>
   </nav>
@@ -301,7 +275,7 @@ footer a:hover{color:white}
   </div>
 
   <div class="hero-visual reveal">
-   <div class="blank-frame">Espacio reservado para imagen de portada<br>(cárgala desde tu panel administrativo / base de datos)</div>
+   <img class="parallax" src="https://images.unsplash.com/photo-1579154204601-01588f351e67?auto=format&fit=crop&w=1000&q=80" alt="Laboratorio de análisis clínicos">
    <div class="floating-card">
     <b>GloriasLab</b>
     <small>Estamos para atenderte</small>
@@ -318,14 +292,14 @@ footer a:hover{color:white}
  </div>
 </div>
 
-<!-- CARRUSEL 1: ESTUDIOS CLÍNICOS (ESPACIOS EN BLANCO PARA IMÁGENES SUBIDAS DESDE ADMIN / BD) -->
+<!-- CARRUSEL 1: ESTUDIOS CLÍNICOS (ESPACIOS EN BLANCO PARA SUBIR IMÁGENES DESDE ADMIN) -->
 <section class="carousel-section" id="estudios">
  <div class="container">
   <div class="carousel-head">
    <div class="section-heading reveal">
     <span class="eyebrow">Nuestro catálogo</span>
     <h2>Estudios clínicos</h2>
-    <p>Las imágenes de cada estudio se cargarán aquí cuando las subas desde el panel administrativo a tu base de datos.</p>
+    <p>Espacios preparados para mostrar las imágenes cargadas desde el panel administrativo o subidas al sistema.</p>
    </div>
    <div class="carousel-controls">
     <button data-prev="studiesTrack" aria-label="Anterior">‹</button>
@@ -334,28 +308,178 @@ footer a:hover{color:white}
   </div>
 
   <div class="carousel-window">
-   <div class="track" id="studiesTrack"></div>
+   <div class="track" id="studiesTrack" data-study-carousel="true">
+
+    <article class="study-card" data-study-id="biometria-hematica" data-study="Biometría hemática">
+     <div class="media-slot">
+      <img src="" alt="Biometría hemática">
+      <div class="slot-placeholder">Espacio en blanco · Sube imagen desde Admin</div>
+     </div>
+     <div class="study-content">
+      <div>
+       <span class="tag">Hematología</span>
+       <h3>Biometría hemática</h3>
+       <p>Estudio de diferentes componentes celulares de la sangre.</p>
+      </div>
+      <div class="study-bottom"><span>Consultar precio</span><button class="add-btn" data-name="Biometría hemática">Agregar +</button></div>
+     </div>
+    </article>
+
+    <article class="study-card" data-study-id="quimica-sanguinea" data-study="Química sanguínea">
+     <div class="media-slot">
+      <img src="" alt="Química sanguínea">
+      <div class="slot-placeholder">Espacio en blanco · Sube imagen desde Admin</div>
+     </div>
+     <div class="study-content">
+      <div>
+       <span class="tag">Química clínica</span>
+       <h3>Química sanguínea</h3>
+       <p>Panel de mediciones bioquímicas. Consulta los elementos incluidos.</p>
+      </div>
+      <div class="study-bottom"><span>Consultar precio</span><button class="add-btn" data-name="Química sanguínea">Agregar +</button></div>
+     </div>
+    </article>
+
+    <article class="study-card" data-study-id="examen-general-orina" data-study="Examen general de orina">
+     <div class="media-slot">
+      <img src="" alt="Examen general de orina">
+      <div class="slot-placeholder">Espacio en blanco · Sube imagen desde Admin</div>
+     </div>
+     <div class="study-content">
+      <div>
+       <span class="tag">Urianálisis</span>
+       <h3>Examen general de orina</h3>
+       <p>Análisis físico, químico y microscópico de una muestra.</p>
+      </div>
+      <div class="study-bottom"><span>Consultar precio</span><button class="add-btn" data-name="Examen general de orina">Agregar +</button></div>
+     </div>
+    </article>
+
+    <article class="study-card" data-study-id="glucosa" data-study="Glucosa">
+     <div class="media-slot">
+      <img src="" alt="Glucosa">
+      <div class="slot-placeholder">Espacio en blanco · Sube imagen desde Admin</div>
+     </div>
+     <div class="study-content">
+      <div>
+       <span class="tag">Metabolismo</span>
+       <h3>Glucosa</h3>
+       <p>Medición de glucosa en sangre. Confirma si requiere ayuno.</p>
+      </div>
+      <div class="study-bottom"><span>Consultar precio</span><button class="add-btn" data-name="Glucosa">Agregar +</button></div>
+     </div>
+    </article>
+
+    <article class="study-card" data-study-id="hemoglobina-glucosilada" data-study="Hemoglobina glucosilada">
+     <div class="media-slot">
+      <img src="" alt="Hemoglobina glucosilada">
+      <div class="slot-placeholder">Espacio en blanco · Sube imagen desde Admin</div>
+     </div>
+     <div class="study-content">
+      <div>
+       <span class="tag">Metabolismo</span>
+       <h3>Hemoglobina glucosilada</h3>
+       <p>Prueba que ayuda a valorar el promedio de glucosa de meses recientes.</p>
+      </div>
+      <div class="study-bottom"><span>Consultar precio</span><button class="add-btn" data-name="Hemoglobina glucosilada">Agregar +</button></div>
+     </div>
+    </article>
+
+    <article class="study-card" data-study-id="perfil-tiroideo" data-study="Perfil tiroideo">
+     <div class="media-slot">
+      <img src="" alt="Perfil tiroideo">
+      <div class="slot-placeholder">Espacio en blanco · Sube imagen desde Admin</div>
+     </div>
+     <div class="study-content">
+      <div>
+       <span class="tag">Hormonas</span>
+       <h3>Perfil tiroideo</h3>
+       <p>Pruebas relacionadas con la función de la glándula tiroides.</p>
+      </div>
+      <div class="study-bottom"><span>Consultar precio</span><button class="add-btn" data-name="Perfil tiroideo">Agregar +</button></div>
+     </div>
+    </article>
+
+   </div>
   </div>
  </div>
 </section>
 
-<!-- CARRUSEL 2: GALERÍA DE ESTUDIOS Y ANÁLISIS MÉDICOS -->
+<!-- CARRUSEL 2: IMÁGENES DE ESTUDIOS DE ANÁLISIS MÉDICOS -->
 <section class="carousel-section soft-section" id="galeria-clinica">
  <div class="container">
   <div class="carousel-head">
    <div class="section-heading reveal">
-    <span class="eyebrow">Vista de laboratorio</span>
-    <h2>Estudios y análisis médicos</h2>
-    <p>Carrusel visual de áreas de análisis clínico. Agrega las URLs de tus imágenes médicas desde el panel o base de datos.</p>
+    <span class="eyebrow">Laboratorio y diagnóstico</span>
+    <h2>Estudios de análisis médicos</h2>
+    <p>Imágenes ilustrativas sobre procesos de toma de muestra, análisis clínico y control de laboratorio.</p>
    </div>
    <div class="carousel-controls">
-    <button data-prev="galleryTrack" aria-label="Anterior">‹</button>
-    <button data-next="galleryTrack" aria-label="Siguiente">›</button>
+    <button data-prev="labGalleryTrack" aria-label="Anterior">‹</button>
+    <button data-next="labGalleryTrack" aria-label="Siguiente">›</button>
    </div>
   </div>
 
   <div class="carousel-window">
-   <div class="track" id="galleryTrack"></div>
+   <div class="track" id="labGalleryTrack">
+
+    <article class="study-card" data-study="Toma de muestra sanguínea">
+     <div class="media-slot">
+      <img src="https://images.unsplash.com/photo-1579154204601-01588f351e67?auto=format&fit=crop&w=800&q=80" alt="Toma de muestra sanguínea en laboratorio" loading="lazy">
+     </div>
+     <div class="study-content">
+      <div>
+       <span class="tag">Toma de muestra</span>
+       <h3>Análisis hematológico</h3>
+       <p>Revisión de muestras sanguíneas bajo condiciones controladas.</p>
+      </div>
+      <div class="study-bottom"><span>Consultar</span><button class="add-btn" data-name="Toma de muestra sanguínea">Agregar +</button></div>
+     </div>
+    </article>
+
+    <article class="study-card" data-study="Procesamiento bioquímico">
+     <div class="media-slot">
+      <img src="https://images.unsplash.com/photo-1582719471384-894fbb16e074?auto=format&fit=crop&w=800&q=80" alt="Procesamiento de muestras en laboratorio médico" loading="lazy">
+     </div>
+     <div class="study-content">
+      <div>
+       <span class="tag">Química clínica</span>
+       <h3>Evaluación bioquímica</h3>
+       <p>Determinación de parámetros metabólicos y orgánicos.</p>
+      </div>
+      <div class="study-bottom"><span>Consultar</span><button class="add-btn" data-name="Procesamiento bioquímico">Agregar +</button></div>
+     </div>
+    </article>
+
+    <article class="study-card" data-study="Análisis microscópico">
+     <div class="media-slot">
+      <img src="https://images.unsplash.com/photo-1581093588401-fbb62a02f120?auto=format&fit=crop&w=800&q=80" alt="Especialista analizando muestra en laboratorio" loading="lazy">
+     </div>
+     <div class="study-content">
+      <div>
+       <span class="tag">Diagnóstico</span>
+       <h3>Observación clínica</h3>
+       <p>Revisión detallada de muestras para apoyo diagnóstico médico.</p>
+      </div>
+      <div class="study-bottom"><span>Consultar</span><button class="add-btn" data-name="Observación clínica">Agregar +</button></div>
+     </div>
+    </article>
+
+    <article class="study-card" data-study="Control de calidad">
+     <div class="media-slot">
+      <img src="https://images.unsplash.com/photo-1532187863486-abf9dbad1b69?auto=format&fit=crop&w=800&q=80" alt="Instrumental de laboratorio clínico" loading="lazy">
+     </div>
+     <div class="study-content">
+      <div>
+       <span class="tag">Laboratorio</span>
+       <h3>Reactivos y control</h3>
+       <p>Manejo cuidadoso de muestras y material de laboratorio.</p>
+      </div>
+      <div class="study-bottom"><span>Consultar</span><button class="add-btn" data-name="Control de calidad">Agregar +</button></div>
+     </div>
+    </article>
+
+   </div>
   </div>
  </div>
 </section>
@@ -379,7 +503,7 @@ footer a:hover{color:white}
 
 <section class="soft-section" id="nosotros">
  <div class="container about-grid">
-  <div class="about-blank-box reveal">Espacio reservado para fotografía del laboratorio<br>(se mostrará cuando la agregues desde Admin / BD)</div>
+  <img class="about-image parallax reveal" src="https://images.unsplash.com/photo-1582719471384-894fbb16e074?auto=format&fit=crop&w=1000&q=80" alt="Equipo de laboratorio clínico" loading="lazy">
   <div class="about-copy reveal">
    <span class="eyebrow">Conócenos</span>
    <h2>Información clara para dar el siguiente paso.</h2>
@@ -396,7 +520,7 @@ footer a:hover{color:white}
  </div>
 </section>
 
-<section id="contacto">
+<section class="contact-section" id="contacto">
  <div class="container">
   <div class="section-heading reveal">
    <span class="eyebrow">Estamos para atenderte</span>
@@ -431,8 +555,8 @@ footer a:hover{color:white}
  <div class="container">
   <div class="footer-grid">
    <div><h3>GloriasLab</h3><p>Laboratorio de análisis clínicos en San Andrés Tuxtla, Veracruz. Consulta nuestro catálogo y solicita información directamente.</p></div>
-   <div><h4>Explorar</h4><div class="footer-links"><a href="#estudios">Estudios</a><a href="#galeria-clinica">Galería clínica</a><a href="#perfiles">Perfiles</a><a href="#nosotros">Nosotros</a><a href="#contacto">Contacto</a></div></div>
-   <div><h4>Contacto</h4><div class="footer-links"><a href="tel:+522949427536">294 942 7536</a><a href="mailto:jcdgloriaspratz@hotmail.com">Correo electrónico</a><a href="https://www.facebook.com/LaboratorioGloriaslab?mibextid=ZbWKwL" target="_blank" rel="noopener">Facebook</a><a href="admin.html">Panel Admin</a></div></div>
+   <div><h4>Explorar</h4><div class="footer-links"><a href="#estudios">Estudios</a><a href="#galeria-clinica">Galería clínica</a><a href="#nosotros">Nosotros</a><a href="#contacto">Contacto</a></div></div>
+   <div><h4>Contacto</h4><div class="footer-links"><a href="tel:+522949427536">294 942 7536</a><a href="mailto:jcdgloriaspratz@hotmail.com">Correo electrónico</a><a href="admin.html">Panel Admin</a></div></div>
   </div>
   <div class="footer-bottom">
    <span>© <span id="year"></span> GloriasLab. Todos los derechos reservados.</span>
@@ -473,7 +597,7 @@ footer a:hover{color:white}
  <div class="modal-box">
   <div class="modal-head"><strong>Menú</strong><button class="close" id="closeMenu">×</button></div>
   <div class="footer-links" style="margin-top:20px">
-   <a href="#estudios">Estudios</a><a href="#galeria-clinica">Galería clínica</a><a href="#perfiles">Perfiles</a><a href="#nosotros">Nosotros</a><a href="#contacto">Contacto</a><a href="admin.html">Panel Admin</a>
+   <a href="#estudios">Estudios</a><a href="#galeria-clinica">Galería clínica</a><a href="#nosotros">Nosotros</a><a href="#contacto">Contacto</a><a href="admin.html">Panel Admin</a>
   </div>
  </div>
 </div>
@@ -482,15 +606,49 @@ footer a:hover{color:white}
 <button class="back-top" id="backTop" aria-label="Volver arriba">↑</button>
 
 <script>
-// ========================================
-// CONFIGURACIÓN GENERAL
-// ========================================
 const WHATSAPP_NUMBER = "529449427536";
 
 const $ = selector => document.querySelector(selector);
 const $$ = selector => [...document.querySelectorAll(selector)];
 
 $("#year").textContent = new Date().getFullYear();
+
+// ========================================
+// SINCRONIZACIÓN DE IMÁGENES DESDE ADMIN / BD
+// ========================================
+// Cuando guardes imágenes de estudios desde admin.html en tu BD o storage,
+// puedes pasarlas aquí o guardar un mapa en localStorage bajo "gloriaslab_study_images"
+// con el formato: { "biometria-hematica": "https://.../imagen.jpg", ... }
+function applyAdminStudyImages(){
+ let savedImages = {};
+ try{
+  savedImages = JSON.parse(localStorage.getItem("gloriaslab_study_images") || "{}");
+ }catch(e){
+  savedImages = {};
+ }
+
+ $$("[data-study-carousel] .study-card").forEach(card=>{
+  const id = card.dataset.studyId;
+  const img = card.querySelector(".media-slot img");
+  const placeholder = card.querySelector(".slot-placeholder");
+  const url = (savedImages && savedImages[id]) || img.getAttribute("src") || "";
+
+  if(url.trim()){
+   img.src = url.trim();
+   img.onload = ()=>{ if(placeholder) placeholder.style.display = "none"; };
+   img.onerror = ()=>{
+    img.removeAttribute("src");
+    if(placeholder) placeholder.style.display = "block";
+   };
+   if(placeholder) placeholder.style.display = "none";
+  }else{
+   img.removeAttribute("src");
+   if(placeholder) placeholder.style.display = "block";
+  }
+ });
+}
+
+applyAdminStudyImages();
 
 // ========================================
 // MODO CLARO Y OSCURO
@@ -515,7 +673,7 @@ $("#themeToggle").addEventListener("click",()=>{
 });
 
 // ========================================
-// ANIMACIONES AL HACER SCROLL
+// ANIMACIONES Y PARALLAX
 // ========================================
 const observer = new IntersectionObserver(entries=>{
  entries.forEach(entry=>{
@@ -526,16 +684,20 @@ const observer = new IntersectionObserver(entries=>{
  });
 },{threshold:.12});
 
-function observeReveals(){
- $$(".reveal").forEach(element=>observer.observe(element));
-}
-observeReveals();
+$$(".reveal").forEach(element=>observer.observe(element));
 
-// ========================================
-// BOTÓN VOLVER ARRIBA
-// ========================================
+let ticking = false;
 window.addEventListener("scroll",()=>{
- $("#backTop").classList.toggle("show",window.scrollY > 450);
+ if(ticking) return;
+ ticking = true;
+ requestAnimationFrame(()=>{
+  const scroll = window.scrollY;
+  $$(".parallax").forEach(image=>{
+   image.style.transform = `translateY(${scroll * .035}px)`;
+  });
+  $("#backTop").classList.toggle("show",scroll > 450);
+  ticking = false;
+ });
 },{passive:true});
 
 $("#backTop").addEventListener("click",()=>{
@@ -543,16 +705,16 @@ $("#backTop").addEventListener("click",()=>{
 });
 
 // ========================================
-// CARRUSELES (ESTUDIOS Y GALERÍA MÉDICA)
+// CARRUSELES
 // ========================================
 function moveCarousel(id,direction){
  const track = document.getElementById(id);
  if(!track) return;
- const item = track.children[0];
- if(!item) return;
+ const card = track.querySelector(".study-card");
+ if(!card) return;
 
  const gap = parseFloat(getComputedStyle(track).gap) || 17;
- const step = item.getBoundingClientRect().width + gap;
+ const step = card.getBoundingClientRect().width + gap;
  const max = Math.max(0,track.scrollWidth - track.parentElement.clientWidth);
 
  let position = Number(track.dataset.offset || 0);
@@ -581,155 +743,16 @@ window.addEventListener("resize",()=>{
 });
 
 // ========================================
-// ESTUDIOS DESDE ADMIN / BASE DE DATOS
-// (Espacios de imagen en blanco hasta subirlas)
-// ========================================
-const initialStudies = [
- { name:"Biometría hemática", tag:"Hematología", description:"Estudio de diferentes componentes celulares de la sangre.", imageUrl:"" },
- { name:"Química sanguínea", tag:"Química clínica", description:"Panel de mediciones bioquímicas. Consulta los elementos incluidos.", imageUrl:"" },
- { name:"Examen general de orina", tag:"Urianálisis", description:"Análisis físico, químico y microscópico de una muestra.", imageUrl:"" },
- { name:"Glucosa", tag:"Metabolismo", description:"Medición de glucosa en sangre. Confirma si requiere ayuno.", imageUrl:"" },
- { name:"Hemoglobina glucosilada", tag:"Metabolismo", description:"Prueba que ayuda a valorar el promedio de glucosa de meses recientes.", imageUrl:"" },
- { name:"Perfil tiroideo", tag:"Hormonas", description:"Pruebas relacionadas con la función de la glándula tiroides.", imageUrl:"" }
-];
-
-const studyDescriptions = {};
-
-function renderStudiesFromDB(studies = initialStudies){
- const track = $("#studiesTrack");
- track.innerHTML = "";
-
- studies.forEach(item=>{
-  studyDescriptions[item.name] = item.description || "Solicita información directamente al laboratorio.";
-
-  const card = document.createElement("article");
-  card.className = "study-card reveal";
-  card.dataset.study = item.name;
-
-  const slot = document.createElement("div");
-  slot.className = "study-img-slot";
-
-  if(item.imageUrl && item.imageUrl.trim()){
-   const img = document.createElement("img");
-   img.src = item.imageUrl.trim();
-   img.alt = item.name;
-   img.loading = "lazy";
-   slot.appendChild(img);
-  } else {
-   slot.textContent = "Sin imagen aún (subir desde Admin)";
-  }
-
-  const content = document.createElement("div");
-  content.className = "study-content";
-
-  const topPart = document.createElement("div");
-  const tag = document.createElement("span");
-  tag.className = "tag";
-  tag.textContent = item.tag || "Estudio clínico";
-
-  const title = document.createElement("h3");
-  title.textContent = item.name;
-
-  const desc = document.createElement("p");
-  desc.textContent = item.description || "";
-
-  topPart.append(tag,title,desc);
-
-  const bottom = document.createElement("div");
-  bottom.className = "study-bottom";
-
-  const priceLabel = document.createElement("span");
-  priceLabel.textContent = item.price ? item.price : "Consultar precio";
-
-  const addBtn = document.createElement("button");
-  addBtn.className = "add-btn";
-  addBtn.type = "button";
-  addBtn.dataset.name = item.name;
-  addBtn.textContent = "Agregar +";
-  addBtn.addEventListener("click",event=>{
-   event.stopPropagation();
-   addToCart(item.name);
-  });
-
-  bottom.append(priceLabel,addBtn);
-  content.append(topPart,bottom);
-  card.append(slot,content);
-
-  card.addEventListener("click",event=>{
-   if(event.target.closest("button")) return;
-   openStudy(item.name);
-  });
-
-  track.appendChild(card);
- });
-
- observeReveals();
-}
-
-// Carrusel adicional de estudios y análisis médicos
-const initialGallerySlides = [
- { title:"Análisis hematológico y de sangre", subtitle:"Muestras procesadas con control clínico", imageUrl:"" },
- { title:"Química clínica y bioquímica", subtitle:"Evaluación metabólica y perfiles de rutina", imageUrl:"" },
- { title:"Examen general y urianálisis", subtitle:"Revisión física, química y microscópica", imageUrl:"" },
- { title:"Pruebas endocrinas y hormonales", subtitle:"Seguimiento de función tiroidea y hormonal", imageUrl:"" }
-];
-
-function renderGalleryCarousel(slides = initialGallerySlides){
- const track = $("#galleryTrack");
- track.innerHTML = "";
-
- slides.forEach(slide=>{
-  const card = document.createElement("article");
-  card.className = "gallery-slide reveal";
-
-  const slot = document.createElement("div");
-  slot.className = "gallery-slot";
-
-  if(slide.imageUrl && slide.imageUrl.trim()){
-   const img = document.createElement("img");
-   img.src = slide.imageUrl.trim();
-   img.alt = slide.title;
-   img.loading = "lazy";
-   slot.appendChild(img);
-  } else {
-   slot.textContent = "Espacio listo para imagen de análisis médico";
-  }
-
-  const caption = document.createElement("div");
-  caption.className = "gallery-caption";
-  caption.innerHTML = `<h3>${slide.title}</h3><p>${slide.subtitle || ""}</p>`;
-
-  card.append(slot,caption);
-  track.appendChild(card);
- });
-
- observeReveals();
-}
-
-// Funciones globales para conectar desde tu consulta a base de datos / Supabase / Admin
-window.renderStudiesFromDB = renderStudiesFromDB;
-window.renderGalleryCarousel = renderGalleryCarousel;
-
-renderStudiesFromDB(initialStudies);
-renderGalleryCarousel(initialGallerySlides);
-
-// ========================================
-// MENSAJES EMERGENTES
+// TOAST Y CARRITO
 // ========================================
 function showToast(message){
  const toast = $("#toast");
  toast.textContent = message;
  toast.classList.add("show");
-
  clearTimeout(showToast.timer);
- showToast.timer = setTimeout(()=>{
-  toast.classList.remove("show");
- },2500);
+ showToast.timer = setTimeout(()=>{ toast.classList.remove("show"); },2500);
 }
 
-// ========================================
-// CARRITO DE ESTUDIOS
-// ========================================
 const cart = new Map();
 
 function addToCart(name){
@@ -741,7 +764,6 @@ function addToCart(name){
 function renderCart(){
  const items = $("#cartItems");
  const total = [...cart.values()].reduce((a,b)=>a+b,0);
-
  $("#cartCount").textContent = total;
  $("#cartTotal").textContent = total;
 
@@ -751,7 +773,6 @@ function renderCart(){
  }
 
  items.innerHTML = "";
-
  cart.forEach((quantity,name)=>{
   const row = document.createElement("div");
   row.className = "cart-item";
@@ -812,20 +833,35 @@ function closeCart(){
 
 $("#openCart").addEventListener("click",openCart);
 $("#closeCart").addEventListener("click",closeCart);
-
 $("#cartOverlay").addEventListener("click",event=>{
  if(event.target === $("#cartOverlay")) closeCart();
 });
 
+$$(".add-btn").forEach(button=>{
+ button.addEventListener("click",event=>{
+  event.stopPropagation();
+  addToCart(button.dataset.name);
+ });
+});
+
 // ========================================
-// VENTANA DE DETALLES
+// MODAL DE DETALLE
 // ========================================
+const studyInfo = {
+ "Biometría hemática":"Estudio hematológico que analiza distintos componentes celulares de la sangre.",
+ "Química sanguínea":"Panel de pruebas bioquímicas. Pregunta qué número de elementos incluye la opción disponible.",
+ "Examen general de orina":"Análisis físico, químico y microscópico de una muestra de orina.",
+ "Glucosa":"Prueba para medir la concentración de glucosa en sangre. Confirma previamente si requiere ayuno.",
+ "Hemoglobina glucosilada":"Prueba que ayuda a valorar el promedio de glucosa en sangre durante los últimos meses.",
+ "Perfil tiroideo":"Conjunto de pruebas relacionadas con la función de la glándula tiroides."
+};
+
 let selectedStudy = "";
 
 function openStudy(name){
  selectedStudy = name;
  $("#modalTitle").textContent = name;
- $("#modalDescription").textContent = studyDescriptions[name] || "Solicita información directamente al laboratorio.";
+ $("#modalDescription").textContent = studyInfo[name] || "Solicita información directamente al laboratorio.";
  $("#studyModal").classList.add("open");
  document.body.style.overflow = "hidden";
 }
@@ -835,9 +871,15 @@ function closeStudy(){
  document.body.style.overflow = "";
 }
 
+$$(".study-card").forEach(card=>{
+ card.addEventListener("click",event=>{
+  if(event.target.closest("button")) return;
+  openStudy(card.dataset.study);
+ });
+});
+
 $("#closeModal").addEventListener("click",closeStudy);
 $("#modalCloseSecondary").addEventListener("click",closeStudy);
-
 $("#studyModal").addEventListener("click",event=>{
  if(event.target === $("#studyModal")) closeStudy();
 });
@@ -848,11 +890,10 @@ $("#modalAdd").addEventListener("click",()=>{
 });
 
 // ========================================
-// CONFETI AL ENVIAR PEDIDO
+// WHATSAPP Y MENÚ MÓVIL
 // ========================================
 function launchConfetti(){
  const colors = ["#1684d4","#8acbff","#f3c969","#ffffff","#42b8a5"];
-
  for(let i=0;i<75;i++){
   const piece = document.createElement("i");
   piece.className = "confetti";
@@ -861,24 +902,16 @@ function launchConfetti(){
   piece.style.setProperty("--drift",(Math.random()*240-120)+"px");
   piece.style.animationDelay = Math.random()*.5 + "s";
   document.body.appendChild(piece);
-
   setTimeout(()=>piece.remove(),3500);
  }
 }
 
-// ========================================
-// ENVIAR SOLICITUD A WHATSAPP
-// ========================================
 $("#sendOrder").addEventListener("click",()=>{
  if(!cart.size){
   showToast("Primero agrega algún estudio al carrito");
   return;
  }
-
- const lines = [...cart].map(([name,quantity])=>
-  `• ${name} (cantidad: ${quantity})`
- );
-
+ const lines = [...cart].map(([name,quantity])=>`• ${name} (cantidad: ${quantity})`);
  const message = [
   "Hola, GloriasLab. Me gustaría solicitar información y cotización de los siguientes estudios:",
   "",
@@ -890,26 +923,13 @@ $("#sendOrder").addEventListener("click",()=>{
  ].join("\n");
 
  const url = "https://wa.me/" + WHATSAPP_NUMBER + "?text=" + encodeURIComponent(message);
-
  launchConfetti();
  showToast("¡Solicitud preparada! Abriendo WhatsApp...");
-
- setTimeout(()=>{
-  window.open(url,"_blank","noopener,noreferrer");
- },350);
+ setTimeout(()=>{ window.open(url,"_blank","noopener,noreferrer"); },350);
 });
 
-// ========================================
-// MENÚ MÓVIL
-// ========================================
-$("#menuToggle").addEventListener("click",()=>{
- $("#mobileOverlay").classList.add("open");
-});
-
-$("#closeMenu").addEventListener("click",()=>{
- $("#mobileOverlay").classList.remove("open");
-});
-
+$("#menuToggle").addEventListener("click",()=>{ $("#mobileOverlay").classList.add("open"); });
+$("#closeMenu").addEventListener("click",()=>{ $("#mobileOverlay").classList.remove("open"); });
 $("#mobileOverlay").addEventListener("click",event=>{
  if(event.target === $("#mobileOverlay") || event.target.closest("a")){
   $("#mobileOverlay").classList.remove("open");
