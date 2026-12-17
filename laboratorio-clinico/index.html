@@ -21,33 +21,71 @@
       --azul-fuerte-oscuro: #072554;
       --azul-marino-profundo: #04132b;
 
-      /* Modo Claro: predominio de azul claro y superficies limpias */
-      --bg-page: #f5fafe;
-      --bg-card: #ffffff;
-      --bg-soft: var(--azul-claro-suave);
+      /* Modo Claro: predominio azul claro y superficies limpias */
+      --bg-page: #f4fafe;
+      --bg-card: rgba(255, 255, 255, 0.92);
+      --bg-card-solid: #ffffff;
+      --bg-soft: rgba(232, 245, 254, 0.88);
       --text-main: #092140;
       --text-muted: #426182;
       --accent: var(--azul-claro-acento);
       --accent-strong: var(--azul-fuerte-principal);
       --border: var(--azul-claro-borde);
-      --shadow: 0 10px 28px rgba(13, 71, 161, 0.08);
+      --parallax-overlay: linear-gradient(
+        180deg,
+        rgba(244, 250, 254, 0.86) 0%,
+        rgba(232, 245, 254, 0.78) 50%,
+        rgba(244, 250, 254, 0.90) 100%
+      );
+      --shadow: 0 10px 28px rgba(13, 71, 161, 0.09);
     }
 
     /* Modo Oscurecido / Oscuro: transición a azul fuerte y marino profundo */
     [data-theme="dark"] {
       --bg-page: var(--azul-marino-profundo);
-      --bg-card: var(--azul-fuerte-oscuro);
-      --bg-soft: #0b326e;
+      --bg-card: rgba(7, 37, 84, 0.90);
+      --bg-card-solid: var(--azul-fuerte-oscuro);
+      --bg-soft: rgba(11, 50, 110, 0.84);
       --text-main: #f2f8ff;
       --text-muted: #b8daf9;
       --accent: var(--azul-claro-brillante);
       --accent-strong: var(--azul-claro-acento);
       --border: #174b99;
+      --parallax-overlay: linear-gradient(
+        180deg,
+        rgba(4, 19, 43, 0.88) 0%,
+        rgba(7, 37, 84, 0.82) 50%,
+        rgba(4, 19, 43, 0.92) 100%
+      );
       --shadow: 0 12px 30px rgba(0, 0, 0, 0.45);
     }
 
     /* =========================================================
-       2. BASE Y ESTILO MINIMALISTA (INSPIRACIÓN KOBA & THEOBROMA)
+       2. FONDO PARALLAX GLOBAL DE LA APLICACIÓN
+       ========================================================= */
+    .app-parallax-bg {
+      position: fixed;
+      inset: -16% 0;
+      z-index: -2;
+      background-image: url('https://images.unsplash.com/photo-1582719471384-894fbb16e074?auto=format&fit=crop&w=1600&q=80');
+      background-size: cover;
+      background-position: center;
+      transform: translate3d(0, 0, 0);
+      will-change: transform;
+      pointer-events: none;
+    }
+
+    .app-parallax-tint {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      background: var(--parallax-overlay);
+      transition: background 0.35s ease;
+      pointer-events: none;
+    }
+
+    /* =========================================================
+       3. ESTILOS BASE Y ENCABEZADO
        ========================================================= */
     * {
       box-sizing: border-box;
@@ -64,7 +102,8 @@
       background-color: var(--bg-page);
       color: var(--text-main);
       line-height: 1.6;
-      transition: background-color 0.35s ease, color 0.35s ease;
+      transition: color 0.35s ease;
+      overflow-x: hidden;
     }
 
     a {
@@ -79,52 +118,16 @@
     }
 
     section {
-      padding: 3.5rem 0;
+      padding: 3rem 0;
     }
 
-    .section-head {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: flex-end;
-      justify-content: space-between;
-      gap: 1rem;
-      margin-bottom: 1.75rem;
-    }
-
-    .section-kicker {
-      font-size: 0.78rem;
-      font-weight: 700;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      color: var(--accent-strong);
-      margin-bottom: 0.25rem;
-    }
-
-    [data-theme="dark"] .section-kicker {
-      color: var(--accent);
-    }
-
-    .section-title {
-      font-size: clamp(1.45rem, 2.5vw, 2rem);
-      font-weight: 700;
-      letter-spacing: -0.02em;
-    }
-
-    .section-sub {
-      color: var(--text-muted);
-      font-size: 0.96rem;
-      max-width: 54ch;
-    }
-
-    /* =========================================================
-       3. ENCABEZADO MINIMALISTA CON LOGOTIPO
-       ========================================================= */
     header {
       position: sticky;
       top: 0;
       z-index: 120;
-      background-color: var(--bg-card);
+      background-color: var(--bg-card-solid);
       border-bottom: 1px solid var(--border);
+      backdrop-filter: blur(8px);
       transition: background-color 0.35s ease, border-color 0.35s ease;
     }
 
@@ -132,7 +135,7 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding: 0.8rem 0;
+      padding: 0.78rem 0;
       gap: 1rem;
     }
 
@@ -143,7 +146,7 @@
     }
 
     .brand img {
-      height: 48px;
+      height: 46px;
       width: auto;
       border-radius: 8px;
       background: #ffffff;
@@ -164,20 +167,20 @@
     }
 
     .brand-tag {
-      font-size: 0.78rem;
+      font-size: 0.76rem;
       color: var(--text-muted);
     }
 
     .nav-right {
       display: flex;
       align-items: center;
-      gap: 1.25rem;
+      gap: 1.15rem;
     }
 
     .nav-links {
       display: flex;
-      gap: 1.25rem;
-      font-size: 0.92rem;
+      gap: 1.1rem;
+      font-size: 0.9rem;
       font-weight: 500;
     }
 
@@ -189,7 +192,7 @@
       border: 1px solid var(--border);
       background: var(--bg-soft);
       color: var(--text-main);
-      padding: 0.45rem 0.85rem;
+      padding: 0.42rem 0.82rem;
       border-radius: 999px;
       font-size: 0.82rem;
       font-weight: 600;
@@ -204,82 +207,132 @@
     }
 
     /* =========================================================
-       4. HERO CON EFECTO PARALLAX
+       4. PORTADA LIGERA SOBRE EL FONDO PARALLAX
        ========================================================= */
-    .parallax-hero {
-      position: relative;
-      height: 460px;
-      overflow: hidden;
-      display: flex;
-      align-items: center;
-      border-bottom: 1px solid var(--border);
+    .hero-banner {
+      padding: 3.2rem 0 1.5rem;
     }
 
-    .parallax-bg {
-      position: absolute;
-      inset: -18% 0;
-      background-image:
-        linear-gradient(95deg, rgba(7, 37, 84, 0.86) 0%, rgba(13, 71, 161, 0.65) 55%, rgba(43, 156, 232, 0.28) 100%),
-        url('https://images.unsplash.com/photo-1579154204601-01588f351e67?auto=format&fit=crop&w=1400&q=80');
-      background-size: cover;
-      background-position: center;
-      transform: translate3d(0, 0, 0);
-      will-change: transform;
-      z-index: 1;
-    }
-
-    .parallax-content {
-      position: relative;
-      z-index: 2;
-      color: #ffffff;
-      max-width: 620px;
+    .hero-box {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 2.25rem;
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(6px);
     }
 
     .hero-pill {
       display: inline-block;
-      background: rgba(124, 196, 250, 0.22);
-      border: 1px solid rgba(124, 196, 250, 0.55);
-      color: #e8f5fe;
-      font-size: 0.78rem;
-      font-weight: 600;
-      padding: 0.3rem 0.8rem;
+      background: var(--bg-soft);
+      border: 1px solid var(--border);
+      color: var(--accent-strong);
+      font-size: 0.76rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      padding: 0.28rem 0.75rem;
       border-radius: 999px;
-      margin-bottom: 0.9rem;
+      margin-bottom: 0.8rem;
     }
 
-    .parallax-content h1 {
-      font-size: clamp(1.9rem, 3.8vw, 2.9rem);
-      line-height: 1.15;
-      margin-bottom: 0.9rem;
+    [data-theme="dark"] .hero-pill {
+      color: var(--accent);
+    }
+
+    .hero-box h1 {
+      font-size: clamp(1.75rem, 3.4vw, 2.55rem);
+      line-height: 1.18;
+      margin-bottom: 0.75rem;
       letter-spacing: -0.02em;
     }
 
-    .parallax-content p {
-      color: #dceefa;
-      font-size: 1rem;
-      margin-bottom: 1.5rem;
+    .hero-box p {
+      color: var(--text-muted);
+      max-width: 62ch;
+      margin-bottom: 1.35rem;
     }
 
     .btn-main {
       display: inline-block;
-      background: var(--azul-claro-acento);
+      background: var(--accent-strong);
       color: #ffffff;
-      padding: 0.78rem 1.45rem;
+      padding: 0.72rem 1.35rem;
       border-radius: 10px;
       font-weight: 600;
-      transition: transform 0.2s ease, background-color 0.2s ease;
+      font-size: 0.92rem;
+      transition: transform 0.2s ease, opacity 0.2s ease;
+    }
+
+    [data-theme="dark"] .btn-main {
+      background: var(--accent);
+      color: var(--azul-marino-profundo);
     }
 
     .btn-main:hover {
-      background: var(--azul-fuerte-medio);
       transform: translateY(-2px);
+      opacity: 0.92;
     }
 
     /* =========================================================
-       5. CARRUSELES REUTILIZABLES (ESTILO THEOBROMA & KOBA)
+       5. CARRUSELES (ESTILO THEOBROMA & KOBA)
        ========================================================= */
-    .carousel-shell {
-      position: relative;
+    .section-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 1rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .section-kicker {
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent-strong);
+      margin-bottom: 0.2rem;
+    }
+
+    [data-theme="dark"] .section-kicker {
+      color: var(--accent);
+    }
+
+    .section-title {
+      font-size: clamp(1.35rem, 2.3vw, 1.85rem);
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+
+    .section-sub {
+      color: var(--text-muted);
+      font-size: 0.92rem;
+    }
+
+    .carousel-controls {
+      display: flex;
+      gap: 0.5rem;
+    }
+
+    .ctrl-btn {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      border: 1px solid var(--border);
+      background: var(--bg-card-solid);
+      color: var(--text-main);
+      font-size: 1rem;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+      transition: all 0.2s ease;
+    }
+
+    .ctrl-btn:hover {
+      background: var(--accent);
+      color: #ffffff;
+      border-color: var(--accent);
     }
 
     .carousel-viewport {
@@ -293,7 +346,7 @@
       transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
-    /* Tarjetas estilo THEOBROMA: editoriales, enfocadas en rutinas/perfiles con acción rápida */
+    /* Tarjetas THEOBROMA */
     .theobroma-card {
       flex: 0 0 calc((100% - 2.5rem) / 3);
       background: var(--bg-card);
@@ -301,6 +354,7 @@
       border-radius: 16px;
       overflow: hidden;
       box-shadow: var(--shadow);
+      backdrop-filter: blur(6px);
       display: flex;
       flex-direction: column;
       justify-content: space-between;
@@ -313,7 +367,7 @@
     }
 
     .card-thumb {
-      height: 195px;
+      height: 185px;
       width: 100%;
       overflow: hidden;
       background: var(--bg-soft);
@@ -332,7 +386,7 @@
     }
 
     .card-body {
-      padding: 1.25rem;
+      padding: 1.2rem;
       flex: 1;
       display: flex;
       flex-direction: column;
@@ -341,15 +395,15 @@
 
     .tag-chip {
       align-self: flex-start;
-      font-size: 0.72rem;
+      font-size: 0.7rem;
       font-weight: 700;
       text-transform: uppercase;
       letter-spacing: 0.04em;
       background: var(--bg-soft);
       color: var(--accent-strong);
-      padding: 0.24rem 0.65rem;
+      padding: 0.22rem 0.65rem;
       border-radius: 999px;
-      margin-bottom: 0.6rem;
+      margin-bottom: 0.55rem;
     }
 
     [data-theme="dark"] .tag-chip {
@@ -357,40 +411,38 @@
     }
 
     .card-body h3 {
-      font-size: 1.1rem;
-      margin-bottom: 0.4rem;
+      font-size: 1.08rem;
+      margin-bottom: 0.35rem;
     }
 
     .card-body p {
-      font-size: 0.88rem;
+      font-size: 0.87rem;
       color: var(--text-muted);
-      margin-bottom: 1.1rem;
+      margin-bottom: 1rem;
     }
 
     .card-footer-row {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 0.5rem;
-      padding-top: 0.75rem;
+      padding-top: 0.7rem;
       border-top: 1px solid var(--border);
     }
 
     .card-price {
       font-weight: 700;
-      font-size: 1rem;
+      font-size: 0.98rem;
     }
 
     .btn-add {
       background: var(--accent-strong);
       color: #ffffff;
       border: none;
-      padding: 0.45rem 0.85rem;
+      padding: 0.42rem 0.82rem;
       border-radius: 8px;
-      font-size: 0.82rem;
+      font-size: 0.8rem;
       font-weight: 600;
       cursor: pointer;
-      transition: opacity 0.2s ease;
     }
 
     [data-theme="dark"] .btn-add {
@@ -398,15 +450,12 @@
       color: var(--azul-marino-profundo);
     }
 
-    .btn-add:hover {
-      opacity: 0.9;
-    }
-
-    /* Tarjetas estilo KOBA: minimalistas, limpias, sin ruido visual */
+    /* Tarjetas KOBA */
     .koba-band {
       background: var(--bg-soft);
       border-top: 1px solid var(--border);
       border-bottom: 1px solid var(--border);
+      backdrop-filter: blur(4px);
     }
 
     .koba-card {
@@ -414,7 +463,7 @@
       background: var(--bg-card);
       border: 1px solid var(--border);
       border-radius: 14px;
-      padding: 1.15rem;
+      padding: 1.1rem;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
@@ -426,10 +475,10 @@
     }
 
     .koba-img {
-      height: 150px;
+      height: 145px;
       border-radius: 10px;
       overflow: hidden;
-      margin-bottom: 0.9rem;
+      margin-bottom: 0.85rem;
     }
 
     .koba-img img {
@@ -440,15 +489,15 @@
     }
 
     .koba-title {
-      font-size: 0.98rem;
+      font-size: 0.96rem;
       font-weight: 600;
-      margin-bottom: 0.25rem;
+      margin-bottom: 0.2rem;
     }
 
     .koba-meta {
-      font-size: 0.82rem;
+      font-size: 0.8rem;
       color: var(--text-muted);
-      margin-bottom: 0.85rem;
+      margin-bottom: 0.8rem;
     }
 
     .koba-bottom {
@@ -456,83 +505,16 @@
       align-items: center;
       justify-content: space-between;
       font-weight: 700;
-      font-size: 0.95rem;
-    }
-
-    /* Controles de carrusel */
-    .carousel-controls {
-      display: flex;
-      gap: 0.5rem;
-    }
-
-    .ctrl-btn {
-      width: 38px;
-      height: 38px;
-      border-radius: 50%;
-      border: 1px solid var(--border);
-      background: var(--bg-card);
-      color: var(--text-main);
-      font-size: 1rem;
-      cursor: pointer;
-      display: grid;
-      place-items: center;
-      transition: all 0.2s ease;
-    }
-
-    .ctrl-btn:hover {
-      background: var(--accent);
-      color: #ffffff;
-      border-color: var(--accent);
+      font-size: 0.92rem;
     }
 
     /* =========================================================
-       6. FRANJA PARALLAX SECUNDARIA DE ESTUDIOS CLÍNICOS
-       ========================================================= */
-    .parallax-mid {
-      position: relative;
-      min-height: 290px;
-      overflow: hidden;
-      display: flex;
-      align-items: center;
-      color: #ffffff;
-    }
-
-    .parallax-mid-bg {
-      position: absolute;
-      inset: -20% 0;
-      background-image:
-        linear-gradient(120deg, rgba(4, 19, 43, 0.84), rgba(13, 71, 161, 0.72)),
-        url('https://images.unsplash.com/photo-1582719471384-894fbb16e074?auto=format&fit=crop&w=1400&q=80');
-      background-size: cover;
-      background-position: center;
-      transform: translate3d(0, 0, 0);
-      will-change: transform;
-      z-index: 1;
-    }
-
-    .parallax-mid-inner {
-      position: relative;
-      z-index: 2;
-      max-width: 640px;
-    }
-
-    .parallax-mid-inner h2 {
-      font-size: clamp(1.5rem, 2.8vw, 2.15rem);
-      margin-bottom: 0.65rem;
-    }
-
-    .parallax-mid-inner p {
-      color: #dceefa;
-      margin-bottom: 1.2rem;
-    }
-
-    /* =========================================================
-       7. FOOTER CON LOGOTIPO
+       6. FOOTER CON LOGOTIPO
        ========================================================= */
     footer {
       background: var(--azul-fuerte-oscuro);
       color: #e8f5fe;
-      padding: 2.25rem 0;
+      padding: 2.2rem 0;
       border-top: 3px solid var(--azul-claro-acento);
     }
 
@@ -541,7 +523,7 @@
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 1.25rem;
+      gap: 1.2rem;
     }
 
     .footer-brand {
@@ -559,8 +541,9 @@
 
     .footer-nav {
       display: flex;
-      gap: 1.25rem;
-      font-size: 0.9rem;
+      flex-wrap: wrap;
+      gap: 1.1rem;
+      font-size: 0.88rem;
     }
 
     .footer-nav a:hover {
@@ -568,7 +551,7 @@
     }
 
     /* =========================================================
-       8. RESPONSIVO
+       7. RESPONSIVO
        ========================================================= */
     @media (max-width: 980px) {
       .theobroma-card {
@@ -583,8 +566,8 @@
       .nav-links {
         display: none;
       }
-      .parallax-hero {
-        height: 390px;
+      .hero-box {
+        padding: 1.5rem;
       }
       .theobroma-card,
       .koba-card {
@@ -594,6 +577,10 @@
   </style>
 </head>
 <body>
+
+  <!-- FONDO PARALLAX GLOBAL DE TODA LA APLICACIÓN -->
+  <div class="app-parallax-bg" id="appParallaxBg" aria-hidden="true"></div>
+  <div class="app-parallax-tint" aria-hidden="true"></div>
 
   <!-- ENCABEZADO -->
   <header>
@@ -608,9 +595,10 @@
 
       <div class="nav-right">
         <nav class="nav-links" aria-label="Navegación">
-          <a href="#perfiles-theobroma">Perfiles</a>
-          <a href="#estudios-koba">Estudios</a>
-          <a href="#contacto">Contacto</a>
+          <a href="#carrusel-1">Perfiles</a>
+          <a href="#carrusel-2">Estudios</a>
+          <a href="#carrusel-3">Hormonal</a>
+          <a href="#carrusel-4">Pruebas Rápidas</a>
         </nav>
         <button id="themeBtn" class="btn-theme" type="button">🌙 Azul Fuerte</button>
       </div>
@@ -618,209 +606,344 @@
   </header>
 
   <main>
-    <!-- HERO CON EFECTO PARALLAX -->
-    <section class="parallax-hero" aria-label="Portada principal con efecto parallax">
-      <div class="parallax-bg" data-parallax-speed="0.28"></div>
-      <div class="container parallax-content">
-        <span class="hero-pill">Análisis Clínicos · Precisión y Rapidez</span>
-        <h1>Tu salud analizada con claridad y respaldo clínico</h1>
-        <p>Explora nuestros perfiles preventivos, estudios de laboratorio y rutinas de chequeo con atención cuidada y entrega oportuna.</p>
-        <a href="#perfiles-theobroma" class="btn-main">Explorar perfiles y estudios</a>
+    <!-- PORTADA -->
+    <section class="hero-banner">
+      <div class="container">
+        <div class="hero-box">
+          <span class="hero-pill">Análisis Clínicos · Fondo Parallax Activo</span>
+          <h1>Diagnóstico clínico claro, ordenado y al alcance de tu mano</h1>
+          <p>Navega por nuestros perfiles preventivos, estudios individuales, paneles hormonales y pruebas rápidas sobre una interfaz con identidad en tonos azul claro y azul fuerte.</p>
+          <a href="#carrusel-1" class="btn-main">Ver perfiles y estudios</a>
+        </div>
       </div>
     </section>
 
-    <!-- CARRUSEL 1: ESTILO THEOBROMA (PERFILES Y RUTINAS CLÍNICAS) -->
-    <section id="perfiles-theobroma">
+    <!-- CARRUSEL 1: ESTILO THEOBROMA (PERFILES Y RUTINAS) -->
+    <section id="carrusel-1">
       <div class="container">
         <div class="section-head">
           <div>
-            <div class="section-kicker">Selección Curada · Estilo Editorial</div>
+            <div class="section-kicker">Carrusel 1 · Estilo Theobroma</div>
             <h2 class="section-title">Perfiles y Rutinas de Chequeo</h2>
-            <p class="section-sub">Paquetes diseñados para evaluar áreas clave de salud con indicaciones claras.</p>
+            <p class="section-sub">Paquetes integrales para seguimiento preventivo y control médico.</p>
           </div>
           <div class="carousel-controls">
-            <button class="ctrl-btn" type="button" data-carousel-prev="theobromaTrack" aria-label="Anterior">&#10094;</button>
-            <button class="ctrl-btn" type="button" data-carousel-next="theobromaTrack" aria-label="Siguiente">&#10095;</button>
+            <button class="ctrl-btn" type="button" data-prev="track1" aria-label="Anterior">&#10094;</button>
+            <button class="ctrl-btn" type="button" data-next="track1" aria-label="Siguiente">&#10095;</button>
           </div>
         </div>
 
-        <div class="carousel-shell">
-          <div class="carousel-viewport">
-            <div class="carousel-track" id="theobromaTrack">
-              <article class="theobroma-card">
-                <div class="card-thumb">
-                  <img src="https://images.unsplash.com/photo-1579154204601-01588f351e67?auto=format&fit=crop&w=800&q=80" alt="Perfil metabólico básico en laboratorio" />
+        <div class="carousel-viewport">
+          <div class="carousel-track" id="track1">
+            <article class="theobroma-card">
+              <div class="card-thumb">
+                <img src="https://images.unsplash.com/photo-1579154204601-01588f351e67?auto=format&fit=crop&w=800&q=80" alt="Perfil metabólico básico" />
+              </div>
+              <div class="card-body">
+                <div>
+                  <span class="tag-chip">Rutina Metabólica</span>
+                  <h3>Perfil Básico de Salud</h3>
+                  <p>Biometría hemática, glucosa en ayunas y examen general de orina.</p>
                 </div>
-                <div class="card-body">
-                  <div>
-                    <span class="tag-chip">Rutina Metabólica</span>
-                    <h3>Perfil Básico de Salud</h3>
-                    <p>Biometría hemática, glucosa en ayunas y examen general de orina para control preventivo.</p>
-                  </div>
-                  <div class="card-footer-row">
-                    <span class="card-price">$420 MXN</span>
-                    <button class="btn-add" type="button" onclick="cotizarEstudio('Perfil Básico de Salud')">+ Cotizar</button>
-                  </div>
+                <div class="card-footer-row">
+                  <span class="card-price">$420 MXN</span>
+                  <button class="btn-add" type="button" onclick="cotizar('Perfil Básico de Salud')">+ Cotizar</button>
                 </div>
-              </article>
+              </div>
+            </article>
 
-              <article class="theobroma-card">
-                <div class="card-thumb">
-                  <img src="https://images.unsplash.com/photo-1582719471384-894fbb16e074?auto=format&fit=crop&w=800&q=80" alt="Perfil de lípidos y función hepática" />
+            <article class="theobroma-card">
+              <div class="card-thumb">
+                <img src="https://images.unsplash.com/photo-1582719471384-894fbb16e074?auto=format&fit=crop&w=800&q=80" alt="Perfil lipídico y hepático" />
+              </div>
+              <div class="card-body">
+                <div>
+                  <span class="tag-chip">Control Integral</span>
+                  <h3>Perfil Lipídico y Hepático</h3>
+                  <p>Colesterol, triglicéridos y función hepática para control cardiovascular.</p>
                 </div>
-                <div class="card-body">
-                  <div>
-                    <span class="tag-chip">Control Integral</span>
-                    <h3>Perfil Lipídico y Hepático</h3>
-                    <p>Colesterol total, HDL, LDL, triglicéridos y enzimas hepáticas para seguimiento cardiovascular.</p>
-                  </div>
-                  <div class="card-footer-row">
-                    <span class="card-price">$590 MXN</span>
-                    <button class="btn-add" type="button" onclick="cotizarEstudio('Perfil Lipídico y Hepático')">+ Cotizar</button>
-                  </div>
+                <div class="card-footer-row">
+                  <span class="card-price">$590 MXN</span>
+                  <button class="btn-add" type="button" onclick="cotizar('Perfil Lipídico y Hepático')">+ Cotizar</button>
                 </div>
-              </article>
+              </div>
+            </article>
 
-              <article class="theobroma-card">
-                <div class="card-thumb">
-                  <img src="https://images.unsplash.com/photo-1581093588401-fbb62a02f120?auto=format&fit=crop&w=800&q=80" alt="Perfil tiroideo en análisis clínico" />
+            <article class="theobroma-card">
+              <div class="card-thumb">
+                <img src="https://images.unsplash.com/photo-1581093588401-fbb62a02f120?auto=format&fit=crop&w=800&q=80" alt="Perfil renal y electrolitos" />
+              </div>
+              <div class="card-body">
+                <div>
+                  <span class="tag-chip">Función Renal</span>
+                  <h3>Perfil Renal Completo</h3>
+                  <p>Urea, creatinina, ácido úrico y electrolitos para evaluación renal.</p>
                 </div>
-                <div class="card-body">
-                  <div>
-                    <span class="tag-chip">Endocrino</span>
-                    <h3>Perfil Tiroideo Completo</h3>
-                    <p>Evaluación hormonal de TSH, T3 libre y T4 libre para seguimiento energético y metabólico.</p>
-                  </div>
-                  <div class="card-footer-row">
-                    <span class="card-price">$680 MXN</span>
-                    <button class="btn-add" type="button" onclick="cotizarEstudio('Perfil Tiroideo Completo')">+ Cotizar</button>
-                  </div>
+                <div class="card-footer-row">
+                  <span class="card-price">$540 MXN</span>
+                  <button class="btn-add" type="button" onclick="cotizar('Perfil Renal Completo')">+ Cotizar</button>
                 </div>
-              </article>
+              </div>
+            </article>
 
-              <article class="theobroma-card">
-                <div class="card-thumb">
-                  <img src="https://images.unsplash.com/photo-1532187863486-abf9dbad1b69?auto=format&fit=crop&w=800&q=80" alt="Estudio renal y electrolitos" />
+            <article class="theobroma-card">
+              <div class="card-thumb">
+                <img src="https://images.unsplash.com/photo-1532187863486-abf9dbad1b69?auto=format&fit=crop&w=800&q=80" alt="Check-up preoperatorio" />
+              </div>
+              <div class="card-body">
+                <div>
+                  <span class="tag-chip">Preoperatorio</span>
+                  <h3>Perfil Quirúrgico Básico</h3>
+                  <p>Biometría hemática, tiempos de coagulación y química sanguínea esencial.</p>
                 </div>
-                <div class="card-body">
-                  <div>
-                    <span class="tag-chip">Función Renal</span>
-                    <h3>Perfil Renal y Electrolitos</h3>
-                    <p>Urea, creatinina, ácido úrico y electrolitos séricos para valoración de filtración renal.</p>
-                  </div>
-                  <div class="card-footer-row">
-                    <span class="card-price">$540 MXN</span>
-                    <button class="btn-add" type="button" onclick="cotizarEstudio('Perfil Renal y Electrolitos')">+ Cotizar</button>
-                  </div>
+                <div class="card-footer-row">
+                  <span class="card-price">$650 MXN</span>
+                  <button class="btn-add" type="button" onclick="cotizar('Perfil Quirúrgico Básico')">+ Cotizar</button>
                 </div>
-              </article>
-            </div>
+              </div>
+            </article>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- CARRUSEL 2: ESTILO KOBA (CATÁLOGO MINIMALISTA DE ESTUDIOS) -->
-    <section id="estudios-koba" class="koba-band">
+    <!-- CARRUSEL 2: ESTILO KOBA (ESTUDIOS INDIVIDUALES) -->
+    <section id="carrusel-2" class="koba-band">
       <div class="container">
         <div class="section-head">
           <div>
-            <div class="section-kicker">Catálogo Esencial · Estilo Minimalista</div>
+            <div class="section-kicker">Carrusel 2 · Estilo KOBA</div>
             <h2 class="section-title">Estudios Clínicos Individuales</h2>
-            <p class="section-sub">Consulta rápida de pruebas frecuentes con información directa y limpia.</p>
+            <p class="section-sub">Consulta directa y minimalista de análisis frecuentes.</p>
           </div>
           <div class="carousel-controls">
-            <button class="ctrl-btn" type="button" data-carousel-prev="kobaTrack" aria-label="Anterior">&#10094;</button>
-            <button class="ctrl-btn" type="button" data-carousel-next="kobaTrack" aria-label="Siguiente">&#10095;</button>
+            <button class="ctrl-btn" type="button" data-prev="track2" aria-label="Anterior">&#10094;</button>
+            <button class="ctrl-btn" type="button" data-next="track2" aria-label="Siguiente">&#10095;</button>
           </div>
         </div>
 
-        <div class="carousel-shell">
-          <div class="carousel-viewport">
-            <div class="carousel-track" id="kobaTrack">
-              <article class="koba-card">
-                <div>
-                  <div class="koba-img">
-                    <img src="https://images.unsplash.com/photo-1579154204601-01588f351e67?auto=format&fit=crop&w=700&q=80" alt="Biometría hemática" />
-                  </div>
-                  <div class="koba-title">Biometría Hemática</div>
-                  <div class="koba-meta">Sangre · Resultado mismo día</div>
+        <div class="carousel-viewport">
+          <div class="carousel-track" id="track2">
+            <article class="koba-card">
+              <div>
+                <div class="koba-img">
+                  <img src="https://images.unsplash.com/photo-1579154204601-01588f351e67?auto=format&fit=crop&w=700&q=80" alt="Biometría hemática" />
                 </div>
-                <div class="koba-bottom">
-                  <span>$180 MXN</span>
-                  <button class="btn-add" type="button" onclick="cotizarEstudio('Biometría Hemática')">Elegir</button>
-                </div>
-              </article>
+                <div class="koba-title">Biometría Hemática</div>
+                <div class="koba-meta">Sangre · Resultado mismo día</div>
+              </div>
+              <div class="koba-bottom">
+                <span>$180 MXN</span>
+                <button class="btn-add" type="button" onclick="cotizar('Biometría Hemática')">Elegir</button>
+              </div>
+            </article>
 
-              <article class="koba-card">
-                <div>
-                  <div class="koba-img">
-                    <img src="https://images.unsplash.com/photo-1582719471384-894fbb16e074?auto=format&fit=crop&w=700&q=80" alt="Glucosa y hemoglobina glucosilada" />
-                  </div>
-                  <div class="koba-title">Hemoglobina Glucosilada</div>
-                  <div class="koba-meta">Sangre · Control trimestral</div>
+            <article class="koba-card">
+              <div>
+                <div class="koba-img">
+                  <img src="https://images.unsplash.com/photo-1582719471384-894fbb16e074?auto=format&fit=crop&w=700&q=80" alt="Química sanguínea 6 elementos" />
                 </div>
-                <div class="koba-bottom">
-                  <span>$260 MXN</span>
-                  <button class="btn-add" type="button" onclick="cotizarEstudio('Hemoglobina Glucosilada')">Elegir</button>
-                </div>
-              </article>
+                <div class="koba-title">Química Sanguínea (6)</div>
+                <div class="koba-meta">Sangre · Ayuno 8–12 hrs</div>
+              </div>
+              <div class="koba-bottom">
+                <span>$350 MXN</span>
+                <button class="btn-add" type="button" onclick="cotizar('Química Sanguínea (6)')">Elegir</button>
+              </div>
+            </article>
 
-              <article class="koba-card">
-                <div>
-                  <div class="koba-img">
-                    <img src="https://images.unsplash.com/photo-1581093588401-fbb62a02f120?auto=format&fit=crop&w=700&q=80" alt="Examen general de orina" />
-                  </div>
-                  <div class="koba-title">Examen General de Orina</div>
-                  <div class="koba-meta">Orina · Primera muestra</div>
+            <article class="koba-card">
+              <div>
+                <div class="koba-img">
+                  <img src="https://images.unsplash.com/photo-1581093588401-fbb62a02f120?auto=format&fit=crop&w=700&q=80" alt="Examen general de orina" />
                 </div>
-                <div class="koba-bottom">
-                  <span>$120 MXN</span>
-                  <button class="btn-add" type="button" onclick="cotizarEstudio('Examen General de Orina')">Elegir</button>
-                </div>
-              </article>
+                <div class="koba-title">Examen General de Orina</div>
+                <div class="koba-meta">Orina · Primera muestra</div>
+              </div>
+              <div class="koba-bottom">
+                <span>$120 MXN</span>
+                <button class="btn-add" type="button" onclick="cotizar('Examen General de Orina')">Elegir</button>
+              </div>
+            </article>
 
-              <article class="koba-card">
-                <div>
-                  <div class="koba-img">
-                    <img src="https://images.unsplash.com/photo-1532187863486-abf9dbad1b69?auto=format&fit=crop&w=700&q=80" alt="Química sanguínea 6 elementos" />
-                  </div>
-                  <div class="koba-title">Química Sanguínea (6)</div>
-                  <div class="koba-meta">Sangre · Ayuno 8–12 hrs</div>
+            <article class="koba-card">
+              <div>
+                <div class="koba-img">
+                  <img src="https://images.unsplash.com/photo-1532187863486-abf9dbad1b69?auto=format&fit=crop&w=700&q=80" alt="Hemoglobina glucosilada" />
                 </div>
-                <div class="koba-bottom">
-                  <span>$350 MXN</span>
-                  <button class="btn-add" type="button" onclick="cotizarEstudio('Química Sanguínea (6)')">Elegir</button>
-                </div>
-              </article>
+                <div class="koba-title">Hemoglobina Glucosilada</div>
+                <div class="koba-meta">Sangre · Control trimestral</div>
+              </div>
+              <div class="koba-bottom">
+                <span>$260 MXN</span>
+                <button class="btn-add" type="button" onclick="cotizar('Hemoglobina Glucosilada')">Elegir</button>
+              </div>
+            </article>
 
-              <article class="koba-card">
-                <div>
-                  <div class="koba-img">
-                    <img src="https://images.unsplash.com/photo-1579154204601-01588f351e67?auto=format&fit=crop&w=700&q=80" alt="Antígeno prostático específico" />
-                  </div>
-                  <div class="koba-title">Antígeno Prostático (PSA)</div>
-                  <div class="koba-meta">Sangre · Tamizaje preventivo</div>
+            <article class="koba-card">
+              <div>
+                <div class="koba-img">
+                  <img src="https://images.unsplash.com/photo-1579154204601-01588f351e67?auto=format&fit=crop&w=700&q=80" alt="Antígeno prostático" />
                 </div>
-                <div class="koba-bottom">
-                  <span>$390 MXN</span>
-                  <button class="btn-add" type="button" onclick="cotizarEstudio('Antígeno Prostático (PSA)')">Elegir</button>
-                </div>
-              </article>
-            </div>
+                <div class="koba-title">Antígeno Prostático (PSA)</div>
+                <div class="koba-meta">Sangre · Tamizaje preventivo</div>
+              </div>
+              <div class="koba-bottom">
+                <span>$390 MXN</span>
+                <button class="btn-add" type="button" onclick="cotizar('Antígeno Prostático (PSA)')">Elegir</button>
+              </div>
+            </article>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- FRANJA PARALLAX INTERMEDIA -->
-    <section class="parallax-mid" aria-label="Atención y calidad diagnóstica">
-      <div class="parallax-mid-bg" data-parallax-speed="0.2"></div>
-      <div class="container parallax-mid-inner">
-        <div class="section-kicker" style="color: var(--azul-claro-brillante);">Calidad y Seguimiento</div>
-        <h2>Procesos estandarizados para resultados en los que puedes confiar</h2>
-        <p>Cada muestra se identifica y procesa bajo protocolos clínicos definidos para brindar certeza a pacientes y médicos.</p>
-        <a href="#contacto" class="btn-main">Solicitar información</a>
+    <!-- CARRUSEL 3: ESTILO THEOBROMA (PERFILES HORMONALES Y ESPECIALES) -->
+    <section id="carrusel-3">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <div class="section-kicker">Carrusel 3 · Estilo Theobroma</div>
+            <h2 class="section-title">Perfiles Hormonales y Especializados</h2>
+            <p class="section-sub">Evaluaciones específicas para seguimiento endocrino y metabólico.</p>
+          </div>
+          <div class="carousel-controls">
+            <button class="ctrl-btn" type="button" data-prev="track3" aria-label="Anterior">&#10094;</button>
+            <button class="ctrl-btn" type="button" data-next="track3" aria-label="Siguiente">&#10095;</button>
+          </div>
+        </div>
+
+        <div class="carousel-viewport">
+          <div class="carousel-track" id="track3">
+            <article class="theobroma-card">
+              <div class="card-thumb">
+                <img src="https://images.unsplash.com/photo-1581093588401-fbb62a02f120?auto=format&fit=crop&w=800&q=80" alt="Perfil tiroideo" />
+              </div>
+              <div class="card-body">
+                <div>
+                  <span class="tag-chip">Tiroides</span>
+                  <h3>Perfil Tiroideo Completo</h3>
+                  <p>TSH, T3 libre y T4 libre para evaluación de función tiroidea.</p>
+                </div>
+                <div class="card-footer-row">
+                  <span class="card-price">$680 MXN</span>
+                  <button class="btn-add" type="button" onclick="cotizar('Perfil Tiroideo Completo')">+ Cotizar</button>
+                </div>
+              </div>
+            </article>
+
+            <article class="theobroma-card">
+              <div class="card-thumb">
+                <img src="https://images.unsplash.com/photo-1582719471384-894fbb16e074?auto=format&fit=crop&w=800&q=80" alt="Perfil hormonal femenino" />
+              </div>
+              <div class="card-body">
+                <div>
+                  <span class="tag-chip">Hormonal</span>
+                  <h3>Perfil Hormonal Femenino</h3>
+                  <p>FSH, LH, estradiol y prolactina bajo indicación médica.</p>
+                </div>
+                <div class="card-footer-row">
+                  <span class="card-price">$790 MXN</span>
+                  <button class="btn-add" type="button" onclick="cotizar('Perfil Hormonal Femenino')">+ Cotizar</button>
+                </div>
+              </div>
+            </article>
+
+            <article class="theobroma-card">
+              <div class="card-thumb">
+                <img src="https://images.unsplash.com/photo-1579154204601-01588f351e67?auto=format&fit=crop&w=800&q=80" alt="Perfil de hierro y anemia" />
+              </div>
+              <div class="card-body">
+                <div>
+                  <span class="tag-chip">Hematología</span>
+                  <h3>Perfil de Hierro y Ferritina</h3>
+                  <p>Hierro sérico, ferritina y biometría para estudio de anemia.</p>
+                </div>
+                <div class="card-footer-row">
+                  <span class="card-price">$610 MXN</span>
+                  <button class="btn-add" type="button" onclick="cotizar('Perfil de Hierro y Ferritina')">+ Cotizar</button>
+                </div>
+              </div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CARRUSEL 4: ESTILO KOBA (PRUEBAS RÁPIDAS Y DE RUTINA) -->
+    <section id="carrusel-4" class="koba-band">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <div class="section-kicker">Carrusel 4 · Estilo KOBA</div>
+            <h2 class="section-title">Pruebas Rápidas y Complementarias</h2>
+            <p class="section-sub">Opciones ágiles para detección y control diario.</p>
+          </div>
+          <div class="carousel-controls">
+            <button class="ctrl-btn" type="button" data-prev="track4" aria-label="Anterior">&#10094;</button>
+            <button class="ctrl-btn" type="button" data-next="track4" aria-label="Siguiente">&#10095;</button>
+          </div>
+        </div>
+
+        <div class="carousel-viewport">
+          <div class="carousel-track" id="track4">
+            <article class="koba-card">
+              <div>
+                <div class="koba-img">
+                  <img src="https://images.unsplash.com/photo-1532187863486-abf9dbad1b69?auto=format&fit=crop&w=700&q=80" alt="Glucosa capilar o sérica" />
+                </div>
+                <div class="koba-title">Glucosa en Ayunas</div>
+                <div class="koba-meta">Sangre · Ayuno 8 hrs</div>
+              </div>
+              <div class="koba-bottom">
+                <span>$95 MXN</span>
+                <button class="btn-add" type="button" onclick="cotizar('Glucosa en Ayunas')">Elegir</button>
+              </div>
+            </article>
+
+            <article class="koba-card">
+              <div>
+                <div class="koba-img">
+                  <img src="https://images.unsplash.com/photo-1581093588401-fbb62a02f120?auto=format&fit=crop&w=700&q=80" alt="Grupo sanguíneo y Rh" />
+                </div>
+                <div class="koba-title">Grupo Sanguíneo y Rh</div>
+                <div class="koba-meta">Sangre · Entrega rápida</div>
+              </div>
+              <div class="koba-bottom">
+                <span>$110 MXN</span>
+                <button class="btn-add" type="button" onclick="cotizar('Grupo Sanguíneo y Rh')">Elegir</button>
+              </div>
+            </article>
+
+            <article class="koba-card">
+              <div>
+                <div class="koba-img">
+                  <img src="https://images.unsplash.com/photo-1582719471384-894fbb16e074?auto=format&fit=crop&w=700&q=80" alt="Reacciones febriles" />
+                </div>
+                <div class="koba-title">Reacciones Febriles</div>
+                <div class="koba-meta">Suero · Apoyo diagnóstico</div>
+              </div>
+              <div class="koba-bottom">
+                <span>$170 MXN</span>
+                <button class="btn-add" type="button" onclick="cotizar('Reacciones Febriles')">Elegir</button>
+              </div>
+            </article>
+
+            <article class="koba-card">
+              <div>
+                <div class="koba-img">
+                  <img src="https://images.unsplash.com/photo-1579154204601-01588f351e67?auto=format&fit=crop&w=700&q=80" alt="Coproparasitoscópico" />
+                </div>
+                <div class="koba-title">Examen Coproparasitoscópico</div>
+                <div class="koba-meta">Heces · Análisis digestivo</div>
+              </div>
+              <div class="koba-bottom">
+                <span>$130 MXN</span>
+                <button class="btn-add" type="button" onclick="cotizar('Examen Coproparasitoscópico')">Elegir</button>
+              </div>
+            </article>
+          </div>
+        </div>
       </div>
     </section>
   </main>
@@ -836,10 +959,12 @@
         </div>
       </div>
 
-      <nav class="footer-nav" aria-label="Enlaces del pie de página">
+      <nav class="footer-nav" aria-label="Enlaces">
         <a href="index.html">Inicio</a>
-        <a href="#perfiles-theobroma">Perfiles</a>
-        <a href="#estudios-koba">Estudios</a>
+        <a href="#carrusel-1">Perfiles</a>
+        <a href="#carrusel-2">Estudios</a>
+        <a href="#carrusel-3">Hormonal</a>
+        <a href="#carrusel-4">Pruebas Rápidas</a>
       </nav>
     </div>
   </footer>
@@ -856,35 +981,31 @@
       themeBtn.textContent = next === 'dark' ? '☀️ Azul Claro' : '🌙 Azul Fuerte';
     });
 
-    // 2. Efecto Parallax suave al desplazar la página
-    const parallaxLayers = document.querySelectorAll('[data-parallax-speed]');
+    // 2. Efecto Parallax de fondo para toda la aplicación
+    const appParallaxBg = document.getElementById('appParallaxBg');
 
-    function updateParallax() {
-      const scrollY = window.scrollY;
-      parallaxLayers.forEach((layer) => {
-        const speed = parseFloat(layer.getAttribute('data-parallax-speed')) || 0.2;
-        const rect = layer.parentElement.getBoundingClientRect();
-        const offset = (rect.top - window.innerHeight * 0.5) * speed * -0.35;
-        layer.style.transform = `translate3d(0, ${offset.toFixed(1)}px, 0)`;
-      });
+    function handleGlobalParallax() {
+      const y = window.scrollY || window.pageYOffset || 0;
+      const shift = Math.min(140, y * 0.22);
+      appParallaxBg.style.transform = `translate3d(0, ${-shift.toFixed(1)}px, 0)`;
     }
 
-    window.addEventListener('scroll', updateParallax, { passive: true });
-    updateParallax();
+    window.addEventListener('scroll', handleGlobalParallax, { passive: true });
+    handleGlobalParallax();
 
-    // 3. Controlador de carruseles múltiples
-    function stepCarousel(trackId, direction) {
+    // 3. Controlador genérico para múltiples carruseles
+    function moveTrack(trackId, dir) {
       const track = document.getElementById(trackId);
       if (!track) return;
-      const cards = Array.from(track.children);
-      if (!cards.length) return;
+      const items = Array.from(track.children);
+      if (!items.length) return;
 
-      const currentStep = Number(track.dataset.step || 0);
-      const cardWidth = cards[0].getBoundingClientRect().width + 20; // ancho + gap
-      const visibleCount = Math.max(1, Math.floor(track.parentElement.clientWidth / cardWidth));
-      const maxStep = Math.max(0, cards.length - visibleCount);
+      const step = Number(track.dataset.step || 0);
+      const cardWidth = items[0].getBoundingClientRect().width + 20;
+      const visible = Math.max(1, Math.floor(track.parentElement.clientWidth / cardWidth));
+      const maxStep = Math.max(0, items.length - visible);
 
-      let nextStep = currentStep + direction;
+      let nextStep = step + dir;
       if (nextStep < 0) nextStep = maxStep;
       if (nextStep > maxStep) nextStep = 0;
 
@@ -892,17 +1013,17 @@
       track.style.transform = `translate3d(-${nextStep * cardWidth}px, 0, 0)`;
     }
 
-    document.querySelectorAll('[data-carousel-prev]').forEach((btn) => {
-      btn.addEventListener('click', () => stepCarousel(btn.dataset.carouselPrev, -1));
+    document.querySelectorAll('[data-prev]').forEach((btn) => {
+      btn.addEventListener('click', () => moveTrack(btn.dataset.prev, -1));
     });
 
-    document.querySelectorAll('[data-carousel-next]').forEach((btn) => {
-      btn.addEventListener('click', () => stepCarousel(btn.dataset.carouselNext, 1));
+    document.querySelectorAll('[data-next]').forEach((btn) => {
+      btn.addEventListener('click', () => moveTrack(btn.dataset.next, 1));
     });
 
-    // 4. Acción rápida de cotización (conectable a tu carrito o WhatsApp)
-    function cotizarEstudio(nombreEstudio) {
-      alert(`Seleccionaste: ${nombreEstudio}. Puedes conectar esta función a tu carrito o enlace de WhatsApp.`);
+    // 4. Acción rápida de cotización
+    function cotizar(estudio) {
+      alert(`Estudio seleccionado: ${estudio}`);
     }
   </script>
 </body>
