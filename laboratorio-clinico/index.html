@@ -1,1030 +1,861 @@
+
 <!DOCTYPE html>
 <html lang="es" data-theme="light">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Laboratorio Clínico | Diagnóstico y Perfiles Médicos</title>
-  <meta name="description" content="Estudios clínicos, perfiles preventivos, química sanguínea, hematología y atención confiable con resultados rápidos." />
-  <link rel="icon" type="image/jpeg" href="image_c2417c.jpg" />
-
-  <style>
-    /* =========================================================
-       1. PALETA DE COLORES BASADA EN EL LOGOTIPO (AZUL CLARO / AZUL FUERTE)
-       ========================================================= */
-    :root {
-      --azul-claro-suave: #e8f5fe;
-      --azul-claro-borde: #c7e5fc;
-      --azul-claro-acento: #2b9ce8;
-      --azul-claro-brillante: #7cc4fa;
-      --azul-fuerte-medio: #1565c0;
-      --azul-fuerte-principal: #0d47a1;
-      --azul-fuerte-oscuro: #072554;
-      --azul-marino-profundo: #04132b;
-
-      /* Modo Claro: predominio azul claro y superficies limpias */
-      --bg-page: #f4fafe;
-      --bg-card: rgba(255, 255, 255, 0.92);
-      --bg-card-solid: #ffffff;
-      --bg-soft: rgba(232, 245, 254, 0.88);
-      --text-main: #092140;
-      --text-muted: #426182;
-      --accent: var(--azul-claro-acento);
-      --accent-strong: var(--azul-fuerte-principal);
-      --border: var(--azul-claro-borde);
-      --parallax-overlay: linear-gradient(
-        180deg,
-        rgba(244, 250, 254, 0.86) 0%,
-        rgba(232, 245, 254, 0.78) 50%,
-        rgba(244, 250, 254, 0.90) 100%
-      );
-      --shadow: 0 10px 28px rgba(13, 71, 161, 0.09);
-    }
-
-    /* Modo Oscurecido / Oscuro: transición a azul fuerte y marino profundo */
-    [data-theme="dark"] {
-      --bg-page: var(--azul-marino-profundo);
-      --bg-card: rgba(7, 37, 84, 0.90);
-      --bg-card-solid: var(--azul-fuerte-oscuro);
-      --bg-soft: rgba(11, 50, 110, 0.84);
-      --text-main: #f2f8ff;
-      --text-muted: #b8daf9;
-      --accent: var(--azul-claro-brillante);
-      --accent-strong: var(--azul-claro-acento);
-      --border: #174b99;
-      --parallax-overlay: linear-gradient(
-        180deg,
-        rgba(4, 19, 43, 0.88) 0%,
-        rgba(7, 37, 84, 0.82) 50%,
-        rgba(4, 19, 43, 0.92) 100%
-      );
-      --shadow: 0 12px 30px rgba(0, 0, 0, 0.45);
-    }
-
-    /* =========================================================
-       2. FONDO PARALLAX GLOBAL DE LA APLICACIÓN
-       ========================================================= */
-    .app-parallax-bg {
-      position: fixed;
-      inset: -16% 0;
-      z-index: -2;
-      background-image: url('https://images.unsplash.com/photo-1582719471384-894fbb16e074?auto=format&fit=crop&w=1600&q=80');
-      background-size: cover;
-      background-position: center;
-      transform: translate3d(0, 0, 0);
-      will-change: transform;
-      pointer-events: none;
-    }
-
-    .app-parallax-tint {
-      position: fixed;
-      inset: 0;
-      z-index: -1;
-      background: var(--parallax-overlay);
-      transition: background 0.35s ease;
-      pointer-events: none;
-    }
-
-    /* =========================================================
-       3. ESTILOS BASE Y ENCABEZADO
-       ========================================================= */
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-
-    html {
-      scroll-behavior: smooth;
-    }
-
-    body {
-      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
-      background-color: var(--bg-page);
-      color: var(--text-main);
-      line-height: 1.6;
-      transition: color 0.35s ease;
-      overflow-x: hidden;
-    }
-
-    a {
-      color: inherit;
-      text-decoration: none;
-    }
-
-    .container {
-      width: 92%;
-      max-width: 1200px;
-      margin: 0 auto;
-    }
-
-    section {
-      padding: 3rem 0;
-    }
-
-    header {
-      position: sticky;
-      top: 0;
-      z-index: 120;
-      background-color: var(--bg-card-solid);
-      border-bottom: 1px solid var(--border);
-      backdrop-filter: blur(8px);
-      transition: background-color 0.35s ease, border-color 0.35s ease;
-    }
-
-    .nav-wrap {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 0.78rem 0;
-      gap: 1rem;
-    }
-
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 0.75rem;
-    }
-
-    .brand img {
-      height: 46px;
-      width: auto;
-      border-radius: 8px;
-      background: #ffffff;
-      padding: 2px;
-      object-fit: contain;
-    }
-
-    .brand-name {
-      font-weight: 700;
-      font-size: 1.05rem;
-      color: var(--accent-strong);
-      display: block;
-      line-height: 1.15;
-    }
-
-    [data-theme="dark"] .brand-name {
-      color: var(--accent);
-    }
-
-    .brand-tag {
-      font-size: 0.76rem;
-      color: var(--text-muted);
-    }
-
-    .nav-right {
-      display: flex;
-      align-items: center;
-      gap: 1.15rem;
-    }
-
-    .nav-links {
-      display: flex;
-      gap: 1.1rem;
-      font-size: 0.9rem;
-      font-weight: 500;
-    }
-
-    .nav-links a:hover {
-      color: var(--accent);
-    }
-
-    .btn-theme {
-      border: 1px solid var(--border);
-      background: var(--bg-soft);
-      color: var(--text-main);
-      padding: 0.42rem 0.82rem;
-      border-radius: 999px;
-      font-size: 0.82rem;
-      font-weight: 600;
-      cursor: pointer;
-      transition: all 0.25s ease;
-    }
-
-    .btn-theme:hover {
-      background: var(--accent);
-      color: #ffffff;
-      border-color: var(--accent);
-    }
-
-    /* =========================================================
-       4. PORTADA LIGERA SOBRE EL FONDO PARALLAX
-       ========================================================= */
-    .hero-banner {
-      padding: 3.2rem 0 1.5rem;
-    }
-
-    .hero-box {
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      border-radius: 20px;
-      padding: 2.25rem;
-      box-shadow: var(--shadow);
-      backdrop-filter: blur(6px);
-    }
-
-    .hero-pill {
-      display: inline-block;
-      background: var(--bg-soft);
-      border: 1px solid var(--border);
-      color: var(--accent-strong);
-      font-size: 0.76rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
-      padding: 0.28rem 0.75rem;
-      border-radius: 999px;
-      margin-bottom: 0.8rem;
-    }
-
-    [data-theme="dark"] .hero-pill {
-      color: var(--accent);
-    }
-
-    .hero-box h1 {
-      font-size: clamp(1.75rem, 3.4vw, 2.55rem);
-      line-height: 1.18;
-      margin-bottom: 0.75rem;
-      letter-spacing: -0.02em;
-    }
-
-    .hero-box p {
-      color: var(--text-muted);
-      max-width: 62ch;
-      margin-bottom: 1.35rem;
-    }
-
-    .btn-main {
-      display: inline-block;
-      background: var(--accent-strong);
-      color: #ffffff;
-      padding: 0.72rem 1.35rem;
-      border-radius: 10px;
-      font-weight: 600;
-      font-size: 0.92rem;
-      transition: transform 0.2s ease, opacity 0.2s ease;
-    }
-
-    [data-theme="dark"] .btn-main {
-      background: var(--accent);
-      color: var(--azul-marino-profundo);
-    }
-
-    .btn-main:hover {
-      transform: translateY(-2px);
-      opacity: 0.92;
-    }
-
-    /* =========================================================
-       5. CARRUSELES (ESTILO THEOBROMA & KOBA)
-       ========================================================= */
-    .section-head {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: flex-end;
-      justify-content: space-between;
-      gap: 1rem;
-      margin-bottom: 1.5rem;
-    }
-
-    .section-kicker {
-      font-size: 0.75rem;
-      font-weight: 700;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      color: var(--accent-strong);
-      margin-bottom: 0.2rem;
-    }
-
-    [data-theme="dark"] .section-kicker {
-      color: var(--accent);
-    }
-
-    .section-title {
-      font-size: clamp(1.35rem, 2.3vw, 1.85rem);
-      font-weight: 700;
-      letter-spacing: -0.02em;
-    }
-
-    .section-sub {
-      color: var(--text-muted);
-      font-size: 0.92rem;
-    }
-
-    .carousel-controls {
-      display: flex;
-      gap: 0.5rem;
-    }
-
-    .ctrl-btn {
-      width: 38px;
-      height: 38px;
-      border-radius: 50%;
-      border: 1px solid var(--border);
-      background: var(--bg-card-solid);
-      color: var(--text-main);
-      font-size: 1rem;
-      cursor: pointer;
-      display: grid;
-      place-items: center;
-      transition: all 0.2s ease;
-    }
-
-    .ctrl-btn:hover {
-      background: var(--accent);
-      color: #ffffff;
-      border-color: var(--accent);
-    }
-
-    .carousel-viewport {
-      overflow: hidden;
-      border-radius: 16px;
-    }
-
-    .carousel-track {
-      display: flex;
-      gap: 1.25rem;
-      transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
-    }
-
-    /* Tarjetas THEOBROMA */
-    .theobroma-card {
-      flex: 0 0 calc((100% - 2.5rem) / 3);
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      overflow: hidden;
-      box-shadow: var(--shadow);
-      backdrop-filter: blur(6px);
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      transition: transform 0.25s ease, border-color 0.25s ease;
-    }
-
-    .theobroma-card:hover {
-      transform: translateY(-4px);
-      border-color: var(--accent);
-    }
-
-    .card-thumb {
-      height: 185px;
-      width: 100%;
-      overflow: hidden;
-      background: var(--bg-soft);
-    }
-
-    .card-thumb img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-      transition: transform 0.4s ease;
-    }
-
-    .theobroma-card:hover .card-thumb img {
-      transform: scale(1.04);
-    }
-
-    .card-body {
-      padding: 1.2rem;
-      flex: 1;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-    }
-
-    .tag-chip {
-      align-self: flex-start;
-      font-size: 0.7rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
-      background: var(--bg-soft);
-      color: var(--accent-strong);
-      padding: 0.22rem 0.65rem;
-      border-radius: 999px;
-      margin-bottom: 0.55rem;
-    }
-
-    [data-theme="dark"] .tag-chip {
-      color: var(--accent);
-    }
-
-    .card-body h3 {
-      font-size: 1.08rem;
-      margin-bottom: 0.35rem;
-    }
-
-    .card-body p {
-      font-size: 0.87rem;
-      color: var(--text-muted);
-      margin-bottom: 1rem;
-    }
-
-    .card-footer-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding-top: 0.7rem;
-      border-top: 1px solid var(--border);
-    }
-
-    .card-price {
-      font-weight: 700;
-      font-size: 0.98rem;
-    }
-
-    .btn-add {
-      background: var(--accent-strong);
-      color: #ffffff;
-      border: none;
-      padding: 0.42rem 0.82rem;
-      border-radius: 8px;
-      font-size: 0.8rem;
-      font-weight: 600;
-      cursor: pointer;
-    }
-
-    [data-theme="dark"] .btn-add {
-      background: var(--accent);
-      color: var(--azul-marino-profundo);
-    }
-
-    /* Tarjetas KOBA */
-    .koba-band {
-      background: var(--bg-soft);
-      border-top: 1px solid var(--border);
-      border-bottom: 1px solid var(--border);
-      backdrop-filter: blur(4px);
-    }
-
-    .koba-card {
-      flex: 0 0 calc((100% - 3.75rem) / 4);
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 1.1rem;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      transition: border-color 0.25s ease;
-    }
-
-    .koba-card:hover {
-      border-color: var(--accent);
-    }
-
-    .koba-img {
-      height: 145px;
-      border-radius: 10px;
-      overflow: hidden;
-      margin-bottom: 0.85rem;
-    }
-
-    .koba-img img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-    }
-
-    .koba-title {
-      font-size: 0.96rem;
-      font-weight: 600;
-      margin-bottom: 0.2rem;
-    }
-
-    .koba-meta {
-      font-size: 0.8rem;
-      color: var(--text-muted);
-      margin-bottom: 0.8rem;
-    }
-
-    .koba-bottom {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      font-weight: 700;
-      font-size: 0.92rem;
-    }
-
-    /* =========================================================
-       6. FOOTER CON LOGOTIPO
-       ========================================================= */
-    footer {
-      background: var(--azul-fuerte-oscuro);
-      color: #e8f5fe;
-      padding: 2.2rem 0;
-      border-top: 3px solid var(--azul-claro-acento);
-    }
-
-    .footer-flex {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 1.2rem;
-    }
-
-    .footer-brand {
-      display: flex;
-      align-items: center;
-      gap: 0.75rem;
-    }
-
-    .footer-brand img {
-      height: 44px;
-      border-radius: 8px;
-      background: #ffffff;
-      padding: 2px;
-    }
-
-    .footer-nav {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 1.1rem;
-      font-size: 0.88rem;
-    }
-
-    .footer-nav a:hover {
-      color: var(--azul-claro-brillante);
-    }
-
-    /* =========================================================
-       7. RESPONSIVO
-       ========================================================= */
-    @media (max-width: 980px) {
-      .theobroma-card {
-        flex: 0 0 calc((100% - 1.25rem) / 2);
-      }
-      .koba-card {
-        flex: 0 0 calc((100% - 2.5rem) / 3);
-      }
-    }
-
-    @media (max-width: 680px) {
-      .nav-links {
-        display: none;
-      }
-      .hero-box {
-        padding: 1.5rem;
-      }
-      .theobroma-card,
-      .koba-card {
-        flex: 0 0 88%;
-      }
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#f5f9ff">
+<meta name="description" content="GloriasLab, laboratorio de análisis clínicos en San Andrés Tuxtla, Veracruz. Consulta estudios y solicita cotizaciones por WhatsApp.">
+<meta name="robots" content="index,follow">
+<title>GloriasLab | Laboratorio Clínico en San Andrés Tuxtla</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+:root{
+ --bg:#f5f9ff;--surface:#fff;--soft:#eaf4ff;
+ --text:#102b49;--muted:#637991;--blue:#1684d4;
+ --blue2:#07549b;--border:#dce8f4;
+ --shadow:0 15px 45px rgba(13,57,99,.10);
+}
+[data-theme="dark"]{
+ --bg:#07182b;--surface:#0d2540;--soft:#123352;
+ --text:#eef7ff;--muted:#a9bfd3;--blue:#67baff;
+ --blue2:#2995e8;--border:#234563;
+ --shadow:0 15px 45px rgba(0,0,0,.3);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:90px}
+body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--text);line-height:1.6;overflow-x:hidden;transition:background .4s,color .4s}
+a{text-decoration:none;color:inherit}
+button{font:inherit;cursor:pointer}
+img{display:block;max-width:100%}
+.container{width:min(1160px,92%);margin:auto}
+section{padding:85px 0}
+.eyebrow{font-size:.72rem;font-weight:800;letter-spacing:.15em;text-transform:uppercase;color:var(--blue)}
+h1,h2,h3{font-family:Manrope,sans-serif;line-height:1.15;letter-spacing:-.035em}
+.section-heading{margin-bottom:30px}
+.section-heading h2{font-size:clamp(1.8rem,4vw,2.7rem);margin:9px 0}
+.section-heading p{color:var(--muted);max-width:620px}
+
+/* BARRA SUPERIOR */
+.topbar{background:#092b4d;color:white;padding:8px 0;font-size:.78rem}
+.topbar .container{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+
+/* NAVEGACIÓN */
+header{position:sticky;top:0;z-index:100;background:color-mix(in srgb,var(--surface) 88%,transparent);backdrop-filter:blur(18px);border-bottom:1px solid var(--border)}
+.nav{height:78px;display:flex;align-items:center;justify-content:space-between;gap:18px}
+.brand{display:flex;align-items:center;gap:10px}
+.brand img{width:55px;height:55px;object-fit:contain;background:white;border-radius:10px}
+.brand strong{font:800 1.15rem Manrope}
+.brand small{display:block;color:var(--muted);font-size:.72rem}
+.nav-links{display:flex;gap:25px;font-size:.88rem;font-weight:600;color:var(--muted)}
+.nav-links a:hover{color:var(--blue)}
+.nav-actions{display:flex;gap:9px;align-items:center}
+.icon-btn,.cart-btn,.menu-btn{border:1px solid var(--border);background:var(--surface);color:var(--text);border-radius:50px;padding:10px 14px;transition:.25s}
+.icon-btn:hover,.cart-btn:hover{transform:translateY(-3px);border-color:var(--blue)}
+.cart-count{background:var(--blue);color:white;padding:2px 7px;border-radius:20px;font-size:.72rem}
+.menu-btn{display:none}
+
+/* BOTONES */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:13px 20px;border:0;border-radius:12px;font-weight:700;transition:transform .25s,box-shadow .25s,background .25s}
+.btn:hover{transform:translateY(-4px);box-shadow:0 12px 25px rgba(12,100,174,.2)}
+.btn-primary{background:var(--blue2);color:white}
+.btn-primary:hover{background:var(--blue)}
+.btn-secondary{background:var(--surface);border:1px solid var(--border);color:var(--text)}
+
+/* PORTADA */
+.hero{position:relative;overflow:hidden;padding:75px 0}
+.hero:before{content:"";position:absolute;width:550px;height:550px;right:-150px;top:-180px;border-radius:50%;background:radial-gradient(circle,rgba(65,165,235,.2),transparent 70%);z-index:0}
+.hero-grid{position:relative;display:grid;grid-template-columns:1.05fr .95fr;align-items:center;gap:50px}
+.hero h1{font-size:clamp(2.7rem,5.5vw,5rem);margin:16px 0;letter-spacing:-.065em}
+.hero h1 span{color:var(--blue)}
+.hero-copy{font-size:1.05rem;color:var(--muted);max-width:550px}
+.hero-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:27px}
+.hero-notes{display:flex;gap:18px;flex-wrap:wrap;color:var(--muted);font-size:.8rem;margin-top:25px}
+.hero-notes span:before{content:"✓";color:var(--blue);font-weight:bold;margin-right:7px}
+.hero-visual{position:relative}
+.hero-visual>img{width:100%;height:420px;object-fit:cover;border-radius:28px;box-shadow:var(--shadow)}
+.floating-card{position:absolute;bottom:20px;left:-20px;background:var(--surface);padding:16px 20px;border:1px solid var(--border);border-radius:16px;box-shadow:var(--shadow);animation:float 4s ease-in-out infinite}
+.floating-card b{font:800 1.1rem Manrope;display:block}
+.floating-card small{color:var(--muted)}
+@keyframes float{50%{transform:translateY(-9px)}}
+
+/* FRANJA INFORMATIVA */
+.trust{background:var(--surface);border-block:1px solid var(--border)}
+.trust-grid{display:grid;grid-template-columns:repeat(3,1fr);padding:22px 0;gap:15px}
+.trust-item{text-align:center}
+.trust-item b{display:block}
+.trust-item small{color:var(--muted)}
+
+/* CARRUSELES */
+.carousel-section{overflow:hidden}
+.carousel-head{display:flex;justify-content:space-between;align-items:end;gap:15px;margin-bottom:25px}
+.carousel-controls{display:flex;gap:8px}
+.carousel-controls button{width:42px;height:42px;border:1px solid var(--border);background:var(--surface);color:var(--text);border-radius:50%;font-size:1.2rem;transition:.2s}
+.carousel-controls button:hover{background:var(--blue);color:white}
+.carousel-window{overflow:hidden}
+.track{display:flex;gap:17px;transition:transform .55s cubic-bezier(.2,.8,.2,1)}
+.study-card{flex:0 0 calc((100% - 51px)/4);background:var(--surface);border:1px solid var(--border);border-radius:18px;overflow:hidden;cursor:pointer;transition:.3s;box-shadow:0 7px 25px rgba(13,57,99,.04)}
+.study-card:hover{transform:translateY(-7px);box-shadow:var(--shadow);border-color:var(--blue)}
+.study-card img{width:100%;height:165px;object-fit:cover;transition:transform .5s}
+.study-card:hover img{transform:scale(1.06)}
+.study-content{padding:17px}
+.tag{display:inline-block;background:var(--soft);color:var(--blue);padding:5px 10px;border-radius:30px;font-size:.68rem;font-weight:800;text-transform:uppercase}
+.study-content h3{font-size:1rem;margin:12px 0 7px}
+.study-content p{font-size:.82rem;color:var(--muted);min-height:48px}
+.study-bottom{display:flex;align-items:center;justify-content:space-between;gap:8px;border-top:1px solid var(--border);padding-top:13px;margin-top:12px}
+.study-bottom span{font-size:.78rem;color:var(--blue);font-weight:700}
+.add-btn{border:0;background:var(--blue2);color:white;border-radius:9px;padding:9px 12px;font-size:.76rem;font-weight:700;transition:.2s}
+.add-btn:hover{transform:scale(1.06);background:var(--blue)}
+
+/* CATEGORÍAS */
+.soft-section{background:var(--soft)}
+.category-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:15px}
+.category{background:var(--surface);padding:23px;border-radius:17px;border:1px solid var(--border);transition:.25s}
+.category:hover{transform:translateY(-5px);border-color:var(--blue)}
+.category .symbol{font-size:1.7rem;color:var(--blue)}
+.category h3{font-size:1rem;margin:12px 0 6px}
+.category p{font-size:.82rem;color:var(--muted)}
+
+/* NOSOTROS */
+.about-grid{display:grid;grid-template-columns:.9fr 1.1fr;align-items:center;gap:50px}
+.about-image{height:390px;width:100%;object-fit:cover;border-radius:24px;box-shadow:var(--shadow)}
+.about-copy h2{font-size:clamp(2rem,4vw,3rem);margin:12px 0 18px}
+.about-copy p{color:var(--muted);margin-bottom:12px}
+.features{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:22px}
+.feature{padding:12px;background:var(--surface);border:1px solid var(--border);border-radius:11px;font-size:.83rem;font-weight:700}
+.feature:before{content:"✓";color:var(--blue);margin-right:8px}
+
+/* CONTACTO */
+.contact-section{background:var(--soft)}
+.contact-grid{display:grid;grid-template-columns:.85fr 1.15fr;gap:22px}
+.contact-card,.map-card{background:var(--surface);border:1px solid var(--border);border-radius:20px;padding:25px}
+.contact-card h3{font-size:1.35rem;margin-bottom:18px}
+.contact-row{display:flex;gap:12px;margin:17px 0}
+.contact-row .symbol{width:38px;height:38px;flex:none;background:var(--soft);border-radius:11px;display:grid;place-items:center;color:var(--blue)}
+.contact-row b{display:block;font-size:.85rem}
+.contact-row span,.contact-row a{font-size:.82rem;color:var(--muted);overflow-wrap:anywhere}
+.contact-links{display:flex;gap:9px;flex-wrap:wrap;margin-top:20px}
+.map-card{padding:9px;min-height:390px}
+.map-card iframe{width:100%;height:100%;min-height:370px;border:0;border-radius:13px}
+
+/* PIE */
+footer{background:#092b4d;color:#eaf6ff;padding:45px 0 20px}
+.footer-grid{display:grid;grid-template-columns:2fr 1fr 1fr;gap:35px}
+footer h3,footer h4{font-family:Manrope;margin-bottom:12px}
+footer p,footer a{font-size:.84rem;color:#bfd4e8}
+.footer-links{display:grid;gap:9px}
+footer a:hover{color:white}
+.footer-bottom{border-top:1px solid #31506e;margin-top:30px;padding-top:18px;display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap;font-size:.75rem;color:#bfd4e8}
+
+/* CARRITO */
+.overlay,.modal-overlay{position:fixed;inset:0;background:rgba(0,15,30,.55);z-index:200;opacity:0;visibility:hidden;transition:.3s}
+.overlay.open,.modal-overlay.open{opacity:1;visibility:visible}
+.drawer{position:absolute;right:0;top:0;height:100%;width:min(440px,100%);background:var(--surface);padding:25px;display:flex;flex-direction:column;transform:translateX(100%);transition:.4s}
+.overlay.open .drawer{transform:translateX(0)}
+.drawer-head{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--border);padding-bottom:17px}
+.drawer-head h2{font-size:1.5rem}
+.close{width:38px;height:38px;border:1px solid var(--border);background:var(--surface);color:var(--text);border-radius:50%;font-size:1.5rem}
+.cart-items{flex:1;overflow:auto;padding:15px 0}
+.cart-empty{text-align:center;color:var(--muted);padding:45px 10px}
+.cart-item{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:14px 0;border-bottom:1px solid var(--border)}
+.cart-item b{display:block}
+.cart-item small{color:var(--muted);font-size:.75rem}
+.qty{display:flex;align-items:center;gap:10px;margin-top:9px}
+.qty button{width:27px;height:27px;border:1px solid var(--border);background:var(--soft);color:var(--text);border-radius:7px}
+.remove{border:0;background:none;color:#df5b5b;font-size:.78rem}
+.cart-total{border-top:1px solid var(--border);padding-top:17px}
+.cart-total small{display:block;color:var(--muted);margin:10px 0 15px;font-size:.76rem}
+.cart-total .btn{width:100%}
+
+/* MODAL */
+.modal-overlay{display:grid;place-items:center;padding:20px}
+.modal-box{width:min(480px,100%);background:var(--surface);border:1px solid var(--border);border-radius:22px;padding:27px;transform:translateY(25px) scale(.96);transition:.3s}
+.modal-overlay.open .modal-box{transform:translateY(0) scale(1)}
+.modal-head{display:flex;justify-content:space-between;align-items:center}
+.modal-box h2{margin:15px 0}
+.modal-box p{color:var(--muted);font-size:.9rem;margin:10px 0}
+.modal-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}
+
+/* ANIMACIONES */
+.reveal{opacity:0;transform:translateY(28px);transition:opacity .7s,transform .7s}
+.reveal.visible{opacity:1;transform:translateY(0)}
+.toast{position:fixed;bottom:25px;left:50%;transform:translate(-50%,20px);background:#092b4d;color:white;padding:13px 20px;border-radius:12px;opacity:0;visibility:hidden;z-index:300;transition:.3s;text-align:center;width:max-content;max-width:90%}
+.toast.show{opacity:1;visibility:visible;transform:translate(-50%,0)}
+.back-top{position:fixed;right:20px;bottom:20px;width:43px;height:43px;border:0;border-radius:50%;background:var(--blue);color:white;font-size:1.3rem;opacity:0;visibility:hidden;transition:.3s;z-index:90}
+.back-top.show{opacity:1;visibility:visible}
+.confetti{position:fixed;top:-15px;width:9px;height:15px;z-index:500;pointer-events:none;animation:fall 3s linear forwards}
+@keyframes fall{to{transform:translate(var(--drift),110vh) rotate(800deg);opacity:0}}
+.mobile-menu{display:none}
+
+/* RESPONSIVE */
+@media(max-width:950px){
+ .study-card{flex-basis:calc((100% - 34px)/3)}
+ .category-grid{grid-template-columns:repeat(2,1fr)}
+ .hero-grid{gap:25px}
+}
+@media(max-width:700px){
+ section{padding:62px 0}
+ .nav{height:68px}
+ .nav-links{display:none}
+ .menu-btn{display:block}
+ .theme-label{display:none}
+ .hero{padding:50px 0}
+ .hero-grid,.about-grid,.contact-grid{grid-template-columns:1fr}
+ .hero-visual{min-height:300px}
+ .hero-visual>img{height:310px}
+ .floating-card{left:8px}
+ .trust-grid{grid-template-columns:1fr}
+ .trust-item{justify-content:flex-start;text-align:left}
+ .study-card{flex-basis:85%}
+ .category-grid{grid-template-columns:1fr 1fr}
+ .about-image{height:300px}
+ .footer-grid{grid-template-columns:1fr}
+ .carousel-head{align-items:center}
+ .section-heading h2{font-size:1.9rem}
+}
+@media(max-width:420px){
+ .category-grid,.features{grid-template-columns:1fr}
+ .hero h1{font-size:2.6rem}
+ .brand img{width:45px;height:45px}
+}
+@media(prefers-reduced-motion:reduce){
+ *,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}
+ .reveal{opacity:1;transform:none}
+}
+</style>
 </head>
+
 <body>
 
-  <!-- FONDO PARALLAX GLOBAL DE TODA LA APLICACIÓN -->
-  <div class="app-parallax-bg" id="appParallaxBg" aria-hidden="true"></div>
-  <div class="app-parallax-tint" aria-hidden="true"></div>
+<div class="topbar">
+ <div class="container">
+  <span>GloriasLab · Análisis Clínicos</span>
+  <span>San Andrés Tuxtla, Veracruz</span>
+ </div>
+</div>
 
-  <!-- ENCABEZADO -->
-  <header>
-    <div class="container nav-wrap">
-      <a href="index.html" class="brand">
-        <img src="image_c2417c.jpg" alt="Logotipo del Laboratorio Clínico" />
-        <div>
-          <span class="brand-name">Laboratorio Clínico</span>
-          <span class="brand-tag">Diagnóstico clínico confiable</span>
-        </div>
-      </a>
+<header>
+ <div class="container nav">
+  <a href="#inicio" class="brand">
+   <img src="gloriaslab-logo.png" alt="Logo GloriasLab">
+   <div><strong>GloriasLab</strong><small>Laboratorio de análisis clínicos</small></div>
+  </a>
 
-      <div class="nav-right">
-        <nav class="nav-links" aria-label="Navegación">
-          <a href="#carrusel-1">Perfiles</a>
-          <a href="#carrusel-2">Estudios</a>
-          <a href="#carrusel-3">Hormonal</a>
-          <a href="#carrusel-4">Pruebas Rápidas</a>
-        </nav>
-        <button id="themeBtn" class="btn-theme" type="button">🌙 Azul Fuerte</button>
-      </div>
+  <nav class="nav-links">
+   <a href="#estudios">Estudios</a>
+   <a href="#perfiles">Perfiles</a>
+   <a href="#nosotros">Nosotros</a>
+   <a href="#contacto">Contacto</a>
+  </nav>
+
+  <div class="nav-actions">
+   <button class="icon-btn" id="themeToggle" aria-label="Cambiar tema">☾ <span class="theme-label">Oscuro</span></button>
+   <button class="cart-btn" id="openCart">Carrito <span class="cart-count" id="cartCount">0</span></button>
+   <button class="menu-btn" id="menuToggle">☰</button>
+  </div>
+ </div>
+</header>
+
+<main id="inicio">
+
+<section class="hero">
+ <div class="container hero-grid">
+  <div class="reveal">
+   <span class="eyebrow">Tu salud merece atención</span>
+   <h1>Conoce tus estudios. <span>Cuida tu salud.</span></h1>
+   <p class="hero-copy">En GloriasLab ponemos a tu alcance información sobre análisis clínicos. Explora nuestro catálogo y solicita atención directamente con nuestro equipo.</p>
+   <div class="hero-actions">
+    <a href="#estudios" class="btn btn-primary">Explorar estudios →</a>
+    <a href="#contacto" class="btn btn-secondary">Conócenos</a>
+   </div>
+   <div class="hero-notes">
+    <span>Catálogo de estudios</span>
+    <span>Solicitud por WhatsApp</span>
+    <span>Ubicación accesible</span>
+   </div>
+  </div>
+
+  <div class="hero-visual reveal">
+   <img class="parallax" src="laboratorio-portada.jpg" alt="Instalaciones de laboratorio clínico">
+   <div class="floating-card">
+    <b>GloriasLab</b>
+    <small>Estamos para atenderte</small>
+   </div>
+  </div>
+ </div>
+</section>
+
+<div class="trust">
+ <div class="container trust-grid">
+  <div class="trust-item"><b>🔬 Estudios clínicos</b><small>Consulta nuestro catálogo</small></div>
+  <div class="trust-item"><b>🛒 Solicitud organizada</b><small>Selecciona varios estudios</small></div>
+  <div class="trust-item"><b>📍 Atención local</b><small>San Andrés Tuxtla, Veracruz</small></div>
+ </div>
+</div>
+
+<section class="carousel-section" id="estudios">
+ <div class="container">
+  <div class="carousel-head">
+   <div class="section-heading reveal">
+    <span class="eyebrow">Nuestro catálogo</span>
+    <h2>Estudios clínicos</h2>
+    <p>Explora algunas de las pruebas que puedes consultar con nuestro laboratorio. Confirma disponibilidad y precio antes de acudir.</p>
+   </div>
+   <div class="carousel-controls">
+    <button data-prev="studiesTrack" aria-label="Anterior">‹</button>
+    <button data-next="studiesTrack" aria-label="Siguiente">›</button>
+   </div>
+  </div>
+
+  <div class="carousel-window">
+   <div class="track" id="studiesTrack">
+
+    <article class="study-card" data-study="Biometría hemática">
+     <img src="estudio-sangre.jpg" alt="Estudio de sangre" loading="lazy">
+     <div class="study-content">
+      <span class="tag">Hematología</span>
+      <h3>Biometría hemática</h3>
+      <p>Estudio de diferentes componentes celulares de la sangre.</p>
+      <div class="study-bottom"><span>Consultar precio</span><button class="add-btn" data-name="Biometría hemática">Agregar +</button></div>
+     </div>
+    </article>
+
+    <article class="study-card" data-study="Química sanguínea">
+     <img src="estudio-quimica.jpg" alt="Análisis de química sanguínea" loading="lazy">
+     <div class="study-content">
+      <span class="tag">Química clínica</span>
+      <h3>Química sanguínea</h3>
+      <p>Panel de mediciones bioquímicas. Consulta los elementos incluidos.</p>
+      <div class="study-bottom"><span>Consultar precio</span><button class="add-btn" data-name="Química sanguínea">Agregar +</button></div>
+     </div>
+    </article>
+
+    <article class="study-card" data-study="Examen general de orina">
+     <img src="estudio-orina.jpg" alt="Material para análisis de orina" loading="lazy">
+     <div class="study-content">
+      <span class="tag">Urianálisis</span>
+      <h3>Examen general de orina</h3>
+      <p>Análisis físico, químico y microscópico de una muestra.</p>
+      <div class="study-bottom"><span>Consultar precio</span><button class="add-btn" data-name="Examen general de orina">Agregar +</button></div>
+     </div>
+    </article>
+
+    <article class="study-card" data-study="Glucosa">
+     <img src="estudio-glucosa.jpg" alt="Prueba de glucosa" loading="lazy">
+     <div class="study-content">
+      <span class="tag">Metabolismo</span>
+      <h3>Glucosa</h3>
+      <p>Medición de glucosa en sangre. Confirma si requiere ayuno.</p>
+      <div class="study-bottom"><span>Consultar precio</span><button class="add-btn" data-name="Glucosa">Agregar +</button></div>
+     </div>
+    </article>
+
+    <article class="study-card" data-study="Hemoglobina glucosilada">
+     <img src="estudio-hematologia.jpg" alt="Estudio hematológico" loading="lazy">
+     <div class="study-content">
+      <span class="tag">Metabolismo</span>
+      <h3>Hemoglobina glucosilada</h3>
+      <p>Prueba que ayuda a valorar el promedio de glucosa de meses recientes.</p>
+      <div class="study-bottom"><span>Consultar precio</span><button class="add-btn" data-name="Hemoglobina glucosilada">Agregar +</button></div>
+     </div>
+    </article>
+
+    <article class="study-card" data-study="Perfil tiroideo">
+     <img src="estudio-hormonal.jpg" alt="Pruebas hormonales" loading="lazy">
+     <div class="study-content">
+      <span class="tag">Hormonas</span>
+      <h3>Perfil tiroideo</h3>
+      <p>Pruebas relacionadas con la función de la glándula tiroides.</p>
+      <div class="study-bottom"><span>Consultar precio</span><button class="add-btn" data-name="Perfil tiroideo">Agregar +</button></div>
+     </div>
+    </article>
+
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="soft-section" id="perfiles">
+ <div class="container">
+  <div class="section-heading reveal">
+   <span class="eyebrow">Explora por categoría</span>
+   <h2>Áreas de estudio</h2>
+   <p>Encuentra la categoría que te interesa y consulta con el laboratorio las pruebas disponibles.</p>
+  </div>
+
+  <div class="category-grid">
+   <article class="category reveal"><span class="symbol">◉</span><h3>Perfiles preventivos</h3><p>Opciones de chequeo general y seguimiento preventivo.</p></article>
+   <article class="category reveal"><span class="symbol">⌁</span><h3>Química clínica</h3><p>Estudios bioquímicos y metabólicos.</p></article>
+   <article class="category reveal"><span class="symbol">✣</span><h3>Hematología</h3><p>Análisis relacionados con células y componentes sanguíneos.</p></article>
+   <article class="category reveal"><span class="symbol">◌</span><h3>Hormonas</h3><p>Pruebas hormonales y de función tiroidea.</p></article>
+  </div>
+ </div>
+</section>
+
+<section id="nosotros">
+ <div class="container about-grid">
+  <img class="about-image parallax reveal" src="laboratorio-equipo.jpg" alt="Equipo de laboratorio clínico" loading="lazy">
+  <div class="about-copy reveal">
+   <span class="eyebrow">Conócenos</span>
+   <h2>Información clara para dar el siguiente paso.</h2>
+   <p>GloriasLab pone a tu alcance un catálogo digital para conocer estudios, organizar tu solicitud y comunicarte con nuestro equipo.</p>
+   <p>Antes de acudir, confirma disponibilidad, precio, horario de toma de muestras y preparación requerida.</p>
+   <p>La interpretación de resultados y la elección de estudios deben realizarse con orientación de un profesional de la salud.</p>
+   <div class="features">
+    <div class="feature">Catálogo fácil de consultar</div>
+    <div class="feature">Solicitud por WhatsApp</div>
+    <div class="feature">Ubicación y contacto</div>
+    <div class="feature">Diseño adaptable a celular</div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="contact-section" id="contacto">
+ <div class="container">
+  <div class="section-heading reveal">
+   <span class="eyebrow">Estamos para atenderte</span>
+   <h2>Visítanos o contáctanos</h2>
+   <p>Comunícate para confirmar horarios, disponibilidad y cualquier indicación previa a tu estudio.</p>
+  </div>
+
+  <div class="contact-grid">
+   <div class="contact-card reveal">
+    <h3>GloriasLab</h3>
+    <div class="contact-row"><span class="symbol">⌖</span><div><b>Dirección</b><span>Calle Juan de la Luz Enríquez 355, 95746 San Andrés Tuxtla, Veracruz.</span></div></div>
+    <div class="contact-row"><span class="symbol">☎</span><div><b>Teléfono / WhatsApp</b><a href="tel:+522949427536">294 942 7536</a></div></div>
+    <div class="contact-row"><span class="symbol">✉</span><div><b>Correo electrónico</b><a href="mailto:jcdgloriaspratz@hotmail.com">jcdgloriaspratz@hotmail.com</a></div></div>
+    <div class="contact-row"><span class="symbol">◷</span><div><b>Horario de atención</b><span>Consulta los horarios vigentes llamando al laboratorio.</span></div></div>
+    <div class="contact-links">
+     <a class="btn btn-primary" href="https://wa.me/529449427536" target="_blank" rel="noopener">WhatsApp</a>
+     <a class="btn btn-secondary" href="https://www.facebook.com/LaboratorioGloriaslab?mibextid=ZbWKwL" target="_blank" rel="noopener">Facebook ↗</a>
+     <a class="btn btn-secondary" href="https://maps.app.goo.gl/UdiAEx9eFr6UX3EL9" target="_blank" rel="noopener">Cómo llegar ↗</a>
     </div>
-  </header>
+   </div>
 
-  <main>
-    <!-- PORTADA -->
-    <section class="hero-banner">
-      <div class="container">
-        <div class="hero-box">
-          <span class="hero-pill">Análisis Clínicos · Fondo Parallax Activo</span>
-          <h1>Diagnóstico clínico claro, ordenado y al alcance de tu mano</h1>
-          <p>Navega por nuestros perfiles preventivos, estudios individuales, paneles hormonales y pruebas rápidas sobre una interfaz con identidad en tonos azul claro y azul fuerte.</p>
-          <a href="#carrusel-1" class="btn-main">Ver perfiles y estudios</a>
-        </div>
-      </div>
-    </section>
+   <div class="map-card reveal">
+    <iframe title="Ubicación de GloriasLab" src="https://www.google.com/maps?q=Calle%20Juan%20de%20la%20Luz%20Enr%C3%ADquez%20355%2C%20San%20Andr%C3%A9s%20Tuxtla%2C%20Veracruz&output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+   </div>
+  </div>
+ </div>
+</section>
 
-    <!-- CARRUSEL 1: ESTILO THEOBROMA (PERFILES Y RUTINAS) -->
-    <section id="carrusel-1">
-      <div class="container">
-        <div class="section-head">
-          <div>
-            <div class="section-kicker">Carrusel 1 · Estilo Theobroma</div>
-            <h2 class="section-title">Perfiles y Rutinas de Chequeo</h2>
-            <p class="section-sub">Paquetes integrales para seguimiento preventivo y control médico.</p>
-          </div>
-          <div class="carousel-controls">
-            <button class="ctrl-btn" type="button" data-prev="track1" aria-label="Anterior">&#10094;</button>
-            <button class="ctrl-btn" type="button" data-next="track1" aria-label="Siguiente">&#10095;</button>
-          </div>
-        </div>
+</main>
 
-        <div class="carousel-viewport">
-          <div class="carousel-track" id="track1">
-            <article class="theobroma-card">
-              <div class="card-thumb">
-                <img src="https://images.unsplash.com/photo-1579154204601-01588f351e67?auto=format&fit=crop&w=800&q=80" alt="Perfil metabólico básico" />
-              </div>
-              <div class="card-body">
-                <div>
-                  <span class="tag-chip">Rutina Metabólica</span>
-                  <h3>Perfil Básico de Salud</h3>
-                  <p>Biometría hemática, glucosa en ayunas y examen general de orina.</p>
-                </div>
-                <div class="card-footer-row">
-                  <span class="card-price">$420 MXN</span>
-                  <button class="btn-add" type="button" onclick="cotizar('Perfil Básico de Salud')">+ Cotizar</button>
-                </div>
-              </div>
-            </article>
+<footer>
+ <div class="container">
+  <div class="footer-grid">
+   <div><h3>GloriasLab</h3><p>Laboratorio de análisis clínicos en San Andrés Tuxtla, Veracruz. Consulta nuestro catálogo y solicita información directamente.</p></div>
+   <div><h4>Explorar</h4><div class="footer-links"><a href="#estudios">Estudios</a><a href="#perfiles">Perfiles</a><a href="#nosotros">Nosotros</a><a href="#contacto">Contacto</a></div></div>
+   <div><h4>Contacto</h4><div class="footer-links"><a href="tel:+522949427536">294 942 7536</a><a href="mailto:jcdgloriaspratz@hotmail.com">Correo electrónico</a><a href="https://www.facebook.com/LaboratorioGloriaslab?mibextid=ZbWKwL" target="_blank" rel="noopener">Facebook</a></div></div>
+  </div>
+  <div class="footer-bottom">
+   <span>© <span id="year"></span> GloriasLab. Todos los derechos reservados.</span>
+   <span>La información es orientativa y no sustituye la valoración médica.</span>
+  </div>
+ </div>
+</footer>
 
-            <article class="theobroma-card">
-              <div class="card-thumb">
-                <img src="https://images.unsplash.com/photo-1582719471384-894fbb16e074?auto=format&fit=crop&w=800&q=80" alt="Perfil lipídico y hepático" />
-              </div>
-              <div class="card-body">
-                <div>
-                  <span class="tag-chip">Control Integral</span>
-                  <h3>Perfil Lipídico y Hepático</h3>
-                  <p>Colesterol, triglicéridos y función hepática para control cardiovascular.</p>
-                </div>
-                <div class="card-footer-row">
-                  <span class="card-price">$590 MXN</span>
-                  <button class="btn-add" type="button" onclick="cotizar('Perfil Lipídico y Hepático')">+ Cotizar</button>
-                </div>
-              </div>
-            </article>
+<!-- CARRITO -->
+<div class="overlay" id="cartOverlay" aria-hidden="true">
+ <aside class="drawer" role="dialog" aria-modal="true" aria-label="Carrito de estudios">
+  <div class="drawer-head"><h2>Tu solicitud</h2><button class="close" id="closeCart">×</button></div>
+  <div class="cart-items" id="cartItems"><div class="cart-empty">Tu carrito está vacío.<br>Agrega los estudios que deseas consultar.</div></div>
+  <div class="cart-total">
+   <div><span>Estudios seleccionados:</span> <strong id="cartTotal">0</strong></div>
+   <small>Los precios y disponibilidad se confirman por WhatsApp. Agregar un estudio no constituye una cita ni una compra confirmada.</small>
+   <button class="btn btn-primary" id="sendOrder">Enviar solicitud por WhatsApp ↗</button>
+  </div>
+ </aside>
+</div>
 
-            <article class="theobroma-card">
-              <div class="card-thumb">
-                <img src="https://images.unsplash.com/photo-1581093588401-fbb62a02f120?auto=format&fit=crop&w=800&q=80" alt="Perfil renal y electrolitos" />
-              </div>
-              <div class="card-body">
-                <div>
-                  <span class="tag-chip">Función Renal</span>
-                  <h3>Perfil Renal Completo</h3>
-                  <p>Urea, creatinina, ácido úrico y electrolitos para evaluación renal.</p>
-                </div>
-                <div class="card-footer-row">
-                  <span class="card-price">$540 MXN</span>
-                  <button class="btn-add" type="button" onclick="cotizar('Perfil Renal Completo')">+ Cotizar</button>
-                </div>
-              </div>
-            </article>
+<!-- DETALLE DE ESTUDIO -->
+<div class="modal-overlay" id="studyModal">
+ <div class="modal-box" role="dialog" aria-modal="true">
+  <div class="modal-head"><span class="eyebrow">Detalle del estudio</span><button class="close" id="closeModal">×</button></div>
+  <h2 id="modalTitle">Estudio</h2>
+  <p id="modalDescription"></p>
+  <p><b>Preparación:</b> confirma con el laboratorio si requiere ayuno, horario específico o alguna indicación previa. No suspendas medicamentos por tu cuenta.</p>
+  <div class="modal-actions">
+   <button class="btn btn-primary" id="modalAdd">Agregar al carrito +</button>
+   <button class="btn btn-secondary" id="modalCloseSecondary">Seguir explorando</button>
+  </div>
+ </div>
+</div>
 
-            <article class="theobroma-card">
-              <div class="card-thumb">
-                <img src="https://images.unsplash.com/photo-1532187863486-abf9dbad1b69?auto=format&fit=crop&w=800&q=80" alt="Check-up preoperatorio" />
-              </div>
-              <div class="card-body">
-                <div>
-                  <span class="tag-chip">Preoperatorio</span>
-                  <h3>Perfil Quirúrgico Básico</h3>
-                  <p>Biometría hemática, tiempos de coagulación y química sanguínea esencial.</p>
-                </div>
-                <div class="card-footer-row">
-                  <span class="card-price">$650 MXN</span>
-                  <button class="btn-add" type="button" onclick="cotizar('Perfil Quirúrgico Básico')">+ Cotizar</button>
-                </div>
-              </div>
-            </article>
-          </div>
-        </div>
-      </div>
-    </section>
+<!-- MENÚ PARA CELULAR -->
+<div class="modal-overlay" id="mobileOverlay">
+ <div class="modal-box">
+  <div class="modal-head"><strong>Menú</strong><button class="close" id="closeMenu">×</button></div>
+  <div class="footer-links" style="margin-top:20px">
+   <a href="#estudios">Estudios</a><a href="#perfiles">Perfiles</a><a href="#nosotros">Nosotros</a><a href="#contacto">Contacto</a>
+  </div>
+ </div>
+</div>
 
-    <!-- CARRUSEL 2: ESTILO KOBA (ESTUDIOS INDIVIDUALES) -->
-    <section id="carrusel-2" class="koba-band">
-      <div class="container">
-        <div class="section-head">
-          <div>
-            <div class="section-kicker">Carrusel 2 · Estilo KOBA</div>
-            <h2 class="section-title">Estudios Clínicos Individuales</h2>
-            <p class="section-sub">Consulta directa y minimalista de análisis frecuentes.</p>
-          </div>
-          <div class="carousel-controls">
-            <button class="ctrl-btn" type="button" data-prev="track2" aria-label="Anterior">&#10094;</button>
-            <button class="ctrl-btn" type="button" data-next="track2" aria-label="Siguiente">&#10095;</button>
-          </div>
-        </div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<button class="back-top" id="backTop" aria-label="Volver arriba">↑</button>
 
-        <div class="carousel-viewport">
-          <div class="carousel-track" id="track2">
-            <article class="koba-card">
-              <div>
-                <div class="koba-img">
-                  <img src="https://images.unsplash.com/photo-1579154204601-01588f351e67?auto=format&fit=crop&w=700&q=80" alt="Biometría hemática" />
-                </div>
-                <div class="koba-title">Biometría Hemática</div>
-                <div class="koba-meta">Sangre · Resultado mismo día</div>
-              </div>
-              <div class="koba-bottom">
-                <span>$180 MXN</span>
-                <button class="btn-add" type="button" onclick="cotizar('Biometría Hemática')">Elegir</button>
-              </div>
-            </article>
+<script>
+// ========================================
+// CONFIGURACIÓN GENERAL
+// ========================================
 
-            <article class="koba-card">
-              <div>
-                <div class="koba-img">
-                  <img src="https://images.unsplash.com/photo-1582719471384-894fbb16e074?auto=format&fit=crop&w=700&q=80" alt="Química sanguínea 6 elementos" />
-                </div>
-                <div class="koba-title">Química Sanguínea (6)</div>
-                <div class="koba-meta">Sangre · Ayuno 8–12 hrs</div>
-              </div>
-              <div class="koba-bottom">
-                <span>$350 MXN</span>
-                <button class="btn-add" type="button" onclick="cotizar('Química Sanguínea (6)')">Elegir</button>
-              </div>
-            </article>
+// Número de WhatsApp del laboratorio.
+// Formato internacional: 52 + número, sin espacios.
+const WHATSAPP_NUMBER = "529449427536";
 
-            <article class="koba-card">
-              <div>
-                <div class="koba-img">
-                  <img src="https://images.unsplash.com/photo-1581093588401-fbb62a02f120?auto=format&fit=crop&w=700&q=80" alt="Examen general de orina" />
-                </div>
-                <div class="koba-title">Examen General de Orina</div>
-                <div class="koba-meta">Orina · Primera muestra</div>
-              </div>
-              <div class="koba-bottom">
-                <span>$120 MXN</span>
-                <button class="btn-add" type="button" onclick="cotizar('Examen General de Orina')">Elegir</button>
-              </div>
-            </article>
+const $ = selector => document.querySelector(selector);
+const $$ = selector => [...document.querySelectorAll(selector)];
 
-            <article class="koba-card">
-              <div>
-                <div class="koba-img">
-                  <img src="https://images.unsplash.com/photo-1532187863486-abf9dbad1b69?auto=format&fit=crop&w=700&q=80" alt="Hemoglobina glucosilada" />
-                </div>
-                <div class="koba-title">Hemoglobina Glucosilada</div>
-                <div class="koba-meta">Sangre · Control trimestral</div>
-              </div>
-              <div class="koba-bottom">
-                <span>$260 MXN</span>
-                <button class="btn-add" type="button" onclick="cotizar('Hemoglobina Glucosilada')">Elegir</button>
-              </div>
-            </article>
+$("#year").textContent = new Date().getFullYear();
 
-            <article class="koba-card">
-              <div>
-                <div class="koba-img">
-                  <img src="https://images.unsplash.com/photo-1579154204601-01588f351e67?auto=format&fit=crop&w=700&q=80" alt="Antígeno prostático" />
-                </div>
-                <div class="koba-title">Antígeno Prostático (PSA)</div>
-                <div class="koba-meta">Sangre · Tamizaje preventivo</div>
-              </div>
-              <div class="koba-bottom">
-                <span>$390 MXN</span>
-                <button class="btn-add" type="button" onclick="cotizar('Antígeno Prostático (PSA)')">Elegir</button>
-              </div>
-            </article>
-          </div>
-        </div>
-      </div>
-    </section>
+// ========================================
+// MODO CLARO Y OSCURO
+// ========================================
 
-    <!-- CARRUSEL 3: ESTILO THEOBROMA (PERFILES HORMONALES Y ESPECIALES) -->
-    <section id="carrusel-3">
-      <div class="container">
-        <div class="section-head">
-          <div>
-            <div class="section-kicker">Carrusel 3 · Estilo Theobroma</div>
-            <h2 class="section-title">Perfiles Hormonales y Especializados</h2>
-            <p class="section-sub">Evaluaciones específicas para seguimiento endocrino y metabólico.</p>
-          </div>
-          <div class="carousel-controls">
-            <button class="ctrl-btn" type="button" data-prev="track3" aria-label="Anterior">&#10094;</button>
-            <button class="ctrl-btn" type="button" data-next="track3" aria-label="Siguiente">&#10095;</button>
-          </div>
-        </div>
+const savedTheme = localStorage.getItem("gloriaslab-theme");
+if(savedTheme) document.documentElement.dataset.theme = savedTheme;
 
-        <div class="carousel-viewport">
-          <div class="carousel-track" id="track3">
-            <article class="theobroma-card">
-              <div class="card-thumb">
-                <img src="https://images.unsplash.com/photo-1581093588401-fbb62a02f120?auto=format&fit=crop&w=800&q=80" alt="Perfil tiroideo" />
-              </div>
-              <div class="card-body">
-                <div>
-                  <span class="tag-chip">Tiroides</span>
-                  <h3>Perfil Tiroideo Completo</h3>
-                  <p>TSH, T3 libre y T4 libre para evaluación de función tiroidea.</p>
-                </div>
-                <div class="card-footer-row">
-                  <span class="card-price">$680 MXN</span>
-                  <button class="btn-add" type="button" onclick="cotizar('Perfil Tiroideo Completo')">+ Cotizar</button>
-                </div>
-              </div>
-            </article>
+function updateTheme(){
+ const dark = document.documentElement.dataset.theme === "dark";
+ $("#themeToggle").innerHTML = (dark ? "☀" : "☾") +
+  '<span class="theme-label">' + (dark ? "Claro" : "Oscuro") + "</span>";
+ $("meta[name='theme-color']").content = dark ? "#07182b" : "#f5f9ff";
+}
 
-            <article class="theobroma-card">
-              <div class="card-thumb">
-                <img src="https://images.unsplash.com/photo-1582719471384-894fbb16e074?auto=format&fit=crop&w=800&q=80" alt="Perfil hormonal femenino" />
-              </div>
-              <div class="card-body">
-                <div>
-                  <span class="tag-chip">Hormonal</span>
-                  <h3>Perfil Hormonal Femenino</h3>
-                  <p>FSH, LH, estradiol y prolactina bajo indicación médica.</p>
-                </div>
-                <div class="card-footer-row">
-                  <span class="card-price">$790 MXN</span>
-                  <button class="btn-add" type="button" onclick="cotizar('Perfil Hormonal Femenino')">+ Cotizar</button>
-                </div>
-              </div>
-            </article>
+updateTheme();
 
-            <article class="theobroma-card">
-              <div class="card-thumb">
-                <img src="https://images.unsplash.com/photo-1579154204601-01588f351e67?auto=format&fit=crop&w=800&q=80" alt="Perfil de hierro y anemia" />
-              </div>
-              <div class="card-body">
-                <div>
-                  <span class="tag-chip">Hematología</span>
-                  <h3>Perfil de Hierro y Ferritina</h3>
-                  <p>Hierro sérico, ferritina y biometría para estudio de anemia.</p>
-                </div>
-                <div class="card-footer-row">
-                  <span class="card-price">$610 MXN</span>
-                  <button class="btn-add" type="button" onclick="cotizar('Perfil de Hierro y Ferritina')">+ Cotizar</button>
-                </div>
-              </div>
-            </article>
-          </div>
-        </div>
-      </div>
-    </section>
+$("#themeToggle").addEventListener("click",()=>{
+ const next = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
+ document.documentElement.dataset.theme = next;
+ localStorage.setItem("gloriaslab-theme",next);
+ updateTheme();
+});
 
-    <!-- CARRUSEL 4: ESTILO KOBA (PRUEBAS RÁPIDAS Y DE RUTINA) -->
-    <section id="carrusel-4" class="koba-band">
-      <div class="container">
-        <div class="section-head">
-          <div>
-            <div class="section-kicker">Carrusel 4 · Estilo KOBA</div>
-            <h2 class="section-title">Pruebas Rápidas y Complementarias</h2>
-            <p class="section-sub">Opciones ágiles para detección y control diario.</p>
-          </div>
-          <div class="carousel-controls">
-            <button class="ctrl-btn" type="button" data-prev="track4" aria-label="Anterior">&#10094;</button>
-            <button class="ctrl-btn" type="button" data-next="track4" aria-label="Siguiente">&#10095;</button>
-          </div>
-        </div>
+// ========================================
+// ANIMACIONES AL HACER SCROLL
+// ========================================
 
-        <div class="carousel-viewport">
-          <div class="carousel-track" id="track4">
-            <article class="koba-card">
-              <div>
-                <div class="koba-img">
-                  <img src="https://images.unsplash.com/photo-1532187863486-abf9dbad1b69?auto=format&fit=crop&w=700&q=80" alt="Glucosa capilar o sérica" />
-                </div>
-                <div class="koba-title">Glucosa en Ayunas</div>
-                <div class="koba-meta">Sangre · Ayuno 8 hrs</div>
-              </div>
-              <div class="koba-bottom">
-                <span>$95 MXN</span>
-                <button class="btn-add" type="button" onclick="cotizar('Glucosa en Ayunas')">Elegir</button>
-              </div>
-            </article>
+const observer = new IntersectionObserver(entries=>{
+ entries.forEach(entry=>{
+  if(entry.isIntersecting){
+   entry.target.classList.add("visible");
+   observer.unobserve(entry.target);
+  }
+ });
+},{threshold:.12});
 
-            <article class="koba-card">
-              <div>
-                <div class="koba-img">
-                  <img src="https://images.unsplash.com/photo-1581093588401-fbb62a02f120?auto=format&fit=crop&w=700&q=80" alt="Grupo sanguíneo y Rh" />
-                </div>
-                <div class="koba-title">Grupo Sanguíneo y Rh</div>
-                <div class="koba-meta">Sangre · Entrega rápida</div>
-              </div>
-              <div class="koba-bottom">
-                <span>$110 MXN</span>
-                <button class="btn-add" type="button" onclick="cotizar('Grupo Sanguíneo y Rh')">Elegir</button>
-              </div>
-            </article>
+$$(".reveal").forEach(element=>observer.observe(element));
 
-            <article class="koba-card">
-              <div>
-                <div class="koba-img">
-                  <img src="https://images.unsplash.com/photo-1582719471384-894fbb16e074?auto=format&fit=crop&w=700&q=80" alt="Reacciones febriles" />
-                </div>
-                <div class="koba-title">Reacciones Febriles</div>
-                <div class="koba-meta">Suero · Apoyo diagnóstico</div>
-              </div>
-              <div class="koba-bottom">
-                <span>$170 MXN</span>
-                <button class="btn-add" type="button" onclick="cotizar('Reacciones Febriles')">Elegir</button>
-              </div>
-            </article>
+// ========================================
+// EFECTO PARALLAX
+// ========================================
 
-            <article class="koba-card">
-              <div>
-                <div class="koba-img">
-                  <img src="https://images.unsplash.com/photo-1579154204601-01588f351e67?auto=format&fit=crop&w=700&q=80" alt="Coproparasitoscópico" />
-                </div>
-                <div class="koba-title">Examen Coproparasitoscópico</div>
-                <div class="koba-meta">Heces · Análisis digestivo</div>
-              </div>
-              <div class="koba-bottom">
-                <span>$130 MXN</span>
-                <button class="btn-add" type="button" onclick="cotizar('Examen Coproparasitoscópico')">Elegir</button>
-              </div>
-            </article>
-          </div>
-        </div>
-      </div>
-    </section>
-  </main>
+let ticking = false;
 
-  <!-- FOOTER -->
-  <footer id="contacto">
-    <div class="container footer-flex">
-      <div class="footer-brand">
-        <img src="image_c2417c.jpg" alt="Logotipo del Laboratorio Clínico" />
-        <div>
-          <strong>Laboratorio Clínico</strong>
-          <div style="font-size: 0.82rem; opacity: 0.85;">Atención clínica · Resultados confiables</div>
-        </div>
-      </div>
+window.addEventListener("scroll",()=>{
+ if(ticking) return;
+ ticking = true;
 
-      <nav class="footer-nav" aria-label="Enlaces">
-        <a href="index.html">Inicio</a>
-        <a href="#carrusel-1">Perfiles</a>
-        <a href="#carrusel-2">Estudios</a>
-        <a href="#carrusel-3">Hormonal</a>
-        <a href="#carrusel-4">Pruebas Rápidas</a>
-      </nav>
-    </div>
-  </footer>
+ requestAnimationFrame(()=>{
+  const scroll = window.scrollY;
 
-  <script>
-    // 1. Alternar Modo Claro (Azul Claro) y Modo Oscuro (Azul Fuerte)
-    const themeBtn = document.getElementById('themeBtn');
-    const rootEl = document.documentElement;
+  $$(".parallax").forEach(image=>{
+   image.style.transform = `translateY(${scroll * .035}px)`;
+  });
 
-    themeBtn.addEventListener('click', () => {
-      const dark = rootEl.getAttribute('data-theme') === 'dark';
-      const next = dark ? 'light' : 'dark';
-      rootEl.setAttribute('data-theme', next);
-      themeBtn.textContent = next === 'dark' ? '☀️ Azul Claro' : '🌙 Azul Fuerte';
-    });
+  $("#backTop").classList.toggle("show",scroll > 450);
+  ticking = false;
+ });
+},{passive:true});
 
-    // 2. Efecto Parallax de fondo para toda la aplicación
-    const appParallaxBg = document.getElementById('appParallaxBg');
+$("#backTop").addEventListener("click",()=>{
+ window.scrollTo({top:0,behavior:"smooth"});
+});
 
-    function handleGlobalParallax() {
-      const y = window.scrollY || window.pageYOffset || 0;
-      const shift = Math.min(140, y * 0.22);
-      appParallaxBg.style.transform = `translate3d(0, ${-shift.toFixed(1)}px, 0)`;
-    }
+// ========================================
+// CARRUSEL
+// ========================================
 
-    window.addEventListener('scroll', handleGlobalParallax, { passive: true });
-    handleGlobalParallax();
+function moveCarousel(id,direction){
+ const track = document.getElementById(id);
+ const card = track.querySelector(".study-card");
+ if(!card) return;
 
-    // 3. Controlador genérico para múltiples carruseles
-    function moveTrack(trackId, dir) {
-      const track = document.getElementById(trackId);
-      if (!track) return;
-      const items = Array.from(track.children);
-      if (!items.length) return;
+ const gap = parseFloat(getComputedStyle(track).gap) || 17;
+ const step = card.getBoundingClientRect().width + gap;
+ const max = Math.max(0,track.scrollWidth - track.parentElement.clientWidth);
 
-      const step = Number(track.dataset.step || 0);
-      const cardWidth = items[0].getBoundingClientRect().width + 20;
-      const visible = Math.max(1, Math.floor(track.parentElement.clientWidth / cardWidth));
-      const maxStep = Math.max(0, items.length - visible);
+ let position = Number(track.dataset.offset || 0);
+ position += direction * step;
 
-      let nextStep = step + dir;
-      if (nextStep < 0) nextStep = maxStep;
-      if (nextStep > maxStep) nextStep = 0;
+ if(position > max + 5) position = 0;
+ if(position < 0) position = max;
 
-      track.dataset.step = nextStep;
-      track.style.transform = `translate3d(-${nextStep * cardWidth}px, 0, 0)`;
-    }
+ track.dataset.offset = position;
+ track.style.transform = `translateX(-${position}px)`;
+}
 
-    document.querySelectorAll('[data-prev]').forEach((btn) => {
-      btn.addEventListener('click', () => moveTrack(btn.dataset.prev, -1));
-    });
+$$("[data-next]").forEach(button=>{
+ button.addEventListener("click",()=>moveCarousel(button.dataset.next,1));
+});
 
-    document.querySelectorAll('[data-next]').forEach((btn) => {
-      btn.addEventListener('click', () => moveTrack(btn.dataset.next, 1));
-    });
+$$("[data-prev]").forEach(button=>{
+ button.addEventListener("click",()=>moveCarousel(button.dataset.prev,-1));
+});
 
-    // 4. Acción rápida de cotización
-    function cotizar(estudio) {
-      alert(`Estudio seleccionado: ${estudio}`);
-    }
-  </script>
+window.addEventListener("resize",()=>{
+ $$(".track").forEach(track=>{
+  track.dataset.offset = 0;
+  track.style.transform = "translateX(0)";
+ });
+});
+
+// ========================================
+// MENSAJES EMERGENTES
+// ========================================
+
+function showToast(message){
+ const toast = $("#toast");
+ toast.textContent = message;
+ toast.classList.add("show");
+
+ clearTimeout(showToast.timer);
+ showToast.timer = setTimeout(()=>{
+  toast.classList.remove("show");
+ },2500);
+}
+
+// ========================================
+// CARRITO DE ESTUDIOS
+// ========================================
+
+const cart = new Map();
+
+function addToCart(name){
+ cart.set(name,(cart.get(name) || 0) + 1);
+ renderCart();
+ showToast(name + " agregado a tu solicitud");
+}
+
+function renderCart(){
+ const items = $("#cartItems");
+ const total = [...cart.values()].reduce((a,b)=>a+b,0);
+
+ $("#cartCount").textContent = total;
+ $("#cartTotal").textContent = total;
+
+ if(!cart.size){
+  items.innerHTML = '<div class="cart-empty">Tu carrito está vacío.<br>Agrega los estudios que deseas consultar.</div>';
+  return;
+ }
+
+ items.innerHTML = "";
+
+ cart.forEach((quantity,name)=>{
+  const row = document.createElement("div");
+  row.className = "cart-item";
+
+  const info = document.createElement("div");
+  const title = document.createElement("b");
+  title.textContent = name;
+
+  const note = document.createElement("small");
+  note.textContent = "Precio por confirmar";
+
+  const controls = document.createElement("div");
+  controls.className = "qty";
+
+  const minus = document.createElement("button");
+  minus.textContent = "−";
+  minus.onclick = ()=>{
+   if(quantity <= 1) cart.delete(name);
+   else cart.set(name,quantity-1);
+   renderCart();
+  };
+
+  const count = document.createElement("strong");
+  count.textContent = quantity;
+
+  const plus = document.createElement("button");
+  plus.textContent = "+";
+  plus.onclick = ()=>{
+   cart.set(name,quantity+1);
+   renderCart();
+  };
+
+  controls.append(minus,count,plus);
+  info.append(title,note,controls);
+
+  const remove = document.createElement("button");
+  remove.className = "remove";
+  remove.textContent = "Eliminar";
+  remove.onclick = ()=>{
+   cart.delete(name);
+   renderCart();
+  };
+
+  row.append(info,remove);
+  items.append(row);
+ });
+}
+
+function openCart(){
+ $("#cartOverlay").classList.add("open");
+ document.body.style.overflow = "hidden";
+}
+
+function closeCart(){
+ $("#cartOverlay").classList.remove("open");
+ document.body.style.overflow = "";
+}
+
+$("#openCart").addEventListener("click",openCart);
+$("#closeCart").addEventListener("click",closeCart);
+
+$("#cartOverlay").addEventListener("click",event=>{
+ if(event.target === $("#cartOverlay")) closeCart();
+});
+
+$$(".add-btn").forEach(button=>{
+ button.addEventListener("click",event=>{
+  event.stopPropagation();
+  addToCart(button.dataset.name);
+ });
+});
+
+// ========================================
+// VENTANA DE DETALLES
+// ========================================
+
+const studyInfo = {
+ "Biometría hemática":"Estudio hematológico que analiza distintos componentes celulares de la sangre.",
+ "Química sanguínea":"Panel de pruebas bioquímicas. Pregunta qué número de elementos incluye la opción disponible.",
+ "Examen general de orina":"Análisis físico, químico y microscópico de una muestra de orina.",
+ "Glucosa":"Prueba para medir la concentración de glucosa en sangre. Confirma previamente si requiere ayuno.",
+ "Hemoglobina glucosilada":"Prueba que ayuda a valorar el promedio de glucosa en sangre durante los últimos meses.",
+ "Perfil tiroideo":"Conjunto de pruebas relacionadas con la función de la glándula tiroides."
+};
+
+let selectedStudy = "";
+
+function openStudy(name){
+ selectedStudy = name;
+ $("#modalTitle").textContent = name;
+ $("#modalDescription").textContent = studyInfo[name] || "Solicita información directamente al laboratorio.";
+ $("#studyModal").classList.add("open");
+ document.body.style.overflow = "hidden";
+}
+
+function closeStudy(){
+ $("#studyModal").classList.remove("open");
+ document.body.style.overflow = "";
+}
+
+$$(".study-card").forEach(card=>{
+ card.addEventListener("click",event=>{
+  if(event.target.closest("button")) return;
+  openStudy(card.dataset.study);
+ });
+});
+
+$("#closeModal").addEventListener("click",closeStudy);
+$("#modalCloseSecondary").addEventListener("click",closeStudy);
+
+$("#studyModal").addEventListener("click",event=>{
+ if(event.target === $("#studyModal")) closeStudy();
+});
+
+$("#modalAdd").addEventListener("click",()=>{
+ addToCart(selectedStudy);
+ closeStudy();
+});
+
+// ========================================
+// CONFETI AL ENVIAR PEDIDO
+// ========================================
+
+function launchConfetti(){
+ const colors = ["#1684d4","#8acbff","#f3c969","#ffffff","#42b8a5"];
+
+ for(let i=0;i<75;i++){
+  const piece = document.createElement("i");
+  piece.className = "confetti";
+  piece.style.left = Math.random()*100 + "vw";
+  piece.style.background = colors[i % colors.length];
+  piece.style.setProperty("--drift",(Math.random()*240-120)+"px");
+  piece.style.animationDelay = Math.random()*.5 + "s";
+  document.body.appendChild(piece);
+
+  setTimeout(()=>piece.remove(),3500);
+ }
+}
+
+// ========================================
+// ENVIAR SOLICITUD A WHATSAPP
+// ========================================
+
+$("#sendOrder").addEventListener("click",()=>{
+ if(!cart.size){
+  showToast("Primero agrega algún estudio al carrito");
+  return;
+ }
+
+ const lines = [...cart].map(([name,quantity])=>
+  `• ${name} (cantidad: ${quantity})`
+ );
+
+ const message = [
+  "Hola, GloriasLab. Me gustaría solicitar información y cotización de los siguientes estudios:",
+  "",
+  ...lines,
+  "",
+  "¿Podrían confirmarme disponibilidad, precios, horarios y preparación requerida?",
+  "",
+  "Gracias."
+ ].join("\n");
+
+ const url = "https://wa.me/" + WHATSAPP_NUMBER + "?text=" + encodeURIComponent(message);
+
+ launchConfetti();
+ showToast("¡Solicitud preparada! Abriendo WhatsApp...");
+
+ setTimeout(()=>{
+  window.open(url,"_blank","noopener,noreferrer");
+ },350);
+});
+
+// ========================================
+// MENÚ MÓVIL
+// ========================================
+
+$("#menuToggle").addEventListener("click",()=>{
+ $("#mobileOverlay").classList.add("open");
+});
+
+$("#closeMenu").addEventListener("click",()=>{
+ $("#mobileOverlay").classList.remove("open");
+});
+
+$("#mobileOverlay").addEventListener("click",event=>{
+ if(event.target === $("#mobileOverlay") || event.target.closest("a")){
+  $("#mobileOverlay").classList.remove("open");
+ }
+});
+
+// Cerrar ventanas con tecla Escape.
+document.addEventListener("keydown",event=>{
+ if(event.key === "Escape"){
+  closeCart();
+  closeStudy();
+  $("#mobileOverlay").classList.remove("open");
+ }
+});
+
+</script>
 </body>
 </html>
